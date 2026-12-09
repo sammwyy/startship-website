@@ -208,7 +208,7 @@ footer { border-top: 1px solid var(--border); }
   .actions .text-link { font-size: .72rem; }
   .hero-footnote { font-size: .57rem; max-width: none; margin-top: 17px; }
   .orbit { aspect-ratio: 1.4; width: calc(100% - 16px); margin-inline: auto; transform: rotate(-3deg); }
-  .orbit img { object-fit: contain; }
+  .orbit img { object-fit: contain; image-rendering: auto; }
   .orbit-top, .orbit figcaption { left: 16px; right: 16px; font-size: .54rem; }
   .orbit-top { top: 14px; }
   .orbit figcaption { bottom: 12px; padding-top: 8px; background: var(--lime); }
