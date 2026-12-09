@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import '@fontsource-variable/inter';
-  import '@fontsource-variable/space-grotesk';
   import '#lib/site.css';
   import Icon from '#lib/Icon.svelte';
+  import Dither from '#lib/Dither.svelte';
   import { getGitHubStats } from '#lib/github';
   import { localeCodes, locales, supportedLocale } from '#lib/i18n';
   import type { Locale, Messages } from '#lib/i18n';
@@ -15,6 +15,7 @@
   let live = $state<Awaited<ReturnType<typeof getGitHubStats>>>();
   let copyResult = $state<'copied' | 'copyFailed'>();
   let copyTimer: ReturnType<typeof setTimeout> | undefined;
+  let view = $state<'overview' | 'deployments' | 'environment' | 'marketplace'>('overview');
   let t = $derived(preferred?.messages ?? data.messages);
   let active = $derived(preferred?.locale ?? data.locale);
   let stars = $derived(live?.stars ?? data.stats.stars);
@@ -30,6 +31,8 @@
     backups: `${docs}/agents`
   };
   const featureKeys = Object.keys(features) as (keyof typeof features)[];
+  const views = ['overview', 'deployments', 'environment', 'marketplace'] as const;
+  const viewImages = { overview: 'dashboard', deployments: 'deployments', environment: 'environment', marketplace: 'marketplace' };
   const structuredData = $derived(JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
@@ -111,7 +114,7 @@
     <nav aria-label={t.nav}>
       <a class="nav-platform" href="#platform">{t.platform}</a>
       <a href={docs}>{t.documentation}<Icon name="external" width="13" height="13" /></a>
-      <a href={github} aria-label={t.github}><Icon name="github" width="19" height="19" /></a>
+      <a class="github-nav" href={github} aria-label={t.github}><Icon name="github" width="17" height="17" /><span>GitHub</span>{#if stars !== null}<span class="star-count"><Icon name="star" width="12" height="12" />{new Intl.NumberFormat(active, { notation: 'compact' }).format(stars)}</span>{/if}</a>
     </nav>
     <div class="language" role="group" aria-label={t.language}>
       {#each localeCodes as locale}
@@ -124,52 +127,60 @@
 
 <main id="main">
   <section class="hero shell" aria-labelledby="hero-title">
+    <div class="hero-art" aria-hidden="true"><Dither /></div>
     <div class="hero-copy">
-      <p class="eyebrow hero-kicker">{t.heroLabel}</p>
+      <a class="release-link" href={github + '/releases/latest'}>{#if release}<span>{release}</span>{:else}<Icon name="github" width="14" height="14" />{/if}{t.heroLabel}<Icon name="arrow" width="14" height="14" /></a>
       <h1 id="hero-title">{t.hero1}<br><span>{t.hero2}</span></h1>
       <p class="lede">{t.heroText}</p>
       <div class="actions">
         <a class="button primary" href={guide}>{t.start}<Icon name="arrow" /></a>
-        <a class="button secondary" href={github}><Icon name="github" width="17" height="17" />{t.source}</a>
+        <a class="button secondary" href="#install"><Icon name="deploy" width="17" height="17" />{t.installAction}</a>
       </div>
-    </div>
-
-    <div class="orbit" aria-hidden="true">
-      <div class="orbit-image"></div>
-      <div class="orbit-cross cross-top">+</div>
-      <div class="orbit-cross cross-bottom">+</div>
-      <div class="orbit-index">{t.orbit} <span>—</span> 001</div>
-      <div class="orbit-caption">{t.orbitCaption}</div>
-    </div>
-
-    <div class="install">
-      <div class="terminal">
-        <div class="terminal-head">
-          <span><Icon name="deploy" width="16" height="16" /> {t.installLabel}</span>
-          <button type="button" onclick={copyInstall} aria-label={t.copy}>
-            <Icon name={copyResult === 'copied' ? 'check' : 'copy'} width="15" height="15" />
-            <span>{copyResult === 'copied' ? t.copied : t.copy}</span>
-          </button>
-        </div>
-        <pre><span aria-hidden="true">$</span><code>{install}</code></pre>
-      </div>
-      <p class="install-note">{t.installNote} <a href={github + '/blob/main/INSTALL.md'}>{t.installGuide}<Icon name="external" width="13" height="13" /></a></p>
-      <div class="copy-announcer" aria-live="polite">{copyResult ? t[copyResult] : ''}</div>
-      {#if copyResult === 'copyFailed'}<p class="install-note">{t.copyFailed}</p>{/if}
-    </div>
-
-    <div class="repo">
-      <a href={github + '/releases/latest'}><span>{t.release}</span>{#if release}<strong>{release}</strong>{/if}<Icon name="external" width="14" height="14" /></a>
-      <a href={github + '/stargazers'}><Icon name="star" width="15" height="15" /><span>{t.stars}</span>{#if stars !== null}<strong>{new Intl.NumberFormat(active).format(stars)}</strong>{/if}</a>
+      <p class="hero-footnote">{t.heroFootnote}</p>
     </div>
   </section>
 
-  <figure class="dashboard shell">
-    <figcaption class="figure-label"><span>{t.figure} <b>—</b> {t.dashboardLabel}</span><span class="figure-line"></span><span aria-hidden="true">01 / 03</span></figcaption>
-    <div class="dashboard-frame">
-      <img src="/media/dashboard.webp" width="1660" height="1038" alt={t.dashboardAlt} decoding="async">
+  <section class="dashboard shell" aria-label={t.dashboardLabel}>
+    <div class="showcase-toolbar">
+      <span class="showcase-label">{t.dashboardLabel}</span>
+      <div class="view-switch" role="group" aria-label={t.viewsLabel}>
+        {#each views as item}<button type="button" aria-pressed={view === item} onclick={() => { view = item; }}>{t.views[item]}</button>{/each}
+      </div>
     </div>
-  </figure>
+    <div class="dashboard-frame">
+      <img src={'/media/' + viewImages[view] + '.webp'} width="1440" height="900" alt={t.viewAlts[view]} fetchpriority="high" decoding="async">
+    </div>
+    <div class="showcase-caption"><span>{t.dashboardCaption}</span><a href={docs}>{t.exploreDocs}<Icon name="arrow" width="15" height="15" /></a></div>
+  </section>
+
+  <section class="principle shell" aria-labelledby="principle-title">
+    <p class="eyebrow">{t.principleLabel}</p>
+    <h2 id="principle-title">{t.principleTitle}{' '}<span>{t.principleAccent}</span></h2>
+    <p>{t.principleText}</p>
+    <div class="principle-facts"><span><Icon name="github" width="16" height="16" />Apache 2.0</span><span><Icon name="services" width="17" height="17" />{t.dockerNative}</span><span><Icon name="deploy" width="17" height="17" />{t.cliIncluded}</span></div>
+  </section>
+
+  <section class="product-section shell" aria-labelledby="deploy-title">
+    <div class="product-copy">
+      <p class="eyebrow">{t.deployLabel}</p>
+      <h2 id="deploy-title">{t.deployTitle}</h2>
+      <p>{t.deployText}</p>
+      <ul>{#each t.deployDetails as detail}<li><Icon name="check" width="16" height="16" />{detail}</li>{/each}</ul>
+      <a class="text-link" href={docs + '/pipelines'}>{t.features.deploy.link}<Icon name="arrow" width="16" height="16" /></a>
+    </div>
+    <figure class="product-image"><img src="/media/deployments.webp" width="1440" height="900" alt={t.deployAlt} loading="lazy" decoding="async"><figcaption>{t.deployShot}</figcaption></figure>
+  </section>
+
+  <section class="product-section reverse shell" aria-labelledby="stack-title">
+    <div class="product-copy">
+      <p class="eyebrow">{t.stackLabel}</p>
+      <h2 id="stack-title">{t.stackTitle}</h2>
+      <p>{t.stackText}</p>
+      <div class="stack-tags"><span>PostgreSQL</span><span>Redis</span><span>MinIO</span><span>n8n</span></div>
+      <a class="text-link" href={docs + '/recipes'}>{t.features.services.link}<Icon name="arrow" width="16" height="16" /></a>
+    </div>
+    <figure class="product-image"><img src="/media/marketplace.webp" width="1440" height="900" alt={t.marketAlt} loading="lazy" decoding="async"><figcaption>{t.marketShot}</figcaption></figure>
+  </section>
 
   <section class="platform shell" id="platform" aria-labelledby="platform-title">
     <div class="section-top">
@@ -178,9 +189,9 @@
       <p>{t.platformText}</p>
     </div>
     <div class="feature-grid">
-      {#each featureKeys as key, index}
+      {#each featureKeys as key}
         <article class="feature">
-          <div class="feature-top"><Icon name={key} width="24" height="24" /><span>0{index + 1}</span></div>
+          <div class="feature-top"><Icon name={key} width="21" height="21" /></div>
           <h3>{t.features[key].title}</h3>
           <p>{t.features[key].text}</p>
           <a href={features[key]}>{t.features[key].link}<Icon name="external" width="15" height="15" /></a>
@@ -189,30 +200,22 @@
     </div>
   </section>
 
-  <section class="product shell" aria-labelledby="product-title">
-    <div class="section-top">
-      <p class="eyebrow">{t.productLabel}</p>
-      <h2 id="product-title">{t.productTitle}</h2>
-      <p>{t.productText}</p>
-    </div>
-    <div class="shots">
-      <figure>
-        <img src="/media/deployments.webp" width="1200" height="450" alt={t.deployAlt} loading="lazy" decoding="async">
-        <figcaption><span aria-hidden="true">02 /</span> {t.deployShot}</figcaption>
-      </figure>
-      <figure>
-        <img src="/media/marketplace.webp" width="1200" height="544" alt={t.marketAlt} loading="lazy" decoding="async">
-        <figcaption><span aria-hidden="true">03 /</span> {t.marketShot}</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="closing shell" aria-labelledby="final-title">
+  <section class="closing shell" id="install" aria-labelledby="final-title">
     <div class="closing-inner">
       <p class="eyebrow">{t.finalLabel}</p>
       <h2 id="final-title">{t.finalTitle}</h2>
       <p>{t.finalText}</p>
-      <a class="button primary" href={guide}>{t.start}<Icon name="arrow" /></a>
+      <div class="terminal">
+        <div class="terminal-head">
+          <span><Icon name="deploy" width="15" height="15" />{t.installLabel}</span>
+          <button type="button" onclick={copyInstall} aria-label={t.copy}><Icon name={copyResult === 'copied' ? 'check' : 'copy'} width="15" height="15" /><span>{copyResult === 'copied' ? t.copied : t.copy}</span></button>
+        </div>
+        <pre><span aria-hidden="true">$</span><code>{install}</code></pre>
+      </div>
+      <p class="install-note">{t.installNote}</p>
+      <div class="copy-announcer" aria-live="polite">{copyResult ? t[copyResult] : ''}</div>
+      {#if copyResult === 'copyFailed'}<p class="install-note">{t.copyFailed}</p>{/if}
+      <a class="text-link" href={guide}>{t.installGuide}<Icon name="arrow" width="16" height="16" /></a>
     </div>
   </section>
 

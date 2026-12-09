@@ -25,4 +25,6 @@ Publish the `build/` directory to a static host at `https://startship.sh`. No ap
 - Copy lives in `src/lib/locales/`. To add a language, register its locale and path in `src/lib/i18n.ts` and provide the same message keys. Its page, alternate links, and sitemap entry are generated from that registry.
 - English renders at `/` and Spanish at `/es/`. The English entry point also honors browser language preferences unless the visitor has selected a language.
 - GitHub stats are fetched at build time and refreshed in the browser. If GitHub is unavailable, the release and stargazer links still work.
-- Dashboard images come from [Startship’s docs assets](https://github.com/sammwyy/startship/tree/main/docs/assets). Regenerate the hero and social artwork with `python3 scripts/generate-art.py` (Pillow and DejaVu Sans required).
+- Dashboard images are optimized local WebP copies of the fresh [Startship docs assets](https://github.com/sammwyy/startship/tree/main/docs/assets): `dashboard.png`, `deployments.png`, `environment.png`, and `apps-marketplace.png`. The product showcase switches between these views without leaving the page.
+- The hero uses an interactive Canvas 2D ordered-dither field with the fixed lime brand accent on black. It stops animating offscreen, in hidden tabs, or when reduced motion is requested. A static fallback remains without JavaScript or canvas support.
+- Regenerate the dither fallback and social artwork with `python3 scripts/generate-art.py` (Pillow and DejaVu Sans required).
