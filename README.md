@@ -25,4 +25,5 @@ Publish the `build/` directory to a static host at `https://startship.sh`. No ap
 - Copy lives in `src/lib/locales/`. To add a language, register its locale and path in `src/lib/i18n.ts` and provide the same message keys. Its page, alternate links, and sitemap entry are generated from that registry.
 - English renders at `/` and Spanish at `/es/`. The English entry point also honors browser language preferences unless the visitor has selected a language.
 - GitHub stats are fetched at build time and refreshed in the browser. If GitHub is unavailable, the release and stargazer links still work.
+- Light and dark modes share the same layout. The theme follows the system until the visitor uses the toggle; their choice is preserved across reloads and language changes. Dither animation respects reduced motion and pauses offscreen.
 - Dashboard images come from [Startship’s docs assets](https://github.com/sammwyy/startship/tree/main/docs/assets). Regenerate the hero and social artwork with `python3 scripts/generate-art.py` (Pillow and DejaVu Sans required).
