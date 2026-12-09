@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import '@fontsource-variable/inter';
-  import '@fontsource-variable/space-grotesk';
+  import '@fontsource-variable/inter/latin.css';
+  import '@fontsource/instrument-serif/latin-400-italic.css';
   import '#lib/site.css';
   import Icon from '#lib/Icon.svelte';
   import { getGitHubStats } from '#lib/github';
@@ -29,7 +29,14 @@
     operate: `${docs}/cli`,
     backups: `${docs}/agents`
   };
-  const featureKeys = Object.keys(features) as (keyof typeof features)[];
+  const featureKeys = ['traffic', 'workspace', 'operate', 'backups'] as const;
+  let selectedShot = $state(0);
+  const shots = [
+    { image: 'dashboard', label: 'previewDashboard', alt: 'dashboardAlt' },
+    { image: 'deployments', label: 'previewDeployments', alt: 'deployAlt' },
+    { image: 'environment', label: 'previewEnvironment', alt: 'environmentAlt' },
+    { image: 'marketplace', label: 'previewApps', alt: 'marketAlt' }
+  ] as const;
   const structuredData = $derived(JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
@@ -107,11 +114,11 @@
 <a class="skip" href="#main">{t.skip}</a>
 <header class="masthead">
   <div class="shell header-inner">
-    <a href={locales[active].path} class="brand" data-sveltekit-reload><img src="/logo-brand.svg" alt="Startship" width="122" height="28"></a>
+    <a href={locales[active].path} class="brand" data-sveltekit-reload><img src="/logo-brand.svg" alt="Startship" width="155" height="35"></a>
     <nav aria-label={t.nav}>
       <a class="nav-platform" href="#platform">{t.platform}</a>
       <a href={docs}>{t.documentation}<Icon name="external" width="13" height="13" /></a>
-      <a href={github} aria-label={t.github}><Icon name="github" width="19" height="19" /></a>
+      <a class="nav-github" href={github}><Icon name="github" width="17" height="17" />{t.github}</a>
     </nav>
     <div class="language" role="group" aria-label={t.language}>
       {#each localeCodes as locale}
@@ -119,131 +126,126 @@
           aria-current={active === locale ? 'true' : undefined} onclick={() => rememberLocale(locale)} data-sveltekit-reload>{locales[locale].label}</a>
       {/each}
     </div>
+    <a class="header-start" href={guide}>{t.start}<Icon name="external" width="16" height="16" /></a>
   </div>
 </header>
 
 <main id="main">
   <section class="hero shell" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow hero-kicker">{t.heroLabel}</p>
-      <h1 id="hero-title">{t.hero1}<br><span>{t.hero2}</span></h1>
+      <p class="eyebrow hero-kicker"><span aria-hidden="true">✳</span>{t.heroLabel}</p>
+      <h1 id="hero-title">{t.hero1}<br><em>{t.hero2}</em></h1>
       <p class="lede">{t.heroText}</p>
       <div class="actions">
         <a class="button primary" href={guide}>{t.start}<Icon name="arrow" /></a>
-        <a class="button secondary" href={github}><Icon name="github" width="17" height="17" />{t.source}</a>
+        <a class="text-link" href={github}><Icon name="github" width="18" height="18" />{t.source}<Icon name="external" width="15" height="15" /></a>
       </div>
+      <p class="hero-footnote">{t.heroFootnote}</p>
     </div>
-
-    <div class="orbit" aria-hidden="true">
-      <div class="orbit-image"></div>
-      <div class="orbit-cross cross-top">+</div>
-      <div class="orbit-cross cross-bottom">+</div>
-      <div class="orbit-index">{t.orbit} <span>—</span> 001</div>
-      <div class="orbit-caption">{t.orbitCaption}</div>
-    </div>
-
-    <div class="install">
-      <div class="terminal">
-        <div class="terminal-head">
-          <span><Icon name="deploy" width="16" height="16" /> {t.installLabel}</span>
-          <button type="button" onclick={copyInstall} aria-label={t.copy}>
-            <Icon name={copyResult === 'copied' ? 'check' : 'copy'} width="15" height="15" />
-            <span>{copyResult === 'copied' ? t.copied : t.copy}</span>
-          </button>
-        </div>
-        <pre><span aria-hidden="true">$</span><code>{install}</code></pre>
-      </div>
-      <p class="install-note">{t.installNote} <a href={github + '/blob/main/INSTALL.md'}>{t.installGuide}<Icon name="external" width="13" height="13" /></a></p>
-      <div class="copy-announcer" aria-live="polite">{copyResult ? t[copyResult] : ''}</div>
-      {#if copyResult === 'copyFailed'}<p class="install-note">{t.copyFailed}</p>{/if}
-    </div>
-
-    <div class="repo">
-      <a href={github + '/releases/latest'}><span>{t.release}</span>{#if release}<strong>{release}</strong>{/if}<Icon name="external" width="14" height="14" /></a>
-      <a href={github + '/stargazers'}><Icon name="star" width="15" height="15" /><span>{t.stars}</span>{#if stars !== null}<strong>{new Intl.NumberFormat(active).format(stars)}</strong>{/if}</a>
-    </div>
+    <figure class="orbit">
+      <div class="orbit-top"><span>STARTSHIP</span><Icon name="external" width="22" height="22" /></div>
+      <img src="/media/orbit.webp" alt="" width="960" height="960" fetchpriority="high">
+      <figcaption><span>{t.orbitCaption}</span><span aria-hidden="true">↗</span></figcaption>
+    </figure>
   </section>
 
-  <figure class="dashboard shell">
-    <figcaption class="figure-label"><span>{t.figure} <b>—</b> {t.dashboardLabel}</span><span class="figure-line"></span><span aria-hidden="true">01 / 03</span></figcaption>
-    <div class="dashboard-frame">
-      <img src="/media/dashboard.webp" width="1660" height="1038" alt={t.dashboardAlt} decoding="async">
+  <section class="install shell" aria-label={t.installLabel}>
+    <div class="install-title"><Icon name="deploy" width="20" height="20" /><span>{t.installLabel}</span></div>
+    <div class="terminal">
+      <pre><span aria-hidden="true">$</span><code>{install}</code></pre>
+      <button type="button" onclick={copyInstall} aria-label={t.copy}>
+        <Icon name={copyResult === 'copied' ? 'check' : 'copy'} width="17" height="17" />
+        <span>{copyResult === 'copied' ? t.copied : t.copy}</span>
+      </button>
     </div>
-  </figure>
+    <div class="install-meta">
+      <p>{t.installNote} <a href={guide}>{t.installGuide}<Icon name="external" width="12" height="12" /></a></p>
+      <div class="repo">
+        <a href={github + '/releases/latest'}>{t.release}{#if release}<strong>{release}</strong>{/if}<Icon name="external" width="12" height="12" /></a>
+        <a href={github + '/stargazers'}><Icon name="star" width="13" height="13" />{#if stars !== null}<strong>{new Intl.NumberFormat(active).format(stars)}</strong>{/if}{t.stars}</a>
+      </div>
+    </div>
+    <div class="copy-announcer" aria-live="polite">{copyResult ? t[copyResult] : ''}</div>
+    {#if copyResult === 'copyFailed'}<p class="copy-error">{t.copyFailed}</p>{/if}
+  </section>
 
-  <section class="platform shell" id="platform" aria-labelledby="platform-title">
-    <div class="section-top">
-      <p class="eyebrow">{t.platformLabel}</p>
-      <h2 id="platform-title">{t.platformTitle}</h2>
-      <p>{t.platformText}</p>
+  <section class="product shell" id="platform" aria-labelledby="product-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">{t.productLabel}</p><h2 id="product-title">{t.productTitle}<br><em>{t.productTitleAccent}</em></h2></div>
+      <p class="section-intro">{t.productText}</p>
     </div>
-    <div class="feature-grid">
-      {#each featureKeys as key, index}
+    <div class="preview-bar">
+      <div class="preview-controls" role="group" aria-label={t.previewLabel}>
+        {#each shots as shot, index}
+          <button type="button" aria-pressed={selectedShot === index} onclick={() => { selectedShot = index; }}>{t[shot.label]}</button>
+        {/each}
+      </div>
+      <span class="preview-note">{t.previewNote}</span>
+    </div>
+    <figure class="dashboard">
+      <div class="dashboard-frame">
+        <img src={'/media/' + shots[selectedShot].image + '.webp'} width="1440" height="900" alt={t[shots[selectedShot].alt]} loading="lazy" decoding="async">
+      </div>
+      <figcaption><span>{t[shots[selectedShot].label]}</span><span>{t.dashboardCaption}</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="story shell" aria-labelledby="deploy-title">
+    <div class="story-copy">
+      <p class="eyebrow">{t.deployLabel}</p>
+      <h2 id="deploy-title">{t.deployTitle}<br><em>{t.deployAccent}</em></h2>
+      <p>{t.features.deploy.text}</p>
+      <a class="text-link" href={features.deploy}>{t.features.deploy.link}<Icon name="external" width="17" height="17" /></a>
+      <div class="build-methods"><span>Dockerfile</span><span>Nixpacks</span><span>Buildpacks</span></div>
+    </div>
+    <figure class="story-image deployment-image"><img src="/media/deployments.webp" width="1440" height="900" alt={t.deployAlt} loading="lazy" decoding="async"><figcaption>{t.deployShot}</figcaption></figure>
+  </section>
+
+  <section class="story story-reverse shell" aria-labelledby="services-title">
+    <div class="story-copy">
+      <p class="eyebrow">{t.servicesLabel}</p>
+      <h2 id="services-title">{t.servicesTitle}<br><em>{t.servicesAccent}</em></h2>
+      <p>{t.features.services.text}</p>
+      <a class="text-link" href={features.services}>{t.features.services.link}<Icon name="external" width="17" height="17" /></a>
+    </div>
+    <figure class="story-image marketplace-image"><img src="/media/marketplace.webp" width="1440" height="900" alt={t.marketAlt} loading="lazy" decoding="async"><figcaption>{t.marketShot}</figcaption></figure>
+  </section>
+
+  <section class="platform shell" aria-labelledby="platform-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">{t.platformLabel}</p><h2 id="platform-title">{t.platformTitle}<br><em>{t.platformTitleAccent}</em></h2></div>
+      <p class="section-intro">{t.platformText}</p>
+    </div>
+    <div class="feature-list">
+      {#each featureKeys as key}
         <article class="feature">
-          <div class="feature-top"><Icon name={key} width="24" height="24" /><span>0{index + 1}</span></div>
-          <h3>{t.features[key].title}</h3>
-          <p>{t.features[key].text}</p>
-          <a href={features[key]}>{t.features[key].link}<Icon name="external" width="15" height="15" /></a>
+          <Icon name={key} width="25" height="25" />
+          <div><h3>{t.features[key].title}</h3><p>{t.features[key].text}</p><a href={features[key]}>{t.features[key].link}<Icon name="external" width="14" height="14" /></a></div>
         </article>
       {/each}
     </div>
   </section>
 
-  <section class="product shell" aria-labelledby="product-title">
-    <div class="section-top">
-      <p class="eyebrow">{t.productLabel}</p>
-      <h2 id="product-title">{t.productTitle}</h2>
-      <p>{t.productText}</p>
-    </div>
-    <div class="shots">
-      <figure>
-        <img src="/media/deployments.webp" width="1200" height="450" alt={t.deployAlt} loading="lazy" decoding="async">
-        <figcaption><span aria-hidden="true">02 /</span> {t.deployShot}</figcaption>
-      </figure>
-      <figure>
-        <img src="/media/marketplace.webp" width="1200" height="544" alt={t.marketAlt} loading="lazy" decoding="async">
-        <figcaption><span aria-hidden="true">03 /</span> {t.marketShot}</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="closing shell" aria-labelledby="final-title">
-    <div class="closing-inner">
-      <p class="eyebrow">{t.finalLabel}</p>
-      <h2 id="final-title">{t.finalTitle}</h2>
-      <p>{t.finalText}</p>
-      <a class="button primary" href={guide}>{t.start}<Icon name="arrow" /></a>
+  <section class="closing" aria-labelledby="final-title">
+    <div class="shell closing-inner">
+      <div><p class="eyebrow">{t.finalLabel}</p><h2 id="final-title">{t.finalTitle}<br><em>{t.finalTitleAccent}</em></h2></div>
+      <div class="closing-action"><p>{t.finalText}</p><a class="button primary" href={guide}>{t.start}<Icon name="arrow" /></a><a class="text-link" href={docs}>{t.readDocs}<Icon name="external" width="15" height="15" /></a></div>
+      <span class="closing-star" aria-hidden="true">✳</span>
     </div>
   </section>
 
   <section class="support shell" aria-labelledby="support-title">
-    <div class="support-icon"><Icon name="heart" width="26" height="26" /></div>
-    <div>
-      <h2 id="support-title">{t.supportTitle}</h2>
-      <p>{t.supportText}</p>
-    </div>
-    <a class="button secondary" href={sponsor}>{t.sponsor}<Icon name="external" width="16" height="16" /></a>
+    <Icon name="heart" width="28" height="28" />
+    <div><h2 id="support-title">{t.supportTitle}</h2><p>{t.supportText}</p></div>
+    <a class="text-link" href={sponsor}>{t.sponsor}<Icon name="external" width="17" height="17" /></a>
   </section>
 </main>
 
 <footer>
   <div class="shell footer-inner">
-    <div>
-      <a href={locales[active].path} class="brand" data-sveltekit-reload><img src="/logo-brand.svg" alt="Startship" width="122" height="28"></a>
-      <p>{t.footerText}</p>
-    </div>
-    <div class="footer-group">
-      <span>{t.footerProduct}</span>
-      <a href={docs}>{t.documentation}</a>
-      <a href={guide}>{t.gettingStarted}</a>
-      <a href={github + '/releases/latest'}>{t.changelog}</a>
-    </div>
-    <div class="footer-group">
-      <span>{t.footerProject}</span>
-      <a href={github}>{t.github}</a>
-      <a href={sponsor}>{t.sponsorShort}</a>
-      <span class="credit">{t.credit} <a href={developer}>Sammwy</a></span>
-    </div>
+    <div><a href={locales[active].path} class="brand" data-sveltekit-reload><img src="/logo-brand.svg" alt="Startship" width="155" height="35"></a><p>{t.footerText}</p><p class="credit">{t.credit} <a href={developer}>Sammwy<Icon name="external" width="12" height="12" /></a></p></div>
+    <div class="footer-group"><h3>{t.footerProduct}</h3><a href={docs}>{t.documentation}</a><a href={guide}>{t.gettingStarted}</a><a href={github + '/releases/latest'}>{t.changelog}</a></div>
+    <div class="footer-group"><h3>{t.footerProject}</h3><a href={github}>{t.github}</a><a href={sponsor}>{t.sponsorShort}</a><a href="/llms.txt">llms.txt<Icon name="external" width="12" height="12" /></a></div>
   </div>
-  <div class="shell footer-bottom"><a href={organization}><Icon name="github" width="15" height="15" />{t.org}<Icon name="external" width="14" height="14" /></a></div>
+  <div class="shell footer-bottom"><span>© {new Date().getFullYear()} Startship · Apache 2.0</span><a href={organization}><Icon name="github" width="14" height="14" />{t.org}<Icon name="external" width="13" height="13" /></a></div>
 </footer>
