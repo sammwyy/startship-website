@@ -1,0 +1,12 @@
+{
+  "extends": "$app/tsconfig",
+  "include": ["src", "*.ts"],
+  "compilerOptions": {
+    "paths": { "#lib/*": ["./src/lib/*"] },
+    "resolveJsonModule": true,
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true
+  }
+}
