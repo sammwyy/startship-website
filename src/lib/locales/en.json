@@ -1,0 +1,85 @@
+{
+  "title": "Startship — Self-hosted deployment platform",
+  "description": "Deploy web apps, APIs, and static sites from Git or ZIP. Startship is an open-source deployment platform that runs on your own Docker host.",
+  "skip": "Skip to content",
+  "nav": "Main navigation",
+  "platform": "Platform",
+  "documentation": "Docs",
+  "github": "GitHub",
+  "language": "Language",
+  "heroLabel": "OPEN-SOURCE DEPLOYMENT PLATFORM",
+  "hero1": "Ship on your",
+  "hero2": "own terms.",
+  "heroText": "Deploy apps, APIs, and static sites from Git or ZIP. Run the whole stack on your own server, with one control plane.",
+  "start": "Get started",
+  "source": "View on GitHub",
+  "orbit": "FIG 01",
+  "orbitCaption": "YOUR INFRASTRUCTURE / YOUR RULES",
+  "installLabel": "INSTALL ON LINUX",
+  "copy": "Copy command",
+  "copied": "Copied",
+  "copyFailed": "Select and copy the command manually.",
+  "installNote": "Linux · Docker Engine with Buildx. Review the installer before running as root.",
+  "installGuide": "Installation guide",
+  "release": "Latest release",
+  "stars": "GitHub stars",
+  "figure": "FIG 02",
+  "dashboardLabel": "THE STARTSHIP DASHBOARD",
+  "dashboardAlt": "Startship’s workspace dashboard in light and dark mode, showing projects, containers, and deployment activity.",
+  "platformLabel": "01 / THE PLATFORM",
+  "platformTitle": "From source to server.",
+  "platformText": "Build, deploy, and operate from one place. The infrastructure stays yours.",
+  "features": {
+    "deploy": {
+      "title": "Build & deploy",
+      "text": "Deploy from Git or ZIP with Dockerfiles, Nixpacks, or Buildpacks. Run custom pipelines, preview branches, and keep the last healthy release serving.",
+      "link": "Explore pipelines"
+    },
+    "services": {
+      "title": "Services & apps",
+      "text": "Run PostgreSQL, Redis, and S3-compatible storage next to your code. Install self-hosted apps from recipes and connect them over private networks.",
+      "link": "Explore app recipes"
+    },
+    "traffic": {
+      "title": "Domains & HTTPS",
+      "text": "Route by hostname and path, issue Let’s Encrypt certificates, and apply workspace firewall and WAF rules.",
+      "link": "Set up routing"
+    },
+    "workspace": {
+      "title": "Workspaces & access",
+      "text": "Organize projects and services by workspace. Grant role-based permissions at the platform, workspace, or project level.",
+      "link": "Explore the docs"
+    },
+    "operate": {
+      "title": "Dashboard & CLI",
+      "text": "Watch builds and logs stream over WebSockets. Work in the browser or automate routine tasks with the Startship CLI.",
+      "link": "Read the CLI guide"
+    },
+    "backups": {
+      "title": "Backups & execution nodes",
+      "text": "Schedule service backups and restore persistent data. Place supported workloads on authorized Docker execution nodes.",
+      "link": "Read the node guide"
+    }
+  },
+  "productLabel": "02 / INSIDE STARTSHIP",
+  "productTitle": "From the first build to the rest of the stack.",
+  "productText": "A closer look at the tools you’ll use to ship and run your apps.",
+  "deployShot": "Deployment history & build output",
+  "deployAlt": "Startship Deployments view showing release history and streamed build output.",
+  "marketShot": "App marketplace",
+  "marketAlt": "Startship App marketplace showing available self-hosted app recipes.",
+  "finalLabel": "03 / GET STARTED",
+  "finalTitle": "Give your code a home.",
+  "finalText": "Have a Linux server and Docker? Follow the guide to ship your first project.",
+  "supportTitle": "Keep independent software shipping.",
+  "supportText": "Startship is open source under Apache 2.0. If it makes your work easier, support its development on GitHub Sponsors.",
+  "sponsor": "Sponsor on GitHub",
+  "footerText": "Open-source deployment on your own infrastructure.",
+  "footerProduct": "Product",
+  "gettingStarted": "Getting started",
+  "changelog": "Releases",
+  "footerProject": "Project",
+  "sponsorShort": "Sponsor",
+  "credit": "Built by",
+  "org": "Startship organization"
+}

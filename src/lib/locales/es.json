@@ -1,0 +1,85 @@
+{
+  "title": "Startship — Plataforma de despliegue autohospedada",
+  "description": "Desplegá aplicaciones web, APIs y sitios estáticos desde Git o ZIP. Startship es una plataforma de código abierto que corre en tu propio servidor con Docker.",
+  "skip": "Saltar al contenido",
+  "nav": "Navegación principal",
+  "platform": "Plataforma",
+  "documentation": "Docs",
+  "github": "GitHub",
+  "language": "Idioma",
+  "heroLabel": "PLATAFORMA DE DESPLIEGUE DE CÓDIGO ABIERTO",
+  "hero1": "Desplegá a",
+  "hero2": "tu manera.",
+  "heroText": "Desplegá apps, APIs y sitios estáticos desde Git o ZIP. Corré toda la infraestructura en tu propio servidor, desde un solo lugar.",
+  "start": "Primeros pasos",
+  "source": "Ver en GitHub",
+  "orbit": "FIG 01",
+  "orbitCaption": "TU INFRAESTRUCTURA / TUS REGLAS",
+  "installLabel": "INSTALACIÓN EN LINUX",
+  "copy": "Copiar comando",
+  "copied": "Copiado",
+  "copyFailed": "Seleccioná y copiá el comando manualmente.",
+  "installNote": "Linux · Docker Engine con Buildx. Revisá el instalador antes de ejecutarlo como root.",
+  "installGuide": "Guía de instalación",
+  "release": "Última versión",
+  "stars": "Estrellas en GitHub",
+  "figure": "FIG 02",
+  "dashboardLabel": "EL PANEL DE STARTSHIP",
+  "dashboardAlt": "Panel de Startship en modo claro y oscuro, con proyectos, contenedores y actividad de despliegue.",
+  "platformLabel": "01 / LA PLATAFORMA",
+  "platformTitle": "Del código al servidor.",
+  "platformText": "Compilá, desplegá y operá desde un solo lugar. La infraestructura sigue siendo tuya.",
+  "features": {
+    "deploy": {
+      "title": "Compilación y despliegue",
+      "text": "Desplegá desde Git o ZIP con Dockerfiles, Nixpacks o Buildpacks. Personalizá pipelines, probá ramas y mantené activa la última versión saludable.",
+      "link": "Explorar los pipelines"
+    },
+    "services": {
+      "title": "Servicios y apps",
+      "text": "Corré PostgreSQL, Redis y almacenamiento compatible con S3 junto a tu código. Instalá apps autohospedadas mediante recetas y conectalas en redes privadas.",
+      "link": "Explorar las recetas"
+    },
+    "traffic": {
+      "title": "Dominios y HTTPS",
+      "text": "Enrutá por dominio y ruta, emití certificados de Let’s Encrypt y aplicá reglas de firewall y WAF por espacio de trabajo.",
+      "link": "Configurar el enrutamiento"
+    },
+    "workspace": {
+      "title": "Espacios de trabajo y acceso",
+      "text": "Organizá proyectos y servicios por espacio de trabajo. Asigná permisos por rol en la plataforma, el espacio de trabajo o el proyecto.",
+      "link": "Explorar la documentación"
+    },
+    "operate": {
+      "title": "Panel y CLI",
+      "text": "Seguí compilaciones y logs en vivo por WebSocket. Trabajá desde el navegador o automatizá tareas con la CLI de Startship.",
+      "link": "Leer la guía de la CLI"
+    },
+    "backups": {
+      "title": "Copias de seguridad y nodos",
+      "text": "Programá copias de seguridad y restaurá datos persistentes. Ejecutá las cargas compatibles en nodos Docker autorizados.",
+      "link": "Leer la guía de nodos"
+    }
+  },
+  "productLabel": "02 / POR DENTRO",
+  "productTitle": "Desde la primera compilación hasta el resto de tu infraestructura.",
+  "productText": "Conocé las herramientas para desplegar y operar tus apps.",
+  "deployShot": "Historial de despliegues y logs de compilación",
+  "deployAlt": "Vista de despliegues de Startship con el historial y logs de compilación en vivo.",
+  "marketShot": "Catálogo de apps",
+  "marketAlt": "Catálogo de Startship con recetas de apps que podés autohospedar.",
+  "finalLabel": "03 / PRIMEROS PASOS",
+  "finalTitle": "Dale un hogar a tu código.",
+  "finalText": "¿Tenés un servidor Linux y Docker? Seguí la guía para desplegar tu primer proyecto.",
+  "supportTitle": "Apoyá el software independiente.",
+  "supportText": "Startship es de código abierto bajo Apache 2.0. Si te facilita el trabajo, apoyá su desarrollo en GitHub Sponsors.",
+  "sponsor": "Apoyar en GitHub",
+  "footerText": "Despliegue de código abierto en tu propia infraestructura.",
+  "footerProduct": "Producto",
+  "gettingStarted": "Primeros pasos",
+  "changelog": "Versiones",
+  "footerProject": "Proyecto",
+  "sponsorShort": "Apoyar",
+  "credit": "Creado por",
+  "org": "Organización Startship"
+}

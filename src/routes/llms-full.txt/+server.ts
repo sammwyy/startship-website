@@ -1,0 +1,6 @@
+import { full } from '#lib/agent-docs';
+
+export const prerender = true;
+export const GET = () => new Response(full, {
+  headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+});
