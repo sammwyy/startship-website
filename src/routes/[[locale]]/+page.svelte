@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import '@fontsource-variable/inter/latin.css';
+  import '@fontsource-variable/inter';
   import '@fontsource/instrument-serif/latin-400-italic.css';
   import '#lib/site.css';
   import Icon from '#lib/Icon.svelte';
