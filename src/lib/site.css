@@ -49,7 +49,7 @@ nav a:hover, .text-link:hover, .footer-group a:hover, .credit a:hover { color: v
 .theme-toggle:hover { color: var(--ink); }
 .theme-track { width: 29px; height: 17px; padding: 3px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .theme-track span { display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
-.theme-toggle[aria-pressed='true'] .theme-track span { transform: translateX(12px); }
+:root[data-theme='dark'] .theme-track span { transform: translateX(12px); }
 .hero-wrap { position: relative; isolation: isolate; overflow: clip; }
 .hero-art { position: absolute; z-index: -1; width: 940px; height: 940px; top: -165px; left: calc(50% - 240px); opacity: .27; pointer-events: none; mask-image: linear-gradient(90deg, transparent, #000 30%, #000 75%, transparent); }
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 84px; padding-block: 72px 58px; }
@@ -208,11 +208,11 @@ footer { border-top: 1px solid var(--border); }
   .actions .text-link { font-size: .72rem; }
   .hero-footnote { font-size: .57rem; max-width: none; margin-top: 17px; }
   .orbit { aspect-ratio: 1.4; width: calc(100% - 16px); margin-inline: auto; transform: rotate(-3deg); }
-  .orbit img { object-fit: cover; }
+  .orbit img { object-fit: contain; }
   .orbit-top, .orbit figcaption { left: 16px; right: 16px; font-size: .54rem; }
   .orbit-top { top: 14px; }
-  .orbit figcaption { bottom: 12px; padding-top: 8px; }
-  .hero-art { width: 800px; height: 800px; top: -70px; left: calc(50% - 400px); }
+  .orbit figcaption { bottom: 12px; padding-top: 8px; background: var(--lime); }
+  .hero-art { width: 800px; height: 800px; top: -70px; left: calc(50% - 400px); opacity: .14; }
   .hero-meta { gap: 10px; font-size: .56rem; padding-block: 11px; }
   .hero-meta a { gap: 7px; }
   .repo { gap: 3px 16px; }

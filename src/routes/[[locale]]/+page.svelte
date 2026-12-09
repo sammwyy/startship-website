@@ -18,6 +18,7 @@
   let copyTimer: ReturnType<typeof setTimeout> | undefined;
   let view = $state<'overview' | 'deployments' | 'environment' | 'marketplace'>('overview');
   let theme = $state<'light' | 'dark'>('light');
+  let ready = $state(false);
   let t = $derived(preferred?.messages ?? data.messages);
   let active = $derived(preferred?.locale ?? data.locale);
   let stars = $derived(live?.stars ?? data.stats.stars);
@@ -54,6 +55,7 @@
 
   onMount(() => {
     theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    ready = true;
     const colorPreference = matchMedia('(prefers-color-scheme: dark)');
     const followSystem = () => {
       try { if (localStorage.getItem('startship-theme')) return; } catch { /* Follow the system without storage. */ }
@@ -145,7 +147,7 @@
           aria-current={active === locale ? 'true' : undefined} onclick={() => rememberLocale(locale)} data-sveltekit-reload>{locales[locale].label}</a>
       {/each}
     </div>
-    <button class="theme-toggle" type="button" aria-label={t.darkMode} aria-pressed={theme === 'dark'} onclick={toggleTheme}>
+    <button class="theme-toggle" type="button" aria-label={t.darkMode} aria-pressed={ready ? theme === 'dark' : undefined} disabled={!ready} onclick={toggleTheme}>
       <Icon name="sun" width="16" height="16" /><span class="theme-track"><span></span></span><Icon name="moon" width="15" height="15" />
     </button>
   </div>
