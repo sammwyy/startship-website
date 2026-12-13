@@ -1,0 +1,82 @@
+---
+import { ArrowRight, Box, Database, GitBranch, Globe, LockKeyhole, Server } from '@lucide/astro';
+import type { Language } from '../content';
+import { routes } from '../routes';
+const { lang } = Astro.props as { lang: Language };
+const es = lang === 'es';
+---
+<div class="platform-surround">
+  <section class="platform-panel" aria-labelledby="platform-heading">
+    <div class="platform-heading">
+      <p class="eyebrow">{es ? 'Más que un botón de despliegue' : 'More than a deploy button'}</p>
+      <h2 id="platform-heading">{es ? 'Todo lo que tu app necesita.' : 'Everything around your app.'}<br /><span>{es ? 'Todo en tu servidor.' : 'All on your server.'}</span></h2>
+      <p>{es ? 'No juntes herramientas para cada tarea. Startship reúne el código, los datos y la infraestructura que los mantiene en línea.' : 'Stop stitching together a tool for every task. Startship brings your code, your data, and the infrastructure that keeps them online into one place.'}</p>
+    </div>
+    <div class="platform-pillars">
+      <article>
+        <div class="illustration source-illustration" aria-hidden="true"><GitBranch size={26} /><span></span><Box size={30} /><span></span><Server size={27} /></div>
+        <h3>{es ? 'Del repositorio al servidor.' : 'From repository to running.'}</h3>
+        <p>{es ? 'Conecta Git o sube un ZIP. Usa tu Dockerfile, Compose o un motor de compilación compatible, y sigue cada despliegue.' : 'Connect Git or upload a ZIP. Bring a Dockerfile, a Compose stack, or a supported build engine, and follow every release.'}</p>
+        <a href="#workflow">{es ? 'Recorre un despliegue' : 'Walk through a deployment'}<ArrowRight size={15} /></a>
+      </article>
+      <article>
+        <div class="illustration data-illustration" aria-hidden="true"><span><Database size={27} />PostgreSQL</span><LockKeyhole size={20} /><span><Box size={24} />app</span></div>
+        <h3>{es ? 'Dale un hogar a tus datos.' : 'Give your data a home.'}</h3>
+        <p>{es ? 'Crea bases de datos y servicios, conecta tus apps mediante redes privadas y conserva los datos con volúmenes y copias de seguridad.' : 'Run databases and services, connect them to apps over private networks, and keep data around with volumes and scheduled backups.'}</p>
+        <a href={routes.catalog[lang]}>{es ? 'Explora apps y servicios' : 'Explore apps and services'}<ArrowRight size={15} /></a>
+      </article>
+      <article>
+        <div class="illustration route-illustration" aria-hidden="true"><Globe size={24} /><span>your-app.com</span><LockKeyhole size={17} /></div>
+        <h3>{es ? 'Hazle lugar en internet.' : 'Make it yours on the web.'}</h3>
+        <p>{es ? 'Añade tu dominio y deja que Startship gestione HTTPS. Observa el estado de tus servicios y vuelve a una versión anterior si lo necesitas.' : 'Add your domain and let Startship handle HTTPS. Keep an eye on service health and return to a previous release when you need to.'}</p>
+        <a href="#reliability">{es ? 'Mira cómo se mantiene en línea' : 'See how it stays online'}<ArrowRight size={15} /></a>
+      </article>
+    </div>
+  </section>
+</div>
+<style>
+  .platform-surround { padding: 10px 24px 26px; background: #f6f8ef; }
+  .platform-panel { max-width: 1500px; margin: auto; padding: 84px max(5%, calc((100% - 1216px) / 2)); color: #f2f5eb; background: #14221b; border-radius: 28px; }
+  .platform-heading { max-width: 770px; }
+  .eyebrow { color: #aec99a; margin-bottom: 22px; }
+  h2 { font-size: clamp(35px, 4vw, 59px); line-height: 1.14; letter-spacing: -.05em; }
+  h2 span { color: #a4b69a; }
+  .platform-heading > p:last-child { max-width: 59ch; color: #b4c0b2; font-size: 16px; margin-top: 24px; }
+  .platform-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; margin-top: 54px; }
+  article { min-width: 0; }
+  .illustration { display: flex; align-items: center; justify-content: center; height: 136px; margin-bottom: 30px; color: #cff29a; background: #1a2d21; border: 1px solid #314232; border-radius: 12px; }
+  .source-illustration { gap: 13px; }
+  .source-illustration span { width: 22px; height: 1px; background: #6b8558; }
+  .data-illustration { gap: 13px; }
+  .data-illustration span { display: grid; justify-items: center; gap: 8px; font: 10px var(--mono); }
+  .data-illustration > svg { color: #809875; }
+  .route-illustration { gap: 10px; font: 12px var(--mono); }
+  .route-illustration > svg:last-child { color: #829e71; }
+  h3 { font-size: 22px; line-height: 1.25; letter-spacing: -.035em; }
+  article p { margin-top: 14px; color: #b4c0b2; font-size: 14px; line-height: 1.8; }
+  article a { display: inline-flex; gap: 8px; align-items: center; margin-top: 22px; color: #d8edc0; font-size: 13px; }
+  article a:hover { color: #fff; }
+  @media (max-width: 800px) {
+    .platform-surround { padding: 0 12px 12px; }
+    .platform-panel { padding: 48px 6%; border-radius: 19px; }
+    .platform-pillars { grid-template-columns: 1fr; gap: 34px; margin-top: 35px; }
+    article { display: grid; grid-template-columns: 140px 1fr; column-gap: 24px; }
+    .illustration { grid-row: span 3; height: 100%; min-height: 150px; margin: 0; }
+    .source-illustration { gap: 7px; }
+    .source-illustration span { width: 10px; }
+    .source-illustration :global(svg) { width: 22px; }
+    .data-illustration { gap: 7px; }
+    .data-illustration span { font-size: 8px; }
+    .route-illustration { flex-wrap: wrap; align-content: center; padding: 15px; }
+    article p { margin-top: 10px; }
+    article a { margin-top: 14px; }
+  }
+  @media (max-width: 520px) {
+    article { display: block; }
+    .illustration { min-height: 110px; height: 110px; margin-bottom: 20px; }
+    .source-illustration { gap: 20px; }
+    .data-illustration { gap: 25px; }
+    .data-illustration span { font-size: 10px; }
+    .platform-heading > p:last-child { font-size: 15px; }
+  }
+</style>

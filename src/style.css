@@ -37,7 +37,7 @@ summary::-webkit-details-marker { display: none; }
   --focus: #346406;
   color-scheme: light;
   color: var(--text);
-  background: #f6f7f3;
+  background: #f6f8ef;
 }
 .paper a:hover { color: #385d12; }
 p { color: var(--muted); }
@@ -90,43 +90,42 @@ p { color: var(--muted); }
   --focus: #345c20;
   color-scheme: light;
   color: var(--text);
-  background: #f4f3ed;
-  padding: 24px 0 70px;
+  background: #f6f8ef;
+  padding: 54px 0 64px;
 }
-.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; align-items: center; }
-.lead { padding: 24px 0; }
+.hero-grid { display: flex; justify-content: center; text-align: center; }
+.lead { padding: 0; width: 100%; }
 .eyebrow { font: 450 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .09em; }
 .lead .eyebrow { color: #586052; margin-bottom: 34px; }
 h1, h2, h3 { font-family: var(--display); font-weight: 550; letter-spacing: -.048em; line-height: 1.07; }
 h1 { font-size: min(6.45vw, 100px); line-height: 1; margin: 0 0 27px -.045em; letter-spacing: -.046em; }
 h1 span { color: #c4f685; }
-.hero h1 { font-size: clamp(64px, 7.2vw, 108px); line-height: 1.03; font-weight: 530; letter-spacing: -.055em; margin-bottom: 28px; }
-.hero h1 span { color: #687d53; }
+.hero h1 { font-size: clamp(66px, 7.3vw, 106px); line-height: 1.04; font-weight: 530; letter-spacing: -.055em; margin: 24px auto 25px; }
+.hero h1 span { color: #6b8058; }
 h2 { font-size: clamp(38px, 4.05vw, 62px); text-wrap: balance; }
 h3 { font-size: 22px; letter-spacing: -.035em; line-height: 1.22; }
 .lead .hero-intro {
-  max-width: 37ch;
+  max-width: 54ch;
+  margin-inline: auto;
   font-size: clamp(16px, 1.3vw, 18px);
-  line-height: 1.55;
+  line-height: 1.65;
   letter-spacing: -.008em;
   text-wrap: pretty;
 }
 .actions { margin-top: 32px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+.hero .actions { justify-content: center; margin-top: 28px; }
 .actions .primary { gap: 18px; }
 .hero .primary { color: #f5f7ec; background: #233524; border-color: #233524; box-shadow: none; min-height: 49px; }
 .hero .primary:hover { background: #344d31; }
 .tour-link { display: inline-flex; gap: 9px; align-items: center; font-size: 14px; font-weight: 500; padding-block: 12px; }
 .hero a:hover { color: #527634; }
 .hero .primary:hover { color: white; }
-.release-link { margin-top: 23px; }
-.hero .release-link { color: #656d5e; font-size: 11px; font-family: var(--mono); gap: 6px; }
-.mission-art { position: relative; margin: 0; width: 100%; background: #111f19; }
-.mission-art > img { width: 100%; aspect-ratio: 1 / 1.08; object-fit: cover; image-rendering: pixelated; }
-.mission-art figcaption { display: flex; justify-content: space-between; gap: 12px; position: absolute; inset: 22px 23px auto; color: #d4e0b5; font: 9px/1.5 var(--mono); letter-spacing: .03em; }
-.mission-art figcaption span:last-child { text-align: right; max-width: 15ch; }
-.orbit-sticker { position: absolute; bottom: 30px; left: -27px; transform: rotate(-8deg); background: #d4f59a; color: #20301b; padding: 19px 23px; display: flex; align-items: center; gap: 19px; border: 1px solid #b7d683; box-shadow: 4px 6px 0 #101b1733; }
-.orbit-sticker svg { width: 39px; height: 39px; }
-.orbit-sticker span { font: 550 10px/1.55 var(--mono); letter-spacing: .04em; }
+.hero-release { display: inline-flex; gap: 10px; align-items: center; border: 1px solid #d5ddca; padding: 6px 10px; border-radius: 50px; font: 10px/1.5 var(--mono); color: #48623b; }
+.hero-release span { padding-left: 10px; border-left: 1px solid #d0d9c3; font: 11px/1.5 var(--display); color: #526348; }
+.hero-note { margin-top: 21px; font-size: 11px; color: #626f58; }
+.product-stage { position: relative; background: #f6f8ef url('/mission.png') center top / max(100%, 1440px) auto no-repeat; }
+.section-intro { max-width: 60ch; margin-top: 22px; font-size: 16px; }
+#reliability > .eyebrow { margin-bottom: 24px; color: #b5cc9b; }
 .more {
   display: inline-flex;
   align-items: center;
@@ -249,30 +248,25 @@ html:has(dialog[open]) { overflow: hidden; }
   #faq h2 { position: static; }
   .questions { margin-top: 40px; }
   .actions .button { padding: 0 12px; font-size: 14px; }
-  .hero { padding-bottom: 50px; }
-  .hero-grid { gap: 4%; }
+  .hero { padding-bottom: 45px; }
   .lead .eyebrow { font-size: 10px; margin-bottom: 24px; }
   .lead .hero-intro { font-size: 15px; }
   .tour-link { font-size: 13px; }
-  .orbit-sticker { padding: 14px 17px; gap: 12px; left: -15px; bottom: 20px; }
-  .orbit-sticker svg { width: 29px; }
   .stories { column-gap: 26px; }
 }
 @media (max-width: 760px) {
-  .hero { padding: 16px 0 36px; }
-  .hero-grid { display: block; }
-  .lead { padding: 18px 0 38px; }
+  .hero { padding: 30px 0 34px; }
+  .lead { padding: 0; }
   h1 { font-size: min(14.8vw, 82px); margin: 0 auto 22px; }
-  .hero h1 { font-size: clamp(62px, 13.5vw, 92px); letter-spacing: -.05em; margin-left: -.045em; margin-bottom: 22px; }
-  .lead .hero-intro { max-width: 43ch; font-size: 16px; }
+  .hero h1 { font-size: clamp(48px, 12.6vw, 82px); letter-spacing: -.05em; margin: 26px auto 22px; }
+  html[lang=es] .hero h1 { font-size: clamp(34px, 9vw, 70px); }
+  .lead .hero-intro { max-width: 43ch; font-size: 15px; }
   .lead .eyebrow { margin-bottom: 23px; }
   .actions { margin-top: 25px; gap: 22px; }
   .actions .button { min-height: 46px; gap: 12px; }
-  .release-link { margin-top: 17px; }
-  .mission-art > img { aspect-ratio: 1.45; object-position: 50% 44%; }
-  .mission-art figcaption { font-size: 8px; }
-  .orbit-sticker { left: auto; right: 18px; bottom: -12px; padding: 10px 15px; }
-  .orbit-sticker span { font-size: 8px; }
+  .hero-release { gap: 7px; font-size: 9px; }
+  .hero-release span { font-size: 9px; padding-left: 7px; }
+  .hero-note { font-size: 10px; margin-top: 18px; }
   .stories { grid-template-columns: minmax(0, 1fr); gap: 45px; margin-top: 36px; }
   .block { padding: 60px 0; }
   .closing { padding: 75px 0 125px; }

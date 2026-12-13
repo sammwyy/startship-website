@@ -1,4 +1,4 @@
-"""Two-ink orbital print. Run with Python 3; no third-party dependencies.
+"""Two-ink topographic print. Run with Python 3; no third-party dependencies.
 
 Render continuous lighting first, then quantize with serpentine Floyd–Steinberg
 error diffusion. Every output pixel is one of two inks, not a noise overlay or
@@ -10,9 +10,9 @@ from pathlib import Path
 import struct
 import zlib
 
-WIDTH, HEIGHT = 800, 900
+WIDTH, HEIGHT = 2000, 680
 OUT = Path(__file__).resolve().parents[1] / "public" / "mission.png"
-INKS = bytes((17, 31, 25, 199, 239, 139))
+INKS = bytes((182, 204, 157, 246, 248, 239))
 
 
 def clamp(value):
@@ -20,41 +20,21 @@ def clamp(value):
 
 
 def tone(x, y):
-    dx, dy = (x - 416) / 210, (y - 382) / 210
-    u, v = .91 * dx - .415 * dy, .415 * dx + .91 * dy
-    radius = math.hypot(dx, dy)
-    # A grazing light and atmospheric limb describe the solid sphere.
-    shade = .025 + .08 * math.exp(-abs(radius - 1) * 9)
-    if radius < 1:
-        z = math.sqrt(1 - radius * radius)
-        light = clamp(-.63 * dx - .51 * dy + .45 * z)
-        latitude = v * .9 - z * .21
-        clouds = math.sin(latitude * 54 + math.sin(u * 7) * .8)
-        clouds += .45 * math.sin(latitude * 143 + u * 3)
-        shade = .065 + light ** .8 * (.73 + .045 * clouds)
-        shade += .2 * math.exp(-z * 13)
-    # Ring plane, with the rear half correctly occluded by the globe.
-    ring = math.hypot(u, v / .255)
-    if (radius >= 1 or v > 0) and 1.22 < ring < 1.92:
-        grain = .5 + .5 * math.sin(ring * 370)
-        density = .56 + .24 * grain
-        density *= 1 - .7 * clamp((u - .6) * 5)
-        if 1.59 < ring < 1.66:
-            density *= .12
-        shade = density
-    # Silhouetted dunes anchor the print; distant ridges catch the same light.
-    for ridge, base in enumerate((715, 766, 827)):
-        height = base + 22 * math.sin(x / 125 + ridge * 2)
-        height += 12 * math.sin(x / 59 + ridge)
-        if y > height:
-            distance = y - height
-            shade = (.21 - ridge * .065) * math.exp(-distance / 42)
-            shade += .018 * (.5 + .5 * math.sin(x * .12 + y * .25))
-    # Sparse stars are part of the source image, before error diffusion.
-    for sx, sy, size in ((92, 139, 2), (641, 110, 2), (708, 557, 1), (167, 570, 1)):
-        if abs(x - sx) + abs(y - sy) <= size:
-            shade = .95
-    return clamp(shade)
+    # A broad topographic landscape, not a cropped poster. The center stays
+    # quiet so the actual dashboard, rather than decoration, is the subject.
+    shade = 1.0
+    for ridge in range(5):
+        profile = 240 + ridge * 68
+        profile += 105 * math.sin(x / 390 + ridge * .65)
+        profile += 34 * math.sin(x / 127 + ridge * .43)
+        if y > profile:
+            depth = y - profile
+            light = .84 - ridge * .095
+            shade = light + .1 * (1 - math.exp(-depth / 52))
+            shade += .04 * math.sin(x / 19 + y / 36) * math.exp(-depth / 100)
+    # Leave real unprinted paper above the ridgeline and at the outer edges.
+    fade = clamp((HEIGHT - y) / 130)
+    return clamp(1 - (1 - shade) * fade)
 
 
 def diffuse(field):

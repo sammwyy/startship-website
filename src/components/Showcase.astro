@@ -74,12 +74,14 @@ const icons = [LayoutGrid, Rocket, Layers, AppWindow];
 </script>
 <style>
   #platform {
-    padding-top: clamp(55px, 6vw, 90px);
-    padding-bottom: clamp(55px, 6vw, 90px);
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+    padding-bottom: 32px;
   }
-  .tour { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 34px; }
+  .tour { display: flex; align-items: center; justify-content: space-between; gap: 35px; margin-top: 35px; }
   .eyebrow { margin-bottom: 19px; color: #5c6555; }
-  .tour h2 { max-width: 14ch; font-size: clamp(35px, 3.9vw, 58px); }
+  .tour h2 { max-width: 24ch; font-size: clamp(25px, 2.5vw, 35px); }
   .switcher:not([hidden]) { display: flex; gap: 5px; flex-wrap: wrap; justify-content: end; max-width: 50%; }
   .switcher button {
     display: flex;
@@ -106,11 +108,13 @@ const icons = [LayoutGrid, Rocket, Layers, AppWindow];
   .switcher button[aria-pressed=true] { grid-template-rows: auto 1fr; }
   button[aria-pressed=true] > span { opacity: 1; }
   #preview {
-    padding: clamp(8px, 1.3vw, 20px);
-    background: #e4e8db;
-    border: 1px solid #d3d9c9;
-    border-radius: 10px;
+    order: -1;
+    padding: clamp(5px, .65vw, 10px);
+    background: #d4ddc4;
+    border: 1px solid #becdae;
+    border-radius: 13px;
     position: relative;
+    box-shadow: 0 30px 65px -30px #2944144d;
   }
   .frame { display: grid; position: relative; }
   .frame a {
@@ -144,10 +148,9 @@ const icons = [LayoutGrid, Rocket, Layers, AppWindow];
   .viewer:focus-visible { outline-offset: -3px; }
   #lightbox :global(img) { width: min(96vw, 148dvh, 1440px); }
   @media (max-width: 1000px) {
-    #platform { display: block; }
-    .tour { display: block; margin-bottom: 20px; }
+    .tour { display: block; margin-top: 28px; }
     .tour h2 { max-width: 21ch; }
-    .switcher:not([hidden]) { display: flex; margin: 26px 0 0; max-width: none; justify-content: start; }
+    .switcher:not([hidden]) { display: flex; margin: 20px 0 0; max-width: none; justify-content: start; }
     .switcher button { display: flex; justify-content: center; padding: 0 4px; font-size: 14px; gap: 6px; min-height: 44px; border-left: none; border-bottom: 2px solid #d6d9d2; }
     button > span { display: none; }
     .frame p { display: block; font-size: 14px; padding: 22px 0 4px; color: #232b23; text-align: center; text-wrap: balance; }
