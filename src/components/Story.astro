@@ -1,0 +1,19 @@
+---
+import { copy, type Language } from '../content';
+import ReleaseDemo from './ReleaseDemo.astro';
+import Network from './Network.astro';
+
+interface Props { lang: Language; topic: 'deployments' | 'infrastructure' }
+const { lang, topic } = Astro.props;
+const story = copy[lang][topic];
+---
+<section id={topic} aria-labelledby={`${topic}-title`}>
+  <h3 id={`${topic}-title`}>{story.heading}</h3>
+  <p>{story.intro}</p>
+  {topic === 'deployments' ? <ReleaseDemo lang={lang} /> : <Network lang={lang} />}
+</section>
+<style>
+  section { display: flex; flex-direction: column; min-width: 0; }
+  p { margin: 12px 0 28px; max-width: 50ch; text-wrap: pretty; }
+  h3 { font-size: clamp(23px, 2vw, 28px); }
+</style>

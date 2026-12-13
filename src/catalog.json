@@ -1,0 +1,882 @@
+{
+  "recipes": [
+    {
+      "id": "gitea",
+      "name": "Gitea",
+      "category": "dev-tools",
+      "color": "#609926"
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "category": "dev-tools",
+      "color": "#FC6D26"
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "category": "automation",
+      "color": "#EA4B71"
+    },
+    {
+      "id": "nextcloud",
+      "name": "Nextcloud",
+      "category": "files",
+      "color": "#0082C9"
+    },
+    {
+      "id": "wordpress",
+      "name": "WordPress",
+      "category": "web",
+      "color": "#21759B"
+    },
+    {
+      "id": "jellyfin",
+      "name": "Jellyfin",
+      "category": "media",
+      "color": "#00A4DC"
+    },
+    {
+      "id": "ghost",
+      "name": "Ghost",
+      "category": "web",
+      "color": "#15171A"
+    },
+    {
+      "id": "mattermost",
+      "name": "Mattermost",
+      "category": "communication",
+      "color": "#0058CC"
+    },
+    {
+      "id": "seven-days-to-die",
+      "name": "7 Days to Die Server",
+      "category": "games",
+      "color": null
+    },
+    {
+      "id": "adguard-home",
+      "name": "AdGuard Home",
+      "category": "networking",
+      "color": "#68BC71"
+    },
+    {
+      "id": "ampache",
+      "name": "Ampache",
+      "category": "media",
+      "color": null
+    },
+    {
+      "id": "anythingllm",
+      "name": "AnythingLLM",
+      "category": "ai",
+      "color": null
+    },
+    {
+      "id": "appsmith",
+      "name": "Appsmith",
+      "category": "web",
+      "color": "#2A2F3D"
+    },
+    {
+      "id": "ark",
+      "name": "ARK Dedicated Server",
+      "category": "games",
+      "color": null
+    },
+    {
+      "id": "audiobookshelf",
+      "name": "Audiobookshelf",
+      "category": "media",
+      "color": "#82612C"
+    },
+    {
+      "id": "authelia",
+      "name": "Authelia",
+      "category": "networking",
+      "color": "#113155"
+    },
+    {
+      "id": "authentik",
+      "name": "Authentik",
+      "category": "networking",
+      "color": "#FD4B2D"
+    },
+    {
+      "id": "beszel",
+      "name": "Beszel Hub",
+      "category": "dev-tools",
+      "color": null
+    },
+    {
+      "id": "budibase",
+      "name": "Budibase",
+      "category": "web",
+      "color": "#000000"
+    },
+    {
+      "id": "caddy",
+      "name": "Caddy",
+      "category": "networking",
+      "color": "#1F88C0"
+    },
+    {
+      "id": "calibre-web",
+      "name": "Calibre-Web",
+      "category": "media",
+      "color": "#45B29D"
+    },
+    {
+      "id": "code-server",
+      "name": "Code Server",
+      "category": "dev-tools",
+      "color": null
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "category": "ai",
+      "color": null
+    },
+    {
+      "id": "crowdsec",
+      "name": "CrowdSec Local API",
+      "category": "networking",
+      "color": null
+    },
+    {
+      "id": "cs2",
+      "name": "CS2 Dedicated Server",
+      "category": "games",
+      "color": null
+    },
+    {
+      "id": "directus",
+      "name": "Directus",
+      "category": "web",
+      "color": "#263238"
+    },
+    {
+      "id": "drone-ci",
+      "name": "Drone CI",
+      "category": "dev-tools",
+      "color": "#212121"
+    },
+    {
+      "id": "element",
+      "name": "Element",
+      "category": "communication",
+      "color": "#0DBD8B"
+    },
+    {
+      "id": "emby",
+      "name": "Emby",
+      "category": "media",
+      "color": "#52B54B"
+    },
+    {
+      "id": "factorio",
+      "name": "Factorio Server",
+      "category": "games",
+      "color": null
+    },
+    {
+      "id": "file-browser",
+      "name": "File Browser",
+      "category": "files",
+      "color": null
+    },
+    {
+      "id": "flarum",
+      "name": "Flarum",
+      "category": "web",
+      "color": null
+    },
+    {
+      "id": "forgejo",
+      "name": "Forgejo",
+      "category": "dev-tools",
+      "color": "#FB923C"
+    },
+    {
+      "id": "frp",
+      "name": "FRP Server",
+      "category": "networking",
+      "color": null
+    },
+    {
+      "id": "garrys-mod",
+      "name": "Garry's Mod Server",
+      "category": "games",
+      "color": null
+    },
+    {
+      "id": "gogs",
+      "name": "Gogs",
+      "category": "dev-tools",
+      "color": null
+    },
+    {
+      "id": "grocy",
+      "name": "Grocy",
+      "category": "automation",
+      "color": "#337AB7"
+    },
+    {
+      "id": "headscale",
+      "name": "Headscale",
+      "category": "networking",
+      "color": null
+    },
+    {
+      "id": "hedgedoc",
+      "name": "HedgeDoc",
+      "category": "dev-tools",
+      "color": null
+    },
+    {
+      "id": "home-assistant",
+      "name": "Home Assistant",
+      "category": "automation",
+      "color": "#18BCF2"
+    },
+    {
+      "id": "immich",
+      "name": "Immich",
+      "category": "files",
+      "color": "#4250AF"
+    },
+    {
+      "id": "invokeai",
+      "name": "InvokeAI",
+      "category": "ai",
+      "color": null
+    },
+    {
+      "id": "it-tools",
+      "name": "IT-Tools",
+      "category": "automation",
+      "color": null
+    },
+    {
+      "id": "jenkins",
+      "name": "Jenkins",
+      "category": "dev-tools",
+      "color": "#D24939"
+    },
+    {
+      "id": "jitsi-meet",
+      "name": "Jitsi Meet",
+      "category": "communication",
+      "color": "#97979A"
+    },
+    {
+      "id": "kavita",
+      "name": "Kavita",
+      "category": "media",
+      "color": null
+    },
+    {
+      "id": "koel",
+      "name": "Koel",
+      "category": "media",
+      "color": null
+    },
+    {
+      "id": "komga",
+      "name": "Komga",
+      "category": "media",
+      "color": null
+    },
+    {
+      "id": "linkwarden",
+      "name": "Linkwarden",
+      "category": "automation",
+      "color": null
+    },
+    {
+      "id": "localai",
+      "name": "LocalAI",
+      "category": "ai",
+      "color": null
+    },
+    {
+      "id": "luanti",
+      "name": "Luanti Server",
+      "category": "games",
+      "color": null
+    },
+    {
+      "id": "dendrite",
+      "name": "Matrix Dendrite",
+      "category": "communication",
+      "color": null
+    },
+    {
+      "id": "matrix-synapse",
+      "name": "Matrix Synapse",
+      "category": "communication",
+      "color": "#000000"
+    },
+    {
+      "id": "mealie",
+      "name": "Mealie",
+      "category": "automation",
+      "color": null
+    },
+    {
+      "id": "memos",
+      "name": "Memos",
+      "category": "automation",
+      "color": null
+    },
+    {
+      "id": "metabase",
+      "name": "Metabase",
+      "category": "web",
+      "color": "#509EE3"
+    },
+    {
+      "id": "metube",
+      "name": "MeTube",
+      "category": "media",
+      "color": null
+    },
+    {
+      "id": "minecraft",
+      "name": "Minecraft",
+      "category": "games",
+      "color": null
+    },
+    {
+      "id": "mumble",
+      "name": "Mumble",
+      "category": "communication",
+      "color": "#000000"
+    },
+    {
+      "id": "navidrome",
+      "name": "Navidrome",
+      "category": "media",
+      "color": null
+    },
+    {
+      "id": "nginx-proxy-manager",
+      "name": "Nginx Proxy Manager",
+      "category": "networking",
+      "color": "#F15833"
+    },
+    {
+      "id": "nocodb",
+      "name": "NocoDB",
+      "category": "web",
+      "color": null
+    },
+    {
+      "id": "node-red",
+      "name": "Node-RED",
+      "category": "automation",
+      "color": "#8F0000"
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "category": "ai",
+      "color": "#000000"
+    },
+    {
+      "id": "onedev",
+      "name": "OneDev",
+      "category": "dev-tools",
+      "color": null
+    },
+    {
+      "id": "open-webui",
+      "name": "Open WebUI",
+      "category": "ai",
+      "color": null
+    },
+    {
+      "id": "openttd",
+      "name": "OpenTTD Server",
+      "category": "games",
+      "color": null
+    },
+    {
+      "id": "owncloud",
+      "name": "ownCloud",
+      "category": "files",
+      "color": "#041E42"
+    },
+    {
+      "id": "palworld",
+      "name": "Palworld Dedicated Server",
+      "category": "games",
+      "color": null
+    },
+    {
+      "id": "paperless-ngx",
+      "name": "Paperless-ngx",
+      "category": "files",
+      "color": "#17541F"
+    },
+    {
+      "id": "photoprism",
+      "name": "PhotoPrism",
+      "category": "files",
+      "color": null
+    },
+    {
+      "id": "pi-hole",
+      "name": "Pi-hole",
+      "category": "networking",
+      "color": "#96060C"
+    },
+    {
+      "id": "plausible",
+      "name": "Plausible Analytics",
+      "category": "web",
+      "color": null
+    },
+    {
+      "id": "plex",
+      "name": "Plex",
+      "category": "media",
+      "color": "#EBAF00"
+    },
+    {
+      "id": "project-zomboid",
+      "name": "Project Zomboid Server",
+      "category": "games",
+      "color": null
+    },
+    {
+      "id": "rocket-chat",
+      "name": "Rocket.Chat",
+      "category": "communication",
+      "color": null
+    },
+    {
+      "id": "satisfactory",
+      "name": "Satisfactory Dedicated Server",
+      "category": "games",
+      "color": null
+    },
+    {
+      "id": "seafile",
+      "name": "Seafile",
+      "category": "files",
+      "color": null
+    },
+    {
+      "id": "searxng",
+      "name": "SearXNG",
+      "category": "ai",
+      "color": "#3050FF"
+    },
+    {
+      "id": "sftpgo",
+      "name": "SFTPGo",
+      "category": "files",
+      "color": null
+    },
+    {
+      "id": "stable-diffusion-webui",
+      "name": "Stable Diffusion WebUI",
+      "category": "ai",
+      "color": null
+    },
+    {
+      "id": "stirling-pdf",
+      "name": "Stirling PDF",
+      "category": "automation",
+      "color": null
+    },
+    {
+      "id": "syncthing",
+      "name": "Syncthing",
+      "category": "files",
+      "color": "#0891D1"
+    },
+    {
+      "id": "teamspeak",
+      "name": "TeamSpeak",
+      "category": "communication",
+      "color": "#4B69B6"
+    },
+    {
+      "id": "terraria",
+      "name": "Terraria Server",
+      "category": "games",
+      "color": null
+    },
+    {
+      "id": "traefik",
+      "name": "Traefik",
+      "category": "networking",
+      "color": null
+    },
+    {
+      "id": "triliumnext",
+      "name": "TriliumNext Notes",
+      "category": "automation",
+      "color": null
+    },
+    {
+      "id": "umami",
+      "name": "Umami",
+      "category": "web",
+      "color": "#000000"
+    },
+    {
+      "id": "uptime-kuma",
+      "name": "Uptime Kuma",
+      "category": "dev-tools",
+      "color": "#5CDD8B"
+    },
+    {
+      "id": "valheim",
+      "name": "Valheim Dedicated Server",
+      "category": "games",
+      "color": null
+    },
+    {
+      "id": "vaultwarden",
+      "name": "Vaultwarden",
+      "category": "automation",
+      "color": "#000000"
+    },
+    {
+      "id": "vikunja",
+      "name": "Vikunja",
+      "category": "automation",
+      "color": null
+    },
+    {
+      "id": "vintage-story",
+      "name": "Vintage Story Server",
+      "category": "games",
+      "color": null
+    },
+    {
+      "id": "wallabag",
+      "name": "Wallabag",
+      "category": "automation",
+      "color": "#3F6184"
+    },
+    {
+      "id": "woodpecker-ci",
+      "name": "Woodpecker CI",
+      "category": "dev-tools",
+      "color": null
+    },
+    {
+      "id": "zulip",
+      "name": "Zulip",
+      "category": "communication",
+      "color": "#6492FE"
+    }
+  ],
+  "services": [
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "category": "database",
+      "color": "#4169E1"
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "category": "cache",
+      "color": "#FF4438"
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "category": "database",
+      "color": "#47A248"
+    },
+    {
+      "id": "rabbitmq",
+      "name": "RabbitMQ",
+      "category": "queue",
+      "color": "#FF6600"
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "category": "observability",
+      "color": "#F46800"
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "category": "database",
+      "color": "#4479A1"
+    },
+    {
+      "id": "clickhouse",
+      "name": "ClickHouse",
+      "category": "database",
+      "color": "#FFCC01"
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "category": "observability",
+      "color": "#E6522C"
+    },
+    {
+      "id": "activemq",
+      "name": "ActiveMQ",
+      "category": "queue",
+      "color": null
+    },
+    {
+      "id": "pulsar",
+      "name": "Apache Pulsar",
+      "category": "queue",
+      "color": "#188FFF"
+    },
+    {
+      "id": "solr",
+      "name": "Apache Solr",
+      "category": "search",
+      "color": "#D9411E"
+    },
+    {
+      "id": "arangodb",
+      "name": "ArangoDB",
+      "category": "database",
+      "color": "#DDE072"
+    },
+    {
+      "id": "artemis",
+      "name": "Artemis",
+      "category": "queue",
+      "color": null
+    },
+    {
+      "id": "cassandra",
+      "name": "Cassandra",
+      "category": "database",
+      "color": "#1287B1"
+    },
+    {
+      "id": "cockroachdb",
+      "name": "CockroachDB",
+      "category": "database",
+      "color": null
+    },
+    {
+      "id": "couchdb",
+      "name": "CouchDB",
+      "category": "database",
+      "color": "#E42528"
+    },
+    {
+      "id": "dragonflydb",
+      "name": "DragonflyDB",
+      "category": "cache",
+      "color": null
+    },
+    {
+      "id": "elasticsearch",
+      "name": "Elasticsearch",
+      "category": "search",
+      "color": "#005571"
+    },
+    {
+      "id": "emqx",
+      "name": "EMQX",
+      "category": "queue",
+      "color": null
+    },
+    {
+      "id": "ferretdb",
+      "name": "FerretDB",
+      "category": "database",
+      "color": "#042133"
+    },
+    {
+      "id": "firebird",
+      "name": "Firebird",
+      "category": "database",
+      "color": null
+    },
+    {
+      "id": "foundationdb",
+      "name": "FoundationDB",
+      "category": "database",
+      "color": null
+    },
+    {
+      "id": "influxdb",
+      "name": "InfluxDB",
+      "category": "database",
+      "color": "#22ADF6"
+    },
+    {
+      "id": "jaeger",
+      "name": "Jaeger",
+      "category": "observability",
+      "color": "#66CFE3"
+    },
+    {
+      "id": "kafka",
+      "name": "Kafka",
+      "category": "queue",
+      "color": "#231F20"
+    },
+    {
+      "id": "keydb",
+      "name": "KeyDB",
+      "category": "cache",
+      "color": null
+    },
+    {
+      "id": "loki",
+      "name": "Loki",
+      "category": "observability",
+      "color": null
+    },
+    {
+      "id": "mariadb",
+      "name": "MariaDB",
+      "category": "database",
+      "color": "#003545"
+    },
+    {
+      "id": "meilisearch",
+      "name": "Meilisearch",
+      "category": "search",
+      "color": "#FF5CAA"
+    },
+    {
+      "id": "memcached",
+      "name": "Memcached",
+      "category": "cache",
+      "color": null
+    },
+    {
+      "id": "minio",
+      "name": "MinIO",
+      "category": "storage",
+      "color": "#C72E49"
+    },
+    {
+      "id": "mosquitto",
+      "name": "Mosquitto",
+      "category": "queue",
+      "color": "#3C5280"
+    },
+    {
+      "id": "nats",
+      "name": "NATS",
+      "category": "queue",
+      "color": null
+    },
+    {
+      "id": "neo4j",
+      "name": "Neo4j",
+      "category": "database",
+      "color": "#4581C3"
+    },
+    {
+      "id": "opensearch",
+      "name": "OpenSearch",
+      "category": "search",
+      "color": "#005EB8"
+    },
+    {
+      "id": "opentelemetry-collector",
+      "name": "OpenTelemetry Collector",
+      "category": "observability",
+      "color": "#000000"
+    },
+    {
+      "id": "percona",
+      "name": "Percona Server",
+      "category": "database",
+      "color": null
+    },
+    {
+      "id": "questdb",
+      "name": "QuestDB",
+      "category": "database",
+      "color": null
+    },
+    {
+      "id": "redpanda",
+      "name": "Redpanda",
+      "category": "queue",
+      "color": null
+    },
+    {
+      "id": "scylladb",
+      "name": "ScyllaDB",
+      "category": "database",
+      "color": "#6CD5E7"
+    },
+    {
+      "id": "seaweedfs",
+      "name": "SeaweedFS",
+      "category": "storage",
+      "color": null
+    },
+    {
+      "id": "surrealdb",
+      "name": "SurrealDB",
+      "category": "database",
+      "color": "#FF00A0"
+    },
+    {
+      "id": "tidb",
+      "name": "TiDB",
+      "category": "database",
+      "color": null
+    },
+    {
+      "id": "timescaledb",
+      "name": "TimescaleDB",
+      "category": "database",
+      "color": null
+    },
+    {
+      "id": "typesense",
+      "name": "Typesense",
+      "category": "search",
+      "color": null
+    },
+    {
+      "id": "valkey",
+      "name": "Valkey",
+      "category": "cache",
+      "color": null
+    },
+    {
+      "id": "vector",
+      "name": "Vector",
+      "category": "observability",
+      "color": null
+    },
+    {
+      "id": "vernemq",
+      "name": "VerneMQ",
+      "category": "queue",
+      "color": null
+    },
+    {
+      "id": "victoriametrics",
+      "name": "VictoriaMetrics",
+      "category": "database",
+      "color": "#621773"
+    },
+    {
+      "id": "yugabytedb",
+      "name": "YugabyteDB",
+      "category": "database",
+      "color": null
+    }
+  ]
+}

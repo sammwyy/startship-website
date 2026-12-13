@@ -1,0 +1,70 @@
+---
+import { ArrowRight, PanelsTopLeft } from '@lucide/astro';
+import Catalog from './Catalog.astro';
+import Features from './Features.astro';
+import Showcase from './Showcase.astro';
+import Story from './Story.astro';
+import Technologies from './Technologies.astro';
+import { copy, type Language } from '../content';
+import { routes } from '../routes';
+
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+
+<section class="hero" aria-labelledby="headline">
+  <div class="space" aria-hidden="true">
+    <img src="/valley.webp" width="2000" height="900" alt="" fetchpriority="high" />
+  </div>
+  <div class="wrap">
+    <div class="lead">
+      <h1 id="headline">
+        {t.hero[0]} <br />
+        <span>{t.hero[1]}</span>
+      </h1>
+      <p>{t.intro}</p>
+      <div class="actions">
+        <a href={routes.install[lang]} class="button primary">
+          {t.install} <ArrowRight size={17} stroke-width={2.25} />
+        </a>
+        <a href="#platform" class="button secondary">
+          <PanelsTopLeft size={16} /> {t.tour}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<Technologies lang={lang} />
+
+<div class="paper">
+  <Showcase lang={lang} />
+  <Catalog lang={lang} />
+</div>
+
+<section id="workflow" class="wrap block" aria-labelledby="workflow-title">
+  <h2 id="workflow-title">{t.control}</h2>
+  <div class="stories">
+    <Story lang={lang} topic="deployments" />
+    <Story lang={lang} topic="infrastructure" />
+  </div>
+</section>
+
+<Features lang={lang} />
+
+<section id="faq" class="paper block" aria-labelledby="faq-title">
+  <div class="wrap">
+  <h2 id="faq-title">{t.questions}</h2>
+  <dl class="questions">
+    {t.answers.map(([question, answer]) => (
+      <div>
+        <dt>{question}</dt>
+        <dd>{answer}</dd>
+      </div>
+    ))}
+  </dl>
+  </div>
+</section>

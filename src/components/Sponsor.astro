@@ -1,0 +1,57 @@
+---
+import { ArrowUpRight, Heart } from '@lucide/astro';
+import { repo, sponsor, type Language } from '../content';
+
+interface Props { lang: Language }
+const es = Astro.props.lang === 'es';
+const ways = es ? [
+  ['Cuéntanos qué falló', 'Abre un issue con la versión y los pasos para reproducir el problema.', 'issues'],
+  ['Propón una mejora', 'Revisa los cambios en curso y comparte tus aportes al código o las guías.', 'pulls'],
+  ['Comparte Startship', 'Dale una estrella en GitHub o recomienda el repositorio a tu equipo.', ''],
+] : [
+  ['Report a bug', 'Open an issue with your version and the steps to reproduce the problem.', 'issues'],
+  ['Contribute a fix', 'Review work in progress and contribute changes to the code or the guides.', 'pulls'],
+  ['Share Startship', 'Star the repository on GitHub or share it with your team.', ''],
+];
+---
+<section class="support wrap">
+  <div>
+    <h1>{es ? 'Apoya a' : 'Sponsor'} <span>Startship.</span></h1>
+    <p>{es
+      ? 'Si usas Startship para desplegar tus proyectos, puedes apoyar directamente a Sammwy, quien mantiene la plataforma. Tu aporte ayuda a dedicar tiempo a corregir errores, probar versiones y mantener el catálogo.'
+      : 'If you use Startship to ship your projects, you can support Sammwy, its maintainer, directly. Your sponsorship helps make time for bug fixes, release testing, and catalog maintenance.'}</p>
+    <a href={sponsor} class="button primary"><Heart size={17} />{es ? 'Patrocinar en GitHub' : 'Sponsor on GitHub'}<ArrowUpRight size={16} /></a>
+    <small>{es ? 'GitHub Sponsors gestiona los pagos. Startship sigue siendo gratuito bajo Apache 2.0.' : 'GitHub Sponsors handles payments. Startship stays free under Apache 2.0.'}</small>
+  </div>
+  <img src="/heart.webp" width="780" height="580" alt="" />
+</section>
+<section class="ways paper block">
+  <div class="wrap">
+    <h2>{es ? 'Otras formas de colaborar' : 'Other ways to help'}</h2>
+    <div class="links">
+      {ways.map(([title, text, path]) => (
+        <a href={path ? `${repo}/${path}` : repo}>
+          <h3>{title}<ArrowUpRight size={18} /></h3>
+          <p>{text}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .support { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: 5%; padding: clamp(64px, 8vw, 130px) 0; }
+  h1 { font-size: clamp(68px, 6.4vw, 96px); }
+  h1 span { display: block; }
+  .support p { font-size: clamp(16px, 1.3vw, 19px); max-width: 49ch; text-wrap: pretty; }
+  .button { margin: 30px 0 15px; }
+  small { display: block; color: var(--muted); max-width: 48ch; text-wrap: pretty; }
+  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6%; margin-top: 44px; }
+  .links a { border-top: 1px solid var(--line); padding: 24px 0 8px; }
+  h3 { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 10px; }
+  @media (max-width: 760px) {
+    .support { display: block; padding: 38px 0 25px; }
+    h1 { font-size: clamp(50px, 13vw, 76px); }
+    img { width: min(95%, 370px); margin: 15px auto 0; }
+    .links { grid-template-columns: 1fr; gap: 18px; margin-top: 30px; }
+  }
+</style>

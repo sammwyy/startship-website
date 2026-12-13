@@ -1,0 +1,114 @@
+---
+import { Box, Check, GitBranch, HeartPulse, Route, X } from '@lucide/astro';
+import type { Language } from '../content';
+
+interface Props { lang: Language }
+const es = Astro.props.lang === 'es';
+const stages = es ? ['Compilar', 'Pruebas', 'Estado', 'Tráfico'] : ['Build', 'Test', 'Health', 'Traffic'];
+const icons = [Box, Check, HeartPulse, Route];
+---
+<div class="example release">
+  <div class="demo-bar">
+    <span><GitBranch size={16} /> storefront / main</span>
+    <span>{es ? 'Simulación' : 'Simulation'}</span>
+  </div>
+  <fieldset>
+    <legend>{es ? 'Resultado del control de estado' : 'Health check result'}</legend>
+    <label><input type="radio" name="outcome" value="pass" checked />{es ? 'Correcto' : 'Healthy'}</label>
+    <label><input type="radio" name="outcome" value="fail" />{es ? 'Fallido' : 'Failed check'}</label>
+  </fieldset>
+  <ol>
+    {stages.map((stage, i) => {
+      const Icon = icons[i];
+      return (
+        <li>
+          <span><Icon size={20} />{i === 2 && <X size={20} />}</span>
+          {stage}
+        </li>
+      );
+    })}
+  </ol>
+  <div class="result" aria-live="polite">
+    <div class="pass">
+      <code>GET /health &nbsp; <b>200 OK</b></code>
+      <p>{es ? 'La versión 42 ya recibe el tráfico de producción.' : 'Release 42 now serves production traffic.'}</p>
+    </div>
+    <div class="fail">
+      <code>GET /health &nbsp; <b>503 Service Unavailable</b></code>
+      <p>{es ? 'La versión 42 no está lista. La 41 sigue en línea.' : 'Release 42 isn’t ready. Release 41 stays online.'}</p>
+    </div>
+  </div>
+</div>
+<style>
+  fieldset { display: flex; gap: 4px; border: 0; padding: 0; margin: 24px auto 0; width: fit-content; min-width: 0; }
+  legend { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #b6bbba;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  label:hover { background: #ffffff08; }
+  label:has(:checked) { color: white; background: linear-gradient(#303333, #202323); border-color: #393d3d; box-shadow: inset 0 1px #ffffff12; }
+  input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+  label:has(:focus-visible) { outline: 2px solid var(--lime); outline-offset: 2px; }
+  ol { display: flex; list-style: none; margin: 30px 0; padding: 0 5%; }
+  @media (min-width: 761px) {
+    fieldset { margin-top: 34px; }
+    ol { margin: 42px 0 34px; }
+  }
+  li {
+    flex: 1;
+    position: relative;
+    color: #d9dddd;
+    font-size: 13px;
+    text-align: center;
+    --signal: var(--lime);
+  }
+  li span {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    background: #161b17;
+    color: var(--signal);
+    border: 1px solid color-mix(in srgb, var(--signal) 34%, #151918);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+  }
+  li + li::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: -50%;
+    width: 100%;
+    height: 1px;
+    background: var(--signal);
+    opacity: .48;
+  }
+  .result { padding: 20px 6%; background: #0c0f0f; border-top: 1px solid var(--line); }
+  code { font: 13px/1.5 var(--mono); }
+  b { color: var(--lime); font-weight: 500; }
+  .result p { margin-top: 5px; font-size: 14px; }
+  .fail, li:nth-child(3) svg:last-child { display: none; }
+  .release:has([value="fail"]:checked) {
+    .pass, li:nth-child(3) svg:first-child { display: none; }
+    .fail, li:nth-child(3) svg:last-child { display: block; }
+    li:nth-child(3) { --signal: #ff9f85; }
+    li:last-child { --signal: #89918f; }
+    b { color: #ff9f85; }
+  }
+  @media (max-width: 560px) {
+    ol { padding: 0 2px; }
+    li { font-size: 12px; }
+    code { font-size: 11px; }
+    .result { padding: 16px; min-height: 109px; }
+  }
+</style>

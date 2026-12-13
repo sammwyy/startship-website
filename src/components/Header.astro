@@ -1,0 +1,126 @@
+---
+import { ArrowUpRight, Heart, Menu, X } from '@lucide/astro';
+import { siGithub } from 'simple-icons';
+import { copy, docs, repo, type Language } from '../content';
+import { meta, routes, type View } from '../routes';
+
+interface Props { lang: Language; view: View }
+const { lang, view } = Astro.props;
+const t = copy[lang];
+const links = ['catalog', 'install', 'sponsor'] as const;
+---
+<header>
+  <div class="wrap">
+    <a class="brand" href={routes.home[lang]}><img src="/startship.svg" width="143" height="32" alt="Startship" /></a>
+    <nav class="desktop" aria-label={t.nav}>
+      {links.map(key => (
+        <a href={routes[key][lang]} aria-current={key === view ? 'page' : undefined}>
+          {key === 'sponsor' && <Heart size={15} />}{meta[lang][key].name}
+        </a>
+      ))}
+      <a href={docs}>Docs <ArrowUpRight size={14} /></a>
+    </nav>
+    <nav class="language" aria-label={t.language}>
+      <a href={routes[view].en} lang="en" hreflang="en" aria-label="EN - English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+      <span aria-hidden="true">/</span>
+      <a href={routes[view].es} lang="es" hreflang="es" aria-label="ES - Español" aria-current={lang === 'es' ? 'page' : undefined}>ES</a>
+    </nav>
+    <a href={repo} class="button secondary">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d={siGithub.path} /></svg>
+      GitHub
+    </a>
+    <details class="mobile">
+      <summary aria-label={t.menu}><Menu size={21} /><X size={21} /></summary>
+      <nav class="dropdown" aria-label={t.nav}>
+        {links.map(key => (
+          <a href={routes[key][lang]} aria-current={key === view ? 'page' : undefined}>
+            {meta[lang][key].name}{key === 'sponsor' && <Heart size={16} />}
+          </a>
+        ))}
+        <a href={docs}>{t.docs}<ArrowUpRight size={16} /></a>
+        <a class="docs" href={repo}>GitHub<ArrowUpRight size={16} /></a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('header details')!;
+  function dismiss(event: Event) {
+    if (!menu.open || !(event.target instanceof Element)) return;
+    if (!menu.contains(event.target) || (event.type === 'click' && event.target.closest('a'))) {
+      menu.open = false;
+    }
+  }
+  document.addEventListener('click', dismiss);
+  document.addEventListener('focusin', dismiss);
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>
+
+<style>
+  header {
+    position: relative;
+    z-index: 2;
+  }
+  header .wrap, nav, summary, nav a {
+    display: flex;
+    align-items: center;
+  }
+  header .wrap {
+    height: 92px;
+    gap: 22px;
+    font-size: 14px;
+    font-weight: 450;
+    letter-spacing: -.015em;
+    color: #c2c9c9;
+  }
+  .brand { margin-left: -3px; }
+  .desktop { gap: clamp(21px, 2.35vw, 38px); margin-inline: auto; }
+  nav a { min-height: 44px; gap: 4px; }
+  nav a:hover, nav [aria-current] { color: #fff; }
+  .desktop a[aria-current], .dropdown a[aria-current] { color: var(--lime); }
+  .desktop a:has(svg:first-child) { gap: 7px; }
+  .language { font-size: 12px; font-weight: 500; color: #9ba4a3; }
+  .language a { padding: 0 6px; }
+  .language span { color: #484c4c; }
+  .button { min-height: 34px; padding: 0 12px; font-size: 13.5px; gap: 7px; }
+  .mobile { position: relative; }
+  summary { width: 44px; height: 44px; justify-content: center; margin-right: -10px; color: var(--text); }
+  .dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    width: min(290px, 90vw);
+    background: #141717;
+    padding: 5px;
+    border: 1px solid #303332;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 #ffffff0a, 0 12px 28px #0008;
+    flex-direction: column;
+  }
+  .dropdown a {
+    min-height: 44px;
+    padding: 0 12px;
+    width: 100%;
+    justify-content: space-between;
+    border-radius: 6px;
+  }
+  .dropdown a:hover { background: #ffffff09; }
+  .mobile, .docs, .mobile:not([open]) summary svg:last-child, .mobile[open] summary svg:first-child { display: none; }
+  @media (max-width: 960px) {
+    header .wrap { height: 74px; gap: 15px; }
+    .desktop { display: none; }
+    .brand { margin-right: auto; }
+    .mobile { display: block; }
+  }
+  @media (max-width: 500px) {
+    .button { display: none; }
+    .docs { display: flex; }
+    .brand { width: 130px; }
+    header .wrap { gap: 9px; }
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { copy, repo, type Language } from '../content';
+import { groups } from '../features';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+<section id="features" class="wrap block" aria-labelledby="feature-title">
+  <div class="architecture">
+    <img src="/server.webp" width="406" height="192" loading="lazy" alt="" />
+    <h2 id="feature-title">{t.capabilities}</h2>
+    <p>{t.architecture}</p>
+    <a href={`${repo}/blob/main/LICENSE`} class="more">{t.license}<ArrowUpRight size={15} /></a>
+  </div>
+  <div>
+    <div class="groups" role="group" aria-label={t.platform} hidden>
+      {groups.map(({icon: Icon, ...group}, index) => (
+        <button aria-pressed={index === 0} aria-controls={`features-${index}`}>
+          <Icon size={16} />{group[lang]}
+        </button>
+      ))}
+    </div>
+    {groups.map((group, index) => (
+      <div class="panel" id={`features-${index}`}>
+        <h3>{group[lang]}</h3>
+        <div class="features">
+          {group.features.map(({icon: Icon, ...feature}) => (
+            <article>
+              <Icon size={22} stroke-width={1.7} />
+              <h4>{feature[lang][0]}</h4>
+              <p>{feature[lang][1]}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+<script>
+  const selector = document.querySelector<HTMLElement>('#features .groups')!;
+  const buttons = selector.querySelectorAll('button');
+  const panels = document.querySelectorAll<HTMLElement>('#features .panel');
+  function show(index: number) {
+    panels.forEach((panel, i) => {
+      panel.hidden = i !== index;
+      buttons[i].setAttribute('aria-pressed', String(i === index));
+    });
+  }
+  buttons.forEach((button, index) => button.addEventListener('click', () => show(index)));
+  show(0);
+  selector.hidden = false;
+</script>
+<style>
+  #features { border-top: 1px solid #253032; display: grid; grid-template-columns: 1fr 2.1fr; align-items: start; gap: 7%; }
+  .architecture img { margin: -20px 0 24px -8%; width: min(100%, 310px); }
+  .architecture p { margin: 19px 0; }
+  .architecture h2 { font-size: clamp(40px, 3.6vw, 56px); }
+  .groups:not([hidden]) { display: flex; flex-wrap: wrap; gap: 5px; padding: 5px; margin-bottom: 40px; border-radius: 11px; background: #101619; border: 1px solid #252d30; }
+  button { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 14px; font-weight: 500; flex: 1 0 auto; padding: 10px 6px; border-radius: 7px; color: #b6bfc2; }
+  button:hover { color: white; }
+  button[aria-pressed=true] { background: linear-gradient(#30383c, #222a2f); box-shadow: inset 0 1px #ffffff1f, 0 1px 2px #0004; color: white; }
+  button[aria-pressed=true] svg, article svg { color: var(--lime); }
+  h3 { margin-bottom: 28px; }
+  .groups:not([hidden]) ~ .panel h3 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .groups[hidden] ~ .panel + .panel { margin-top: 60px; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 42px; }
+  h4 { margin: 9px 0; font: 550 21px/1.22 var(--display); letter-spacing: -.027em; }
+  @media (max-width: 1220px) {
+    .groups:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 970px) {
+    #features { display: block; }
+    .architecture { max-width: 55ch; margin-bottom: 36px; }
+  }
+  @media (max-width: 600px) {
+    .features { grid-template-columns: 1fr; gap: 28px; }
+    article { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; }
+    h4 { margin: 0 0 7px; }
+    p { grid-column: 2; }
+    .groups:not([hidden]) { margin-bottom: 30px; }
+    button { font-size: 13px; line-height: 1.35; }
+  }
+  @media (max-width: 440px) {
+    button svg { display: none; }
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+import { ArrowUp, Terminal } from '@lucide/astro';
+import Header from '../components/Header.astro';
+import Head from '../components/Head.astro';
+import Home from '../components/Home.astro';
+import Installer from '../components/Installer.astro';
+import Catalog from '../components/Catalog.astro';
+import Sponsor from '../components/Sponsor.astro';
+import { copy, docs, repo, type Language } from '../content';
+import { languages, routes, views, type View } from '../routes';
+import '../style.css';
+
+export function getStaticPaths() {
+  return views.flatMap(view => languages.map(lang => ({
+    params: { path: routes[view][lang].slice(1, -1) || undefined },
+    props: { view, lang },
+  })));
+}
+
+interface Props { lang: Language; view: View }
+const { lang, view } = Astro.props;
+const t = copy[lang];
+---
+<!doctype html>
+<html lang={lang}>
+  <head><Head lang={lang} view={view} /></head>
+  <body id="top">
+    <a class="skip" href="#main">{t.skip}</a>
+    <Header lang={lang} view={view} />
+    <main id="main">
+      {view === 'home' && <Home lang={lang} />}
+      {view === 'install' && <Installer lang={lang} />}
+      {view === 'sponsor' && <Sponsor lang={lang} />}
+      {view === 'catalog' && <Catalog lang={lang} full />}
+      {(view === 'home' || view === 'catalog') && (
+        <section class="closing" aria-labelledby="ready">
+          <div class="wrap">
+            <h2 id="ready">{t.ready}</h2>
+            <p>{t.subtitle}</p>
+            <a href={routes.install[lang]} class="button primary">
+              <Terminal size={17} /> {t.install}
+            </a>
+          </div>
+        </section>
+      )}
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href={routes.home[lang]}><img src="/startship.svg" alt="Startship" width="142" height="32" /></a>
+        <div>
+          <strong>{t.platform}</strong>
+          <a href={`${routes.home[lang]}#platform`}>{t.tour}</a>
+          <a href={routes.catalog[lang]}>{t.catalog}</a>
+          <a href={`${routes.home[lang]}#workflow`}>{t.workflow}</a>
+        </div>
+        <div>
+          <strong>{t.resources}</strong>
+          <a href={routes.install[lang]}>{t.install}</a>
+          <a href={docs}>{t.docs}</a>
+          <a href={`${routes.home[lang]}#faq`}>{t.faq}</a>
+        </div>
+        <div>
+          <strong>{t.project}</strong>
+          <a href={repo}>GitHub</a>
+          <a href={`${repo}/releases`}>{t.releases}</a>
+          <a href={routes.sponsor[lang]}>{t.support}</a>
+        </div>
+        <a href="#top" class="to-top">{t.back}<ArrowUp size={15} /></a>
+      </div>
+    </footer>
+  </body>
+</html>

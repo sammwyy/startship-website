@@ -1,0 +1,79 @@
+---
+import { Check, Copy } from '@lucide/astro';
+import { copy, type Language } from '../content';
+
+interface Props { lang: Language; label: string; command: string }
+const { lang, label, command } = Astro.props;
+const t = copy[lang];
+---
+<div class="command">
+  <div class="bar">
+    <h3>{label}</h3>
+    <button hidden aria-label={`${t.copy}: ${label}`} data-success={t.copied} data-error={t.manual}>
+      <Copy size={15} /><Check size={15} /><span>{t.copy}</span>
+    </button>
+  </div>
+  <pre><code>{command.split(/(?<=\/)(?!\/)/).map((part, index) => <>{index > 0 && <wbr />}{part}</>)}</code></pre>
+  <p role="status"></p>
+</div>
+<script>
+  for (const command of document.querySelectorAll('.command')) {
+    const button = command.querySelector('button')!;
+    const label = button.querySelector('span')!;
+    const original = label.textContent;
+    const code = command.querySelector('code')!;
+    const status = command.querySelector('p')!;
+    let timer: number;
+    button.hidden = false;
+    function reset() {
+      label.textContent = original;
+      button.classList.remove('copied');
+      status.textContent = '';
+    }
+    command.addEventListener('reset', reset);
+    button.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(code.textContent!);
+        button.classList.add('copied');
+        status.textContent = label.textContent = button.dataset.success!;
+        timer = window.setTimeout(reset, 2200);
+      } catch {
+        reset();
+        window.getSelection()?.selectAllChildren(code);
+        status.textContent = button.dataset.error!;
+      }
+    });
+  }
+</script>
+<style>
+  .command { border-radius: 11px; background: #101313; border: 1px solid #2e3332; overflow: hidden; }
+  .bar {
+    background: #191c1c;
+    border-bottom: 1px solid #292c2b;
+    box-shadow: inset 0 1px #ffffff09;
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    justify-content: space-between;
+    padding: 0 9px 0 18px;
+  }
+  h3 { font-weight: 480; letter-spacing: -.01em; font-size: 14px; margin: 0; }
+  button:not([hidden]) { display: flex; align-items: center; gap: 7px; color: #c6caca; padding: 8px; font-size: 12px; border-radius: 6px; }
+  button:hover { color: white; background: #ffffff0b; }
+  button.copied { color: var(--lime); }
+  button:not(.copied) svg:nth-child(2), .copied svg:first-child { display: none; }
+  button:focus-visible { outline-offset: 0; }
+  pre { margin: 0; padding: 20px 18px; white-space: pre-wrap; overflow-wrap: anywhere; text-wrap: pretty; }
+  pre, code { font: 13px/1.8 var(--mono); color: #e0e6e3; }
+  code { user-select: all; }
+  code::before { content: '$ '; color: var(--lime); user-select: none; }
+  p:not(:empty) { font-size: 13px; margin: 0 18px 12px; }
+  .bar:has(.copied) ~ p { position: absolute; clip-path: inset(50%); }
+  @media (max-width: 540px) {
+    button span { position: absolute; clip-path: inset(50%); }
+    button.copied span { position: static; clip-path: none; }
+    button:not([hidden]) { min-height: 42px; min-width: 40px; justify-content: center; }
+    pre, code { font-size: 12px; }
+  }
+</style>

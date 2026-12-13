@@ -1,0 +1,176 @@
+---
+import { ArrowUpRight, Check, Server } from '@lucide/astro';
+import { siDocker } from 'simple-icons';
+import { copy, repo, type Language } from '../content';
+import Command from './Command.astro';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = copy[lang];
+const es = lang === 'es';
+const methods = [
+  {
+    id: 'native', name: 'Linux / systemd',
+    text: es ? 'Instala el servicio, el panel y la CLI.' : 'Install the service, dashboard, and CLI.',
+    needs: ['Linux amd64 / arm64', 'systemd, Git, curl', 'Docker Engine + Buildx'],
+  },
+  {
+    id: 'compose', name: 'Docker Compose',
+    text: es ? 'Ejecuta el servicio en un contenedor, sin la CLI.' : 'Run the service in a container, without the CLI.',
+    needs: ['Docker Engine', 'Docker Compose', 'Git'],
+  },
+];
+const download = 'curl -fsSL https://raw.githubusercontent.com/sammwyy/startship/main/install.sh -o install.sh';
+const native = 'sudo sh install.sh';
+const clone = `git clone ${repo}.git && cd startship`;
+---
+<div class="install">
+  <div class="wrap">
+    <div class="intro">
+      <h1>{t.install}</h1>
+      <p>{es ? 'Instala el servicio y la CLI en Linux o ejecuta el panel en un contenedor con Docker Compose.' : 'Install the service and CLI on Linux, or run the dashboard in a container with Docker Compose.'}</p>
+      <img src="/server.webp" alt="" width="406" height="192" />
+    </div>
+    <div class="config">
+      <div>
+        <fieldset>
+          <legend>{es ? 'Método de instalación' : 'Installation method'}</legend>
+          {methods.map(({ id, name, text }) => (
+            <label class="method">
+              <input type="radio" name="method" value={id} checked={id === 'native'} />
+              {id === 'native' ? <Server size={21} /> :
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={siDocker.path} /></svg>}
+              <span>{name}<small>{text}</small></span>
+            </label>
+          ))}
+        </fieldset>
+        <div class="needs">
+          <h2>{es ? 'Requisitos del servidor' : 'Server requirements'}</h2>
+          {methods.map(({id, needs}) => (
+            <ul class={id}>
+              {needs.map(item => <li><Check size={15} />{item}</li>)}
+            </ul>
+          ))}
+        </div>
+      </div>
+      <div class="commands">
+        <div class="native">
+          <h2>{es ? 'Instala el servicio de Linux' : 'Install the Linux service'}</h2>
+          <p>{es ? 'Restringe el acceso al puerto 9000 antes de empezar. Descarga el script en el servidor y revísalo antes de ejecutarlo como administrador.' : 'Restrict access to port 9000 before you start. Download the installer on your server and review it before running it as root.'}</p>
+          <Command lang={lang} label={es ? 'Descargar el instalador' : 'Download the installer'} command={download} />
+          <a class="more" href={`${repo}/blob/main/install.sh`} target="_blank" rel="noopener">{t.script}<ArrowUpRight size={14} /></a>
+          <div class="options" hidden>
+            <label><input type="checkbox" value="--no-router" />{es ? 'Desactivar el router integrado y dejar libres los puertos 80 y 443' : 'Disable the built-in router and leave ports 80 and 443 free'}</label>
+            <label><input type="checkbox" value="--no-nixpacks" />{es ? 'Omitir la instalación de Nixpacks' : 'Skip installing Nixpacks'}</label>
+          </div>
+          <div id="run">
+            <Command lang={lang} label={es ? 'Ejecutar el instalador' : 'Run the installer'} command={native} />
+          </div>
+          <p>{es ? 'En la primera instalación interactiva, el asistente te permite elegir cómo acceder al panel y qué orígenes de Git admitir.' : 'On the first interactive install, the setup wizard lets you choose how to reach the dashboard and which Git sources to allow.'}</p>
+        </div>
+        <div class="compose">
+          <h2>{es ? 'Ejecuta Startship con Compose' : 'Run Startship with Compose'}</h2>
+          <p>{es ? 'Clona el repositorio en tu servidor. Compose compila la imagen y guarda el estado en el volumen startship-data.' : 'Clone the repository on your server. Compose builds the image and keeps platform state in the startship-data volume.'}</p>
+          <Command lang={lang} label={es ? 'Clonar el repositorio' : 'Clone the repository'} command={clone} />
+          <a class="more" href={`${repo}/blob/main/compose.yaml`} target="_blank" rel="noopener">{es ? 'Revisar compose.yaml' : 'Review compose.yaml'}<ArrowUpRight size={14} /></a>
+          <p>{es ? 'Comprueba que el puerto 9000 solo esté publicado en localhost. Este archivo monta el socket de Docker y la raíz del servidor en modo de solo lectura para obtener métricas.' : 'Check that port 9000 is published only on localhost. The Compose file mounts the Docker socket and a read-only view of the host filesystem for metrics.'}</p>
+          <Command lang={lang} label={es ? 'Compilar e iniciar' : 'Build and start'} command="docker compose up --build -d" />
+          <p>{es ? 'La configuración incluida usa los puertos 80 y 443 para el tráfico de las aplicaciones. Deben estar disponibles.' : 'The supplied configuration uses ports 80 and 443 for application traffic. Both need to be available.'}</p>
+        </div>
+      </div>
+    </div>
+    <section class="after">
+      <h2>{es ? 'Primer acceso' : 'First sign-in'}</h2>
+      <div>
+        <p>{es ? 'Consulta las credenciales temporales en los registros del servicio con ' : 'Find the temporary sign-in details in the service logs with '}<code class="native">sudo journalctl -u startshipd</code><code class="compose">docker compose logs startship</code>{es ? '. Abre ' : '. Open '}<code>http://localhost:9000</code>{es ? ' desde el servidor o por un túnel privado y cambia la contraseña.' : ' on the host or through a private tunnel and change the password.'}</p>
+        <p>{es ? 'Mantén privado el puerto 9000. Startship tiene acceso a Docker y ejecuta código de tus repositorios. Solo concede acceso a personas de confianza.' : 'Keep port 9000 private. Startship has Docker access and runs code from your repositories. Only grant access to people you trust.'}</p>
+        <a class="more" href={`${repo}/blob/main/INSTALL.md`}>{t.guide}<ArrowUpRight size={15} /></a>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+  const options = document.querySelector<HTMLElement>('.options');
+  if (options) {
+    const command = document.querySelector('#run .command')!;
+    const code = command.querySelector('code')!;
+    const base = code.textContent;
+    const refresh = () => {
+      const flags = [...options.querySelectorAll<HTMLInputElement>('input:checked')].map(input => input.value);
+      code.textContent = [base, ...flags].join(' ');
+      command.dispatchEvent(new Event('reset'));
+    };
+    options.hidden = false;
+    options.addEventListener('change', refresh);
+    window.addEventListener('pageshow', refresh);
+  }
+</script>
+<style>
+  .install {
+    padding: clamp(50px, 5vw, 76px) 0 110px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(var(--bg), transparent 35%), url('/horizon.webp');
+    background-position: center bottom;
+    background-size: 100% 150px;
+    background-repeat: no-repeat;
+  }
+  .install .wrap { max-width: 1160px; }
+  .intro { position: relative; margin-bottom: 52px; }
+  .intro img {
+    position: absolute;
+    width: 38%;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+  }
+  h1 { font-size: clamp(38px, 4.6vw, 64px); margin-bottom: 18px; }
+  .intro p { font-size: 18px; max-width: min(52ch, 58%); text-wrap: balance; }
+  .config, .after { display: grid; grid-template-columns: 32% minmax(0, 1fr); gap: 7%; }
+  .install:has([value="native"]:checked) .compose,
+  .install:has([value="compose"]:checked) .native { display: none; }
+  fieldset { min-width: 0; border: none; padding: 0; margin: 0; }
+  h2, legend { font-size: 19px; font-weight: 530; letter-spacing: -.025em; line-height: 1.4; margin: 0 0 14px; padding: 0; }
+  .method {
+    display: grid;
+    grid-template-columns: 23px 1fr 16px;
+    gap: 12px;
+    padding: 16px;
+    align-items: center;
+    border: 1px solid #313534;
+    background: #101313;
+    border-radius: 10px;
+    line-height: 1.45;
+    font-size: 15px;
+    font-weight: 510;
+  }
+  .method + .method { margin-top: 10px; }
+  input, label { cursor: pointer; }
+  input { width: 16px; height: 16px; margin: 0; accent-color: var(--lime); flex: none; }
+  .method input { grid-column: 3; grid-row: 1; }
+  .method:hover { border-color: #656961; }
+  .method:has(:checked) { background: linear-gradient(120deg, #becf8b14, #b6ff5807); border-color: #92b755; }
+  .method:has(:checked) svg, li svg { color: var(--lime); }
+  small { display: block; font-size: 13px; font-weight: 400; margin-top: 4px; color: var(--muted); }
+  .needs { margin-top: 34px; }
+  ul { list-style: none; }
+  li, .options label { display: flex; align-items: center; gap: 10px; min-height: 31px; font-size: 14px; color: #c6cac9; }
+  .commands p, .after p { margin-bottom: 19px; font-size: 15px; }
+  .commands p:last-child { margin: 14px 0 0; }
+  .commands .more { margin: 10px 0 24px; font-size: 13px; }
+  .options { margin-bottom: 16px; }
+  .after { border-top: 1px solid var(--line); margin: 54px 0; padding-top: 42px; }
+  code { font: 13px var(--mono); color: var(--text); overflow-wrap: anywhere; }
+  @media (max-width: 930px) {
+    .config, .after { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .install .wrap { max-width: 650px; }
+    .intro { margin-bottom: 30px; }
+    .intro img { display: none; }
+    .intro p { max-width: 52ch; font-size: 16px; }
+    .needs { margin-top: 22px; }
+    .needs h2 { font-size: 16px; margin-bottom: 5px; }
+    ul { display: flex; flex-wrap: wrap; gap: 0 15px; }
+    li { gap: 6px; }
+    .after { gap: 0; }
+    .options label { min-height: 40px; }
+  }
+</style>
