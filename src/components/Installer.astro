@@ -1,7 +1,7 @@
 ---
 import { ArrowUpRight, Check, Server } from '@lucide/astro';
 import { siDocker } from 'simple-icons';
-import { copy, repo, type Language } from '../content';
+import { copy, release, repo, upgradeGuide, type Language } from '../content';
 import Command from './Command.astro';
 
 interface Props { lang: Language }
@@ -11,12 +11,12 @@ const es = lang === 'es';
 const methods = [
   {
     id: 'native', name: 'Linux / systemd',
-    text: es ? 'Instala el servicio, el panel y la CLI.' : 'Install the service, dashboard, and CLI.',
+    text: es ? 'Instala startshipd y la CLI startship.' : 'Install startshipd and the startship CLI.',
     needs: ['Linux amd64 / arm64', 'systemd, Git, curl', 'Docker Engine + Buildx'],
   },
   {
     id: 'compose', name: 'Docker Compose',
-    text: es ? 'Ejecuta el servicio en un contenedor, sin la CLI.' : 'Run the service in a container, without the CLI.',
+    text: es ? 'Ejecuta startshipd en un contenedor, sin la CLI.' : 'Run startshipd in a container, without the CLI.',
     needs: ['Docker Engine', 'Docker Compose', 'Git'],
   },
 ];
@@ -31,6 +31,11 @@ const clone = `git clone ${repo}.git && cd startship`;
       <p>{es ? 'Instala el servicio y la CLI en Linux o ejecuta el panel en un contenedor con Docker Compose.' : 'Install the service and CLI on Linux, or run the dashboard in a container with Docker Compose.'}</p>
       <img src="/server.webp" alt="" width="406" height="192" />
     </div>
+    <aside class="upgrade" aria-labelledby="upgrade-title">
+      <h2 id="upgrade-title">{release.version}: {t.upgradeTitle}</h2>
+      <p>{t.upgradeWarning}</p>
+      <a class="more" href={upgradeGuide}>{t.upgradeLink}<ArrowUpRight size={14} /></a>
+    </aside>
     <div class="config">
       <div>
         <fieldset>
@@ -56,7 +61,7 @@ const clone = `git clone ${repo}.git && cd startship`;
       <div class="commands">
         <div class="native">
           <h2>{es ? 'Instala el servicio de Linux' : 'Install the Linux service'}</h2>
-          <p>{es ? 'Restringe el acceso al puerto 9000 antes de empezar. Descarga el script en el servidor y revísalo antes de ejecutarlo como administrador.' : 'Restrict access to port 9000 before you start. Download the installer on your server and review it before running it as root.'}</p>
+          <p>{es ? 'Restringe el acceso al puerto 9000. Descarga el script en el servidor y revísalo antes de ejecutarlo como administrador. El instalador aprovisiona PostgreSQL en un contenedor privado.' : 'Restrict access to port 9000. Download and review the script on your server before running it as root. The installer provisions PostgreSQL in a private container.'}</p>
           <Command lang={lang} label={es ? 'Descargar el instalador' : 'Download the installer'} command={download} />
           <a class="more" href={`${repo}/blob/main/install.sh`} target="_blank" rel="noopener">{t.script}<ArrowUpRight size={14} /></a>
           <div class="options" hidden>
@@ -66,11 +71,11 @@ const clone = `git clone ${repo}.git && cd startship`;
           <div id="run">
             <Command lang={lang} label={es ? 'Ejecutar el instalador' : 'Run the installer'} command={native} />
           </div>
-          <p>{es ? 'En la primera instalación interactiva, el asistente te permite elegir cómo acceder al panel y qué orígenes de Git admitir.' : 'On the first interactive install, the setup wizard lets you choose how to reach the dashboard and which Git sources to allow.'}</p>
+          <p>{es ? 'En la primera instalación interactiva, el asistente te ayuda a elegir cómo acceder al panel y qué orígenes de Git y dominios permitir.' : 'On the first interactive install, the setup wizard helps you choose how to reach the dashboard and which Git sources and domains to allow.'}</p>
         </div>
         <div class="compose">
           <h2>{es ? 'Ejecuta Startship con Compose' : 'Run Startship with Compose'}</h2>
-          <p>{es ? 'Clona el repositorio en tu servidor. Compose compila la imagen y guarda el estado en el volumen startship-data.' : 'Clone the repository on your server. Compose builds the image and keeps platform state in the startship-data volume.'}</p>
+          <p>{es ? 'Clona el repositorio en tu servidor. Compose compila la imagen, inicia PostgreSQL en una red privada y guarda por separado los archivos del servicio, los datos de PostgreSQL y las credenciales de la base de datos.' : 'Clone the repository on your server. Compose builds the image, starts PostgreSQL on a private network, and uses separate volumes for daemon files, PostgreSQL data, and database credentials.'}</p>
           <Command lang={lang} label={es ? 'Clonar el repositorio' : 'Clone the repository'} command={clone} />
           <a class="more" href={`${repo}/blob/main/compose.yaml`} target="_blank" rel="noopener">{es ? 'Revisar compose.yaml' : 'Review compose.yaml'}<ArrowUpRight size={14} /></a>
           <p>{es ? 'Comprueba que el puerto 9000 solo esté publicado en localhost. Este archivo monta el socket de Docker y la raíz del servidor en modo de solo lectura para obtener métricas.' : 'Check that port 9000 is published only on localhost. The Compose file mounts the Docker socket and a read-only view of the host filesystem for metrics.'}</p>
@@ -125,6 +130,9 @@ const clone = `git clone ${repo}.git && cd startship`;
   }
   h1 { font-size: clamp(38px, 4.6vw, 64px); margin-bottom: 18px; }
   .intro p { font-size: 18px; max-width: min(52ch, 58%); text-wrap: balance; }
+  .upgrade { border-left: 2px solid var(--lime); padding-left: 18px; margin-bottom: 36px; }
+  .upgrade h2 { margin-bottom: 5px; }
+  .upgrade p { max-width: 78ch; margin-bottom: 8px; font-size: 15px; }
   .config, .after { display: grid; grid-template-columns: 32% minmax(0, 1fr); gap: 7%; }
   .install:has([value="native"]:checked) .compose,
   .install:has([value="compose"]:checked) .native { display: none; }

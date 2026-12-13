@@ -118,6 +118,7 @@ h3 { font-size: 22px; letter-spacing: -.035em; line-height: 1.22; }
 }
 .actions { margin-top: 34px; display: flex; gap: 12px; }
 .actions .primary { gap: 18px; }
+.release-link { margin-top: 16px; }
 .more {
   display: inline-flex;
   align-items: center;
