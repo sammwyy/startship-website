@@ -1,4 +1,5 @@
-export const repo = 'https://github.com/sammwyy/startship';
+import { latestReleaseURL, repo } from './release.mjs';
+export { repo };
 export const docs = 'https://docs.startship.sh';
 export const guides = {
   install: `${docs}/start/installation/`,
@@ -8,9 +9,7 @@ export const guides = {
   cli: `${docs}/cli/commands/`,
 } as const;
 export const sponsor = 'https://github.com/sponsors/sammwyy';
-const version = 'v0.24.0';
-export const release = { version, url: `${repo}/releases/tag/${version}` } as const;
-export const upgradeGuide = `${guides.install}#upgrade`;
+export const release = { url: latestReleaseURL } as const;
 
 export const copy = {
   en: {
@@ -25,9 +24,7 @@ export const copy = {
     docs: 'Documentation',
     docsShort: 'Docs',
     releaseNotes: 'Release notes',
-    upgradeTitle: 'Upgrading from an earlier version?',
-    upgradeWarning: 'PostgreSQL replaces SQLite. Back up your existing data and follow the upgrade guide before updating. The CLI and dashboard updaters do not provision PostgreSQL, and existing data is not migrated automatically.',
-    upgradeLink: 'Read the upgrade guide',
+    latestRelease: 'Latest release',
     hero: ['Push code.', 'Keep control.'],
     intro: 'Turn your server into a place to build, deploy, and run your ideas. Apps, databases, and everything in between. One platform. Your infrastructure.',
     tour: 'See the dashboard',
@@ -71,7 +68,7 @@ export const copy = {
       ['Where does my data live?', 'The systemd installer and Compose provision private PostgreSQL for platform state. Persistent workloads use Docker volumes. You can store service backups in a local directory or an S3-compatible bucket. Back up PostgreSQL and its credentials separately from workload backups.'],
       ['Can I automate deployments without the dashboard?', 'Yes. Use the CLI, the API, or the built-in MCP server. Scoped tokens let automation work within the permissions you grant.'],
       ['Can I move projects from Coolify or Dokploy?', 'Platform admins can import selected resources from Coolify, Dokploy, or Openship on the same host. The importer leaves the original installation untouched. Which projects, volumes, and domains you can import depends on the source.'],
-      ['What should I know before upgrading?', 'Pre-1.0 releases don’t guarantee compatibility with older data. Back up PostgreSQL and its credentials, daemon data, configuration, and workload volumes. Follow the upgrade guide if you’re moving from SQLite to PostgreSQL.'],
+      ['What should I know before upgrading?', 'Pre-1.0 releases don’t guarantee compatibility with older data. Back up PostgreSQL and its credentials, daemon data, configuration, and workload volumes. Read the installation guide for upgrade instructions.'],
     ],
     ready: 'Put your server to work.',
     subtitle: 'Run Startship as a systemd service or bring it up with Docker Compose.',
@@ -96,9 +93,7 @@ export const copy = {
     docs: 'Documentación',
     docsShort: 'Guías',
     releaseNotes: 'Notas de la versión',
-    upgradeTitle: '¿Vienes de una versión anterior?',
-    upgradeWarning: 'PostgreSQL sustituye a SQLite. Haz una copia de tus datos y sigue la guía antes de actualizar. La CLI y el panel no aprovisionan PostgreSQL al actualizar, y los datos existentes no se migran automáticamente.',
-    upgradeLink: 'Lee la guía de actualización',
+    latestRelease: 'Última versión',
     hero: ['Sube tu código.', 'Mantén el control.'],
     intro: 'Convierte tu servidor en un lugar para crear, desplegar y ejecutar tus ideas. Apps, bases de datos y todo lo que las conecta. Una plataforma. Tu infraestructura.',
     tour: 'Ver el panel',
@@ -142,7 +137,7 @@ export const copy = {
       ['¿Dónde se guardan mis datos?', 'El instalador de systemd y Compose aprovisionan PostgreSQL de forma privada para guardar el estado de la plataforma. Las aplicaciones usan volúmenes de Docker. Puedes guardar copias de los servicios en un directorio local o en un bucket compatible con S3. Respalda PostgreSQL y sus credenciales por separado.'],
       ['¿Puedo automatizar despliegues sin usar el panel?', 'Sí. Puedes usar la CLI, la API o el servidor MCP integrado. Los tokens con permisos limitados te permiten controlar qué acciones puede realizar cada automatización.'],
       ['¿Puedo migrar de Coolify o Dokploy?', 'Los administradores de la plataforma pueden importar recursos de Coolify, Dokploy u Openship en el mismo servidor sin modificar la instalación original. Los proyectos, volúmenes y dominios disponibles para importar dependen del origen.'],
-      ['¿Qué debo saber antes de actualizar?', 'Las versiones anteriores a la 1.0 no garantizan compatibilidad con datos anteriores. Respalda PostgreSQL y sus credenciales, los datos del servicio, la configuración y los volúmenes. Sigue la guía de actualización si pasas de SQLite a PostgreSQL.'],
+      ['¿Qué debo saber antes de actualizar?', 'Las versiones anteriores a la 1.0 no garantizan compatibilidad con datos anteriores. Respalda PostgreSQL y sus credenciales, los datos del servicio, la configuración y los volúmenes. Consulta la guía de instalación para actualizar.'],
     ],
     ready: 'Pon tu servidor a trabajar.',
     subtitle: 'Ejecuta Startship con systemd o inicia el servicio con Docker Compose.',

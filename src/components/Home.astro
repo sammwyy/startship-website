@@ -37,10 +37,26 @@ const t = copy[lang];
         </a>
       </div>
       <p class="hero-note">{lang === 'es' ? 'Código abierto · Apache 2.0 · Sin suscripción' : 'Open source · Apache 2.0 · No subscription'}</p>
-      <a class="hero-release" href={release.url}>{release.version}<span>{t.releaseNotes}</span><ArrowUpRight size={13} /></a>
+      <a class="hero-release" href={release.url} data-latest-release><span data-release-version>{t.latestRelease}</span><span class="release-notes">{t.releaseNotes}</span><ArrowUpRight size={13} /></a>
     </div>
   </div>
 </section>
+
+<script>
+  import { getLatestRelease } from '../release.mjs';
+
+  const badge = document.querySelector<HTMLAnchorElement>('[data-latest-release]');
+  if (badge) {
+    let storage: Storage | undefined;
+    try { storage = window.localStorage; } catch { /* Private browsing may block storage. */ }
+    void getLatestRelease({ storage }).then(release => {
+      const label = badge.querySelector('[data-release-version]');
+      if (!release || !label) return;
+      label.textContent = release.version;
+      badge.href = release.url;
+    });
+  }
+</script>
 
 <div class="paper product-stage">
   <Showcase lang={lang} />

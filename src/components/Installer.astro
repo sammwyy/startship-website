@@ -1,7 +1,7 @@
 ---
 import { ArrowUpRight, Check, Server } from '@lucide/astro';
 import { siDocker } from 'simple-icons';
-import { copy, guides, release, repo, upgradeGuide, type Language } from '../content';
+import { copy, guides, repo, type Language } from '../content';
 import { downloadInstaller, installNative } from '../onboarding';
 import Command from './Command.astro';
 import MCP from './MCP.astro';
@@ -33,11 +33,6 @@ const clone = `git clone ${repo}.git && cd startship`;
       <p>{es ? 'Instala el servicio y la CLI en Linux o ejecuta el panel en un contenedor con Docker Compose.' : 'Install the service and CLI on Linux, or run the dashboard in a container with Docker Compose.'}</p>
       <img src="/server.webp" alt="" width="406" height="192" />
     </div>
-    <aside class="upgrade" aria-labelledby="upgrade-title">
-      <h2 id="upgrade-title">{release.version}: {t.upgradeTitle}</h2>
-      <p>{t.upgradeWarning}</p>
-      <a class="more" href={upgradeGuide}>{t.upgradeLink}<ArrowUpRight size={14} /></a>
-    </aside>
     <div class="config">
       <div>
         <fieldset>
@@ -134,9 +129,6 @@ const clone = `git clone ${repo}.git && cd startship`;
   }
   h1 { font-size: clamp(38px, 4.6vw, 64px); margin-bottom: 18px; }
   .intro p { font-size: 18px; max-width: min(52ch, 58%); text-wrap: balance; }
-  .upgrade { border-left: 2px solid var(--lime); padding-left: 18px; margin-bottom: 36px; }
-  .upgrade h2 { margin-bottom: 5px; }
-  .upgrade p { max-width: 78ch; margin-bottom: 8px; font-size: 15px; }
   .config, .after { display: grid; grid-template-columns: 32% minmax(0, 1fr); gap: 7%; }
   .install:has([value="native"]:checked) .compose,
   .install:has([value="compose"]:checked) .native { display: none; }

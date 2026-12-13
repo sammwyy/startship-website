@@ -1,4 +1,4 @@
-import { copy, docs, guides, release, repo, sponsor, upgradeGuide } from './content';
+import { copy, docs, guides, release, repo, sponsor } from './content';
 import { groups } from './features';
 import catalog from './catalog.json';
 import { languages, meta, routes, views } from './routes';
@@ -38,7 +38,7 @@ export const llmsIndex = [
 export const llmsFull = [
   '# Startship — website full text',
   '',
-  `Website: ${site}\nDocumentation: ${docs}\nSource: ${repo}\nRelease: [${release.version}](${release.url})`,
+  `Website: ${site}\nDocumentation: ${docs}\nSource: ${repo}\nRelease: [Latest stable release](${release.url})`,
   '',
   'This document covers the landing site in English and Spanish, including basic installation and MCP guidance. For detailed or updated operations, follow the linked canonical documentation. MCP connects to a user-operated Startship instance, not startship.sh or docs.startship.sh.',
   '',
@@ -60,7 +60,6 @@ export const llmsFull = [
         : 'Instala Docker Engine con el complemento Compose y Git. El repositorio compila el daemon y aprovisiona PostgreSQL privado. Se monta el socket Docker del servidor; limita el acceso a personas de confianza. Usa un túnel privado para acceder al puerto local del panel si el servidor es remoto.',
       '', '```sh', `git clone ${repo}.git`, 'cd startship', 'docker compose up --build -d', 'docker compose logs startship', '```', '',
       link(t.guide, guides.install), '',
-      `### ${t.upgradeTitle}`, t.upgradeWarning, link(t.upgradeLink, upgradeGuide), '',
       `## MCP — ${setup.mcpTitle}`, `Source: ${site}${routes.install[lang]}#mcp`, '',
       setup.mcpIntro, '', setup.mcpToken, '', '```json', mcpJSON, '```', '', setup.mcpReplace, '', setup.mcpTools, '', link(setup.mcpLink, guides.mcp), '',
       `## ${t.capabilities}`,

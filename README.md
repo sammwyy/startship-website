@@ -43,3 +43,9 @@ Tests inspect the generated `dist/` output, so build before testing. Deploy `dis
 - [`robots.txt`](https://startship.sh/robots.txt) allows crawling and declares the [website sitemap](https://startship.sh/sitemap.xml). Documentation URLs belong in the docs site’s own sitemap, not this site’s.
 
 Keep links to full guides on `docs.startship.sh`. GitHub links are for source files, releases, issues, and contributions.
+
+## Automatic release badge
+
+The homepage reads GitHub’s public latest-release API in the browser, so a new stable release updates both the version label and release link without rebuilding the website. Successful responses are cached locally for five minutes to reduce unauthenticated API requests. Drafts, prereleases, and malformed responses are ignored.
+
+Without JavaScript, or when GitHub is offline/rate-limited and no fresh cache exists, the localized badge links to `/releases/latest` without displaying a pinned or expired version. Machine-readable text also uses that permanent latest-release link. No GitHub token is embedded or needed.
