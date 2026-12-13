@@ -3,9 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const origin = 'https://startship.sh';
-const release = 'https://github.com/sammwyy/startship/releases/tag/v0.24.0';
+const release = 'https://github.com/sammwyy/startship/releases/latest';
 const docs = 'https://docs.startship.sh';
-const upgrade = `${docs}/start/installation/#upgrade`;
 const routes = [
   ['/', '/es/'],
   ['/catalog/', '/es/catalogo/'],
@@ -34,10 +33,14 @@ test('localized routes have reciprocal alternates and valid internal links and a
   }
 });
 
-test('both homepages link the current release and explain PostgreSQL', () => {
+test('both homepages have an evergreen release fallback and explain PostgreSQL', () => {
   for (const path of routes[0]) {
     const html = page(path);
     assert.ok(html.includes(release), path);
+    assert.match(html, /data-latest-release/);
+    assert.match(html, /data-release-version/);
+    assert.ok(html.includes(path === '/' ? 'Latest release' : 'Última versión'), path);
+    assert.doesNotMatch(html, /href="[^"]+\/releases\/tag\//);
     assert.match(html, /PostgreSQL/);
     assert.match(html, /startshipd/);
     assert.match(html, /WebSockets/);
@@ -46,13 +49,12 @@ test('both homepages link the current release and explain PostgreSQL', () => {
   }
 });
 
-test('both install pages warn before the install commands and link the upgrade guide', () => {
+test('both install pages keep setup instructions without the obsolete migration notice', () => {
   for (const path of routes[2]) {
     const html = page(path);
-    const warning = html.indexOf(upgrade);
-    assert.ok(warning > 0 && warning < html.indexOf('sudo sh install.sh'), path);
-    assert.match(html, /v0\.24\.0/);
-    assert.match(html, /PostgreSQL[^.]+SQLite/);
+    assert.match(html, /sudo sh install.sh/);
+    assert.match(html, /PostgreSQL/);
+    assert.doesNotMatch(html, /upgrade-title|class="upgrade"|SQLite/);
     assert.match(html, /startship-database|database credentials|credenciales de la base de datos/);
   }
 });
@@ -65,6 +67,7 @@ test('all pages link canonical documentation and publish text discovery links', 
     assert.ok(html.includes('href="/llms-full.txt"'), path);
     assert.ok(!html.includes('github.com/sammwyy/startship/tree/main/docs'), path);
     assert.ok(!html.includes('github.com/sammwyy/startship/blob/main/INSTALL.md'), path);
+    assert.doesNotMatch(html, /SQLite|upgrade-title/);
   }
 });
 
@@ -128,6 +131,8 @@ test('model-readable files include absolute local links and self-contained setup
   assert.match(full, /Account settings → Tokens/);
   assert.match(full, /English/);
   assert.match(full, /Español/);
+  assert.ok(full.includes(`[Latest stable release](${release})`));
+  assert.doesNotMatch(full, /SQLite|releases\/tag\//);
   const json = JSON.parse(full.match(/```json\n([\s\S]*?)\n```/)[1]);
   assert.equal(json.mcpServers.startship.type, 'http');
   assert.equal(json.mcpServers.startship.url, 'https://startship.example.com/api/mcp');

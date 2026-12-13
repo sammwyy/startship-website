@@ -122,7 +122,7 @@ h3 { font-size: 22px; letter-spacing: -.035em; line-height: 1.22; }
 .hero a:hover { color: #527634; }
 .hero .primary:hover { color: white; }
 .hero-release { display: inline-flex; gap: 10px; align-items: center; margin-top: 10px; padding: 6px 0; font: 10px/1.5 var(--mono); color: #48623b; }
-.hero-release span { padding-left: 10px; border-left: 1px solid #d0d9c3; font: 11px/1.5 var(--display); color: #526348; }
+.hero-release .release-notes { padding-left: 10px; border-left: 1px solid #d0d9c3; font: 11px/1.5 var(--display); color: #526348; }
 .hero-note { margin-top: 21px; font-size: 11px; color: #626f58; }
 .product-stage { position: relative; }
 .section-pixels { --pixel-ink: #bdd39c; width: 128px; margin-bottom: 24px; }
@@ -264,7 +264,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .actions { margin-top: 25px; gap: 22px; }
   .actions .button { min-height: 46px; gap: 12px; }
   .hero-release { gap: 7px; font-size: 9px; }
-  .hero-release span { font-size: 9px; padding-left: 7px; }
+  .hero-release .release-notes { font-size: 9px; padding-left: 7px; }
   .hero-note { font-size: 10px; margin-top: 18px; }
   .stories { grid-template-columns: minmax(0, 1fr); gap: 45px; margin-top: 36px; }
   .block { padding: 60px 0; }
