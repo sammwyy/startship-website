@@ -1,5 +1,5 @@
 import { localeCodes, locales } from './i18n';
-import { docs, github, guide, install, installationGuide, productVersion, site, sponsor } from './site';
+import { docs, github, guide, install, site, sponsor } from './site';
 
 async function landingPages(includePlatformDetails = false) {
   const pages = await Promise.all(localeCodes.map(async (code) => {
@@ -16,7 +16,7 @@ export const index = async () => `# Startship
 
 ${await landingPages()}
 - [Getting started](${guide}): Deploy a project, add a domain, and connect services.
-- [Installation (${productVersion})](${installationGuide}): Linux/systemd, Docker Compose, and source builds.
+- [Installation](${github}/blob/main/INSTALL.md): Linux/systemd, Docker Compose, and source builds.
 - [Source and releases](${github}): Apache-2.0 source code, issues, and release assets.
 - [Full agent reference](${site}/llms-full.txt): Product overview, quick install, and documentation index.
 
@@ -36,15 +36,15 @@ The Go daemon (\`startshipd\`) embeds the dashboard, serves the API, and sends l
 
 ${await landingPages(true)}
 
-## Quick install (${productVersion})
+## Quick install
 
-Use a Linux amd64 or arm64 host with systemd, Git, curl, Docker Engine, and Docker Buildx. Review the [installer](${github}/blob/${productVersion}/install.sh) before running it as root. The dashboard listener should stay private; use the host locally or connect through a private tunnel.
+Use a Linux amd64 or arm64 host with systemd, Git, curl, Docker Engine, and Docker Buildx. Review the [installer](${github}/blob/main/install.sh) before running it as root. The dashboard listener should stay private; use the host locally or connect through a private tunnel.
 
     ${install}
 
 The installer starts the \`startship-postgres\` container without networking. The daemon connects through a Unix socket; the installer saves the generated password in \`/etc/startship/database/password\` and reuses it on reinstall. This database is separate from any PostgreSQL service you provision for an app.
 
-Inspect daemon logs with \`sudo journalctl -u startshipd\` for initial sign-in details. Change the temporary password after sign-in. See the [installation guide](${installationGuide}) for prerequisites, options, Docker Compose, and source builds. Follow [Getting started](${guide}) for a complete walkthrough.
+Inspect daemon logs with \`sudo journalctl -u startshipd\` for initial sign-in details. Change the temporary password after sign-in. See the [installation guide](${github}/blob/main/INSTALL.md) for prerequisites, options, Docker Compose, and source builds. Follow [Getting started](${guide}) for a complete walkthrough.
 
 ## Deployment
 

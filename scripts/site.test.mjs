@@ -34,21 +34,20 @@ test('built crawler and agent files point to the landing and installation guide'
   assert.match(full, /--dashboard-listen 127\.0\.0\.1:9000/);
 });
 
-test('agent files share landing copy and the versioned PostgreSQL installer', async () => {
+test('agent files share landing copy and the PostgreSQL installer command', async () => {
   const [index, full] = await Promise.all([read('llms.txt'), read('llms-full.txt')]);
   const install = full.split('\n').find((line) => line.startsWith('    curl '))?.trim();
-  const guide = 'https://github.com/sammwyy/startship/blob/v0.24.0/INSTALL.md';
-  assert.ok(install);
-  assert.match(install, /\/v0\.24\.0\/install\.sh .* --version v0\.24\.0 --dashboard-listen 127\.0\.0\.1:9000$/);
+  const guide = 'https://github.com/sammwyy/startship/blob/main/INSTALL.md';
+  assert.equal(install, 'curl -fsSL https://raw.githubusercontent.com/sammwyy/startship/main/install.sh -o install.sh && sudo sh install.sh --dashboard-listen 127.0.0.1:9000');
   assert.match(full, /startship-postgres.*without networking/);
   assert.match(full, /\/etc\/startship\/database\/password/);
   assert.ok(index.includes(guide));
   assert.ok(full.includes(guide));
   for (const [code, path] of [['en', '/'], ['es', '/es/']]) {
-    const [page, { description, platformText }] = await Promise.all([read(`${path.slice(1)}index.html`), locale(code)]);
+    const [page, { description, installGuide, platformText }] = await Promise.all([read(`${path.slice(1)}index.html`), locale(code)]);
     assert.match(platformText, /PostgreSQL/);
     assert.ok(page.includes(platformText), `${code} page must include the platform copy`);
-    assert.ok(page.includes(`href="${guide}"`), `${code} page must link to the matching install guide`);
+    assert.ok(page.includes(`href="https://docs.startship.sh/getting-started">${installGuide}`), `${code} page must link to Getting Started from the install section`);
     assert.ok(page.replaceAll('&amp;', '&').includes(`<code>${install}</code>`), `${code} page must use the same install command`);
     for (const file of [index, full]) {
       assert.ok(file.includes(`(https://startship.sh${path}): ${description}`), `agent file must include the ${code} landing URL and description`);

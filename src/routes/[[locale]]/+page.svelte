@@ -8,7 +8,7 @@
   import { getGitHubStats } from '#lib/github';
   import { localeCodes, locales, supportedLocale } from '#lib/i18n';
   import type { Locale, Messages } from '#lib/i18n';
-  import { developer, docs, github, guide, install, installationGuide, organization, site, sponsor } from '#lib/site';
+  import { developer, docs, github, guide, install, organization, site, sponsor } from '#lib/site';
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();
@@ -262,7 +262,7 @@
       <p class="install-note">{t.installNote}</p>
       <div class="copy-announcer" aria-live="polite">{copyResult ? t[copyResult] : ''}</div>
       {#if copyResult === 'copyFailed'}<p class="install-note">{t.copyFailed}</p>{/if}
-      <a class="text-link" href={installationGuide}>{t.installGuide}<Icon name="arrow" width="16" height="16" /></a>
+      <a class="text-link" href={guide}>{t.installGuide}<Icon name="arrow" width="16" height="16" /></a>
     </div>
   </section>
 
