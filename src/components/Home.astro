@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ArrowUpRight, PanelsTopLeft } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import Catalog from './Catalog.astro';
 import Features from './Features.astro';
 import Showcase from './Showcase.astro';
@@ -16,35 +16,47 @@ const t = copy[lang];
 ---
 
 <section class="hero" aria-labelledby="headline">
-  <div class="space" aria-hidden="true">
-    <img src="/valley.webp" width="2000" height="900" alt="" fetchpriority="high" />
-  </div>
-  <div class="wrap">
+  <div class="wrap hero-grid">
     <div class="lead">
+      <p class="eyebrow">{lang === 'es' ? 'Código abierto. En tu servidor.' : 'Open source. On your terms.'}</p>
       <h1 id="headline">
         {t.hero[0]} <br />
         <span>{t.hero[1]}</span>
       </h1>
-      <p>{t.intro}</p>
+      <p class="hero-intro">{t.intro}</p>
       <div class="actions">
         <a href={routes.install[lang]} class="button primary">
           {t.install} <ArrowRight size={17} stroke-width={2.25} />
         </a>
-        <a href="#platform" class="button secondary">
-          <PanelsTopLeft size={16} /> {t.tour}
+        <a href="#platform" class="tour-link">
+          {t.tour}<ArrowRight size={16} />
         </a>
       </div>
       <a class="more release-link" href={release.url}>
         {release.version} · {t.releaseNotes}<ArrowUpRight size={15} />
       </a>
     </div>
+    <figure class="mission-art">
+      <img src="/mission.png" width="800" height="900" alt="" fetchpriority="high" />
+      <figcaption>
+        <span>STARTSHIP / MISSION CONTROL</span>
+        <span>{lang === 'es' ? 'Un universo de posibilidades.' : 'A universe of possibilities.'}</span>
+      </figcaption>
+      <div class="orbit-sticker" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z" fill="currentColor"/><ellipse cx="12" cy="12" rx="12" ry="4" transform="rotate(-35 12 12)" stroke="currentColor" stroke-width="1.4"/></svg>
+        <span>OWN YOUR<br />LITTLE UNIVERSE.</span>
+      </div>
+    </figure>
   </div>
 </section>
+
+<div class="paper">
+  <Showcase lang={lang} />
+</div>
 
 <Technologies lang={lang} />
 
 <div class="paper">
-  <Showcase lang={lang} />
   <Catalog lang={lang} />
 </div>
 

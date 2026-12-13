@@ -28,7 +28,7 @@ const services = catalog.services.length;
 const recipes = catalog.recipes.map(item => ({ ...item, type: 'app' }));
 const engines = catalog.services.map(item => ({ ...item, type: 'service' }));
 const items = [...recipes.slice(0, 8), ...engines.slice(0, 8), ...recipes.slice(8), ...engines.slice(8)];
-const previewSize = 16;
+const previewSize = 8;
 const filters = [['all', es ? 'Todo' : 'All'], ['app', 'Apps'], ['service', es ? 'Servicios' : 'Services']];
 const placeholder = es ? `Buscar entre ${items.length} opciones` : `Search all ${items.length} entries`;
 const all = es ? 'Ver catálogo completo' : 'Browse full catalog';

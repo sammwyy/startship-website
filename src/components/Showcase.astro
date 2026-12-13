@@ -9,7 +9,10 @@ const icons = [LayoutGrid, Rocket, Layers, AppWindow];
 ---
 <section id="platform" class="wrap block" aria-label={t.preview}>
   <div class="tour">
+    <div>
+      <p class="eyebrow">{Astro.props.lang === 'es' ? 'Conoce tu centro de control' : 'Meet your mission control'}</p>
     <h2>{t.overview}</h2>
+    </div>
     <div class="switcher" role="group" aria-label={t.platform} hidden>
     {t.screens.map(([label, text], index) => {
       const Icon = icons[index];
@@ -71,41 +74,42 @@ const icons = [LayoutGrid, Rocket, Layers, AppWindow];
 </script>
 <style>
   #platform {
-    display: grid;
-    grid-template-columns: 30% minmax(0, 1fr);
-    gap: 6%;
-    align-items: center;
+    padding-top: clamp(55px, 6vw, 90px);
+    padding-bottom: clamp(55px, 6vw, 90px);
   }
-  .tour h2 { max-width: 13ch; }
-  .switcher { margin-top: 32px; }
+  .tour { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 34px; }
+  .eyebrow { margin-bottom: 19px; color: #5c6555; }
+  .tour h2 { max-width: 14ch; font-size: clamp(35px, 3.9vw, 58px); }
+  .switcher:not([hidden]) { display: flex; gap: 5px; flex-wrap: wrap; justify-content: end; max-width: 50%; }
   .switcher button {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-rows: auto 0fr;
-    transition: grid-template-rows .26s ease, border-color .18s, color .18s;
+    display: flex;
+    transition: border-color .18s, color .18s, background .18s;
     align-items: center;
-    width: 100%;
-    gap: 0 12px;
-    padding: 13px 18px;
+    gap: 8px;
+    padding: 10px 13px;
+    min-height: 44px;
     text-align: left;
-    border-left: 2px solid #d6d9d2;
+    border: 1px solid transparent;
+    border-radius: 5px;
     color: #616662;
     font-weight: 520;
-    font-size: 17px;
+    font-size: 13px;
     letter-spacing: -.025em;
   }
   .switcher button:hover, .switcher button[aria-pressed="true"] {
     color: var(--text);
-    border-color: #507b17;
+    border-color: #c8cebe;
+    background: #e9ecdf;
   }
-  button > span { overflow: hidden; opacity: 0; grid-column: 2; align-self: stretch; min-height: 0; transition: opacity .19s; }
+  button > span { display: none; }
   button span span { display: block; font-size: 14px; font-weight: 400; letter-spacing: -.005em; color: var(--muted); padding-top: 7px; }
   .switcher button[aria-pressed=true] { grid-template-rows: auto 1fr; }
   button[aria-pressed=true] > span { opacity: 1; }
   #preview {
-    padding: clamp(16px, 3vw, 45px);
-    background: url('/paper.webp') center / cover, #d7e9c7;
-    border-radius: 22px;
+    padding: clamp(8px, 1.3vw, 20px);
+    background: #e4e8db;
+    border: 1px solid #d3d9c9;
+    border-radius: 10px;
     position: relative;
   }
   .frame { display: grid; position: relative; }
@@ -118,7 +122,7 @@ const icons = [LayoutGrid, Rocket, Layers, AppWindow];
   }
   .frame a[inert] { opacity: 0; transform: translateX(var(--shift, 3%)) scale(.965); pointer-events: none; }
   .frame a[inert] span { display: none; }
-  .frame img { width: 100%; border-radius: 9px; box-shadow: 0 2px 5px #20291e40, 0 20px 32px -12px #142b2370; }
+  .frame img { width: 100%; border-radius: 5px; box-shadow: 0 2px 8px #20291e26; }
   .frame p { display: none; }
   .tour:has(.switcher[hidden]) + #preview .frame p { display: block; color: #232b23; margin-top: 18px; }
   .frame span {
@@ -141,13 +145,14 @@ const icons = [LayoutGrid, Rocket, Layers, AppWindow];
   #lightbox :global(img) { width: min(96vw, 148dvh, 1440px); }
   @media (max-width: 1000px) {
     #platform { display: block; }
+    .tour { display: block; margin-bottom: 20px; }
     .tour h2 { max-width: 21ch; }
-    .switcher:not([hidden]) { display: flex; margin: 30px 0 18px; }
+    .switcher:not([hidden]) { display: flex; margin: 26px 0 0; max-width: none; justify-content: start; }
     .switcher button { display: flex; justify-content: center; padding: 0 4px; font-size: 14px; gap: 6px; min-height: 44px; border-left: none; border-bottom: 2px solid #d6d9d2; }
     button > span { display: none; }
     .frame p { display: block; font-size: 14px; padding: 22px 0 4px; color: #232b23; text-align: center; text-wrap: balance; }
     .frame span { top: -8px; right: -8px; width: 32px; height: 32px; }
-    #preview { border-radius: 15px; }
+    #preview { border-radius: 8px; }
   }
   @media (max-width: 820px), (max-height: 540px) {
     #lightbox :global(img) { width: 1200px; max-width: none; }
