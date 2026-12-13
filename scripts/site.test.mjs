@@ -3,6 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { test } from 'node:test';
 
 const read = (path) => readFile(new URL(`../build/${path}`, import.meta.url), 'utf8');
+const locale = async (code) => JSON.parse(await readFile(new URL(`../src/lib/locales/${code}.json`, import.meta.url), 'utf8'));
 
 test('English and Spanish render with localized metadata and reciprocal alternates', async () => {
   const en = await read('index.html');
@@ -33,6 +34,29 @@ test('built crawler and agent files point to the landing and installation guide'
   assert.match(full, /--dashboard-listen 127\.0\.0\.1:9000/);
 });
 
+test('agent files share landing copy and the versioned PostgreSQL installer', async () => {
+  const [index, full] = await Promise.all([read('llms.txt'), read('llms-full.txt')]);
+  const install = full.split('\n').find((line) => line.startsWith('    curl '))?.trim();
+  const guide = 'https://github.com/sammwyy/startship/blob/v0.24.0/INSTALL.md';
+  assert.ok(install);
+  assert.match(install, /\/v0\.24\.0\/install\.sh .* --version v0\.24\.0 --dashboard-listen 127\.0\.0\.1:9000$/);
+  assert.match(full, /startship-postgres.*without networking/);
+  assert.match(full, /\/etc\/startship\/database\/password/);
+  assert.ok(index.includes(guide));
+  assert.ok(full.includes(guide));
+  for (const [code, path] of [['en', '/'], ['es', '/es/']]) {
+    const [page, { description, platformText }] = await Promise.all([read(`${path.slice(1)}index.html`), locale(code)]);
+    assert.match(platformText, /PostgreSQL/);
+    assert.ok(page.includes(platformText), `${code} page must include the platform copy`);
+    assert.ok(page.includes(`href="${guide}"`), `${code} page must link to the matching install guide`);
+    assert.ok(page.replaceAll('&amp;', '&').includes(`<code>${install}</code>`), `${code} page must use the same install command`);
+    for (const file of [index, full]) {
+      assert.ok(file.includes(`(https://startship.sh${path}): ${description}`), `agent file must include the ${code} landing URL and description`);
+    }
+    assert.ok(full.includes(platformText), `agent reference must include the ${code} platform copy`);
+  }
+});
+
 test('static pages retain product links, sponsorship, credits, and shipped images', async () => {
   for (const path of ['index.html', 'es/index.html']) {
     const page = await read(path);
@@ -53,7 +77,6 @@ test('static pages retain product links, sponsorship, credits, and shipped image
 });
 
 test('English and Spanish expose the same translation keys', async () => {
-  const locale = async (code) => JSON.parse(await readFile(new URL(`../src/lib/locales/${code}.json`, import.meta.url), 'utf8'));
   const keys = (value, prefix = '') => Object.entries(value).flatMap(([key, child]) =>
     typeof child === 'object' ? keys(child, `${prefix}${key}.`) : [`${prefix}${key}`]
   ).sort();

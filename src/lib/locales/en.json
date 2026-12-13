@@ -24,7 +24,7 @@
   "deployLabel": "LESS FRICTION. MORE SHIPPING.",
   "deployTitle": "Push code. Keep moving.",
   "deployText": "Connect a Git repository or drop in a ZIP. Startship takes care of building and deploying, with the context you need when something needs a closer look.",
-  "deployDetails": ["Dockerfiles, Nixpacks, and Buildpacks", "Live build output and release history", "Readiness checks before switching traffic"],
+  "deployDetails": ["Dockerfiles, Nixpacks, and Buildpacks (Linux amd64 only for Buildpacks)", "Live build output and release history", "Readiness checks before switching traffic"],
   "stackLabel": "BRING THE WHOLE STACK",
   "stackTitle": "Not just your app. Everything it runs on.",
   "stackText": "Databases, background services, and the tools you use every day. Run managed services and self-hosted apps alongside your projects, not in another bill.",
@@ -44,7 +44,7 @@
   "copy": "Copy command",
   "copied": "Copied",
   "copyFailed": "Select and copy the command manually.",
-  "installNote": "Linux · Docker Engine with Buildx. Review the installer before running as root.",
+  "installNote": "Requires Linux (amd64 or arm64) with systemd, Docker Engine with Buildx, Git, and curl. Review the installer before running it as root.",
   "installGuide": "Installation guide",
   "release": "Latest release",
   "stars": "GitHub stars",
@@ -52,11 +52,11 @@
   "dashboardAlt": "Startship’s workspace dashboard in light and dark mode, showing projects, containers, and deployment activity.",
   "platformLabel": "BUILT FOR THE DAY AFTER DEPLOY",
   "platformTitle": "A small footprint. A complete toolkit.",
-  "platformText": "Build, deploy, and operate from one place. The infrastructure stays yours.",
+  "platformText": "Build, deploy, and operate from one place. Startship stores its platform state in PostgreSQL. The Linux installer sets it up in a Docker container with no network access and saves the generated password on your host.",
   "features": {
     "deploy": {
       "title": "Build & deploy",
-      "text": "Deploy from Git or ZIP with Dockerfiles, Nixpacks, or Buildpacks. Run custom pipelines, preview branches, and keep the last healthy release serving.",
+      "text": "Deploy from Git or ZIP with custom pipelines. Use GitHub events for optional branch previews, and keep the last healthy release serving if a deployment fails.",
       "link": "Explore pipelines"
     },
     "services": {
@@ -76,7 +76,7 @@
     },
     "operate": {
       "title": "Dashboard & CLI",
-      "text": "Watch builds and logs stream over WebSockets. Work in the browser or automate routine tasks with the Startship CLI.",
+      "text": "The startshipd daemon serves the dashboard and streams builds and logs over WebSockets. Work in the browser or automate routine tasks with the startship CLI.",
       "link": "Read the CLI guide"
     },
     "backups": {

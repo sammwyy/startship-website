@@ -24,7 +24,7 @@
   "deployLabel": "MENOS FRICCIÓN. MÁS DEPLOYS.",
   "deployTitle": "Subí tu código. Seguí creando.",
   "deployText": "Conectá un repositorio Git o subí un ZIP. Startship se encarga de compilar y desplegar, con el contexto que necesitás cuando algo requiere atención.",
-  "deployDetails": ["Dockerfiles, Nixpacks y Buildpacks", "Logs en vivo e historial de versiones", "Verificaciones de salud antes de enrutar tráfico"],
+  "deployDetails": ["Dockerfiles, Nixpacks y Buildpacks (Buildpacks solo en Linux amd64)", "Logs en vivo e historial de versiones", "Verificaciones de salud antes de enrutar tráfico"],
   "stackLabel": "TRAÉ TODO TU STACK",
   "stackTitle": "No solo tu app. Todo lo que necesita.",
   "stackText": "Bases de datos, servicios y las herramientas que usás todos los días. Corré servicios administrados y apps autohospedadas junto a tus proyectos, sin otra factura.",
@@ -44,7 +44,7 @@
   "copy": "Copiar comando",
   "copied": "Copiado",
   "copyFailed": "Seleccioná y copiá el comando manualmente.",
-  "installNote": "Linux · Docker Engine con Buildx. Revisá el instalador antes de ejecutarlo como root.",
+  "installNote": "Requiere Linux (amd64 o arm64) con systemd, Docker Engine con Buildx, Git y curl. Revisá el instalador antes de ejecutarlo como root.",
   "installGuide": "Guía de instalación",
   "release": "Última versión",
   "stars": "Estrellas en GitHub",
@@ -52,11 +52,11 @@
   "dashboardAlt": "Panel de Startship en modo claro y oscuro, con proyectos, contenedores y actividad de despliegue.",
   "platformLabel": "PARA EL DÍA DESPUÉS DEL DEPLOY",
   "platformTitle": "Liviano por fuera. Completo por dentro.",
-  "platformText": "Compilá, desplegá y operá desde un solo lugar. La infraestructura sigue siendo tuya.",
+  "platformText": "Compilá, desplegá y operá desde un solo lugar. Startship guarda el estado de la plataforma en PostgreSQL. El instalador para Linux lo configura en un contenedor Docker sin acceso a la red y guarda la contraseña generada en tu servidor.",
   "features": {
     "deploy": {
       "title": "Compilación y despliegue",
-      "text": "Desplegá desde Git o ZIP con Dockerfiles, Nixpacks o Buildpacks. Personalizá pipelines, probá ramas y mantené activa la última versión saludable.",
+      "text": "Desplegá desde Git o ZIP con pipelines personalizados. Usá eventos de GitHub para previsualizar ramas de forma opcional y mantené activa la última versión saludable si falla un despliegue.",
       "link": "Explorar los pipelines"
     },
     "services": {
@@ -76,7 +76,7 @@
     },
     "operate": {
       "title": "Panel y CLI",
-      "text": "Seguí compilaciones y logs en vivo por WebSocket. Trabajá desde el navegador o automatizá tareas con la CLI de Startship.",
+      "text": "El demonio startshipd sirve el panel y transmite compilaciones y logs en vivo por WebSocket. Trabajá desde el navegador o automatizá tareas con la CLI startship.",
       "link": "Leer la guía de la CLI"
     },
     "backups": {

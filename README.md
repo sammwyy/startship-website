@@ -1,6 +1,6 @@
 # Startship website
 
-The bilingual landing page for [Startship](https://startship.sh), built with SvelteKit and the static adapter. See [the docs](https://docs.startship.sh) for product documentation and [the project repository](https://github.com/sammwyy/startship) for source and releases.
+The [Startship](https://startship.sh) landing page is built with SvelteKit and the static adapter. This repository serves the website, not the Startship daemon or the [product documentation](https://docs.startship.sh). The product copy and quick-install command target [Startship v0.24.0](https://github.com/sammwyy/startship/releases/tag/v0.24.0). The Linux installer provisions the platform's PostgreSQL database in a Docker container with networking disabled and keeps the generated password on the host. See the [product installation guide](https://github.com/sammwyy/startship/blob/v0.24.0/INSTALL.md) for systemd, Docker Compose, and source installation.
 
 ## Development
 
@@ -11,19 +11,39 @@ npm ci
 npm run dev
 ```
 
+Before submitting a change:
+
 ```sh
 npm run check
 npm run build
 npm test
-npm run preview
 ```
 
-Publish the `build/` directory to a static host at `https://startship.sh`. No application server is required. To serve the same output in a container, run `docker build -t startship-website .` and `docker run --rm -p 8080:80 startship-website`.
+`npm test` reads the existing `build/` output. Rebuild before testing changes to pages, assets, or generated files. The suite checks localized metadata, canonical and alternate links, crawler files, the install command, product links, shipped images, and matching translation keys.
 
-## Content
+Preview the production build locally with `npm run preview`.
 
-- Copy lives in `src/lib/locales/`. To add a language, register its locale and path in `src/lib/i18n.ts` and provide the same message keys. Its page, alternate links, and sitemap entry are generated from that registry.
-- English renders at `/` and Spanish at `/es/`. The English entry point also honors browser language preferences unless the visitor has selected a language.
-- GitHub stats are fetched at build time and refreshed in the browser. If GitHub is unavailable, the release and stargazer links still work.
-- Light and dark modes share the same layout. The theme follows the system until the visitor uses the toggle; their choice is preserved across reloads and language changes. Dither animation respects reduced motion and pauses offscreen.
-- Dashboard images come from [Startship’s docs assets](https://github.com/sammwyy/startship/tree/main/docs/assets). Regenerate the hero and social artwork with `python3 scripts/generate-art.py` (Pillow and DejaVu Sans required).
+## Deployment
+
+Publish `build/` to the static host for `https://startship.sh`. Serve directory indexes so `/es/` resolves to `es/index.html`. No Node.js server or database is required to serve the website.
+
+The Dockerfile builds the same static site on Node.js 24 Alpine and serves it on port 80 with Nginx:
+
+```sh
+docker build -t startship-website .
+docker run --rm -p 8080:80 startship-website
+```
+
+## Content and routes
+
+| Output | Source |
+| --- | --- |
+| English `/` and Spanish `/es/` | `src/routes/[[locale]]/` renders the matching copy and metadata from `src/lib/locales/en.json` and `src/lib/locales/es.json`. |
+| `/sitemap.xml` | `src/routes/sitemap.xml/+server.ts` uses the locale paths in `src/lib/i18n.ts`. |
+| `/robots.txt` | `static/robots.txt` is copied into the build. |
+| `/llms.txt` and `/llms-full.txt` | `src/lib/agent-docs.ts` generates the index and reference. Both reuse the localized landing descriptions, and the full reference also includes the localized platform copy. |
+
+- Update both locale files together and keep their translation keys in sync. The English URL can switch the visible copy in the browser based on the saved language or browser preferences. Each prerendered URL keeps its own metadata and canonical link.
+- Product URLs, the target version, and the shared quick-install command live in `src/lib/site.ts`. To target a new product release, verify the tagged installer and product claims, then update the shared version, both locales, and the agent reference as needed. The displayed latest release and star count are fetched at build time and refreshed in the browser, independently of the quick-install version. Their links remain visible if no values are available.
+- The theme follows the system until the visitor selects light or dark mode. Language and theme choices are stored in the browser when storage is available. The dither animation respects reduced motion and pauses offscreen.
+- Dashboard screenshots in `static/media/` come from [Startship's docs assets](https://github.com/sammwyy/startship/tree/v0.24.0/docs/assets). Run `python3 scripts/generate-art.py` with Pillow and DejaVu Sans installed to regenerate the checked-in `orbit.webp` hero image and `og.jpg` social card. The normal build uses the checked-in assets and does not require Python.

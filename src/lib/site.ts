@@ -6,4 +6,6 @@ export const github = `https://github.com/${repository}`;
 export const sponsor = 'https://github.com/sponsors/sammwyy';
 export const developer = 'https://github.com/sammwyy';
 export const organization = 'https://github.com/startship-sh';
-export const install = 'curl -fsSL https://raw.githubusercontent.com/sammwyy/startship/main/install.sh -o install.sh && sudo sh install.sh --dashboard-listen 127.0.0.1:9000';
+export const productVersion = 'v0.24.0';
+export const installationGuide = `${github}/blob/${productVersion}/INSTALL.md`;
+export const install = `curl -fsSL https://raw.githubusercontent.com/${repository}/${productVersion}/install.sh -o install.sh && sudo sh install.sh --version ${productVersion} --dashboard-listen 127.0.0.1:9000`;

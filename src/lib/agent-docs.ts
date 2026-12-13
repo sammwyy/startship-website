@@ -1,14 +1,22 @@
-import { docs, github, guide, install, site, sponsor } from './site';
+import { localeCodes, locales } from './i18n';
+import { docs, github, guide, install, installationGuide, productVersion, site, sponsor } from './site';
 
-export const index = `# Startship
+async function landingPages(includePlatformDetails = false) {
+  const pages = await Promise.all(localeCodes.map(async (code) => {
+    const { label, path, load } = locales[code];
+    const { description, platformText } = await load();
+    return `- [Landing page (${label})](${site + path}): ${description}${includePlatformDetails ? ` ${platformText}` : ''}`;
+  }));
+  return pages.join('\n');
+}
 
-> Startship is a self-hosted, open-source deployment platform for web apps, APIs, and static sites on Docker.
+export const index = async () => `# Startship
 
 ## Start here
 
-- [Landing page](${site}/)
+${await landingPages()}
 - [Getting started](${guide}): Deploy a project, add a domain, and connect services.
-- [Installation](${github}/blob/main/INSTALL.md): Linux/systemd, Docker Compose, and source builds.
+- [Installation (${productVersion})](${installationGuide}): Linux/systemd, Docker Compose, and source builds.
 - [Source and releases](${github}): Apache-2.0 source code, issues, and release assets.
 - [Full agent reference](${site}/llms-full.txt): Product overview, quick install, and documentation index.
 
@@ -20,21 +28,27 @@ export const index = `# Startship
 - [Backups](${docs}/backups)
 `;
 
-export const full = `# Startship
+export const full = async () => `# Startship
 
-Startship is an open-source self-hosted deployment platform. It builds apps, APIs, and static sites from Git repositories or ZIP uploads. Run workloads on infrastructure you control using Docker. The Go control plane (startshipd) embeds a browser dashboard and API, stores its platform state in SQLite, and sends live updates over WebSockets. Use the browser or the startship CLI.
+The Go daemon (\`startshipd\`) embeds the dashboard, serves the API, and sends live updates over WebSockets. Use the browser or the \`startship\` CLI.
 
-## Quick install
+## Landing pages
 
-Use a Linux amd64 or arm64 host with systemd, Git, curl, Docker Engine, and Docker Buildx. Download and review the installer before running it as root. The dashboard listener should stay private; use the host locally or connect through a private tunnel.
+${await landingPages(true)}
+
+## Quick install (${productVersion})
+
+Use a Linux amd64 or arm64 host with systemd, Git, curl, Docker Engine, and Docker Buildx. Review the [installer](${github}/blob/${productVersion}/install.sh) before running it as root. The dashboard listener should stay private; use the host locally or connect through a private tunnel.
 
     ${install}
 
-Inspect daemon logs with \`sudo journalctl -u startshipd\` for initial sign-in details. Change the temporary password after sign-in. See the [installation guide](${github}/blob/main/INSTALL.md) for prerequisites, options, Docker Compose, and source builds. Follow [Getting started](${guide}) for a complete walkthrough.
+The installer starts the \`startship-postgres\` container without networking. The daemon connects through a Unix socket; the installer saves the generated password in \`/etc/startship/database/password\` and reuses it on reinstall. This database is separate from any PostgreSQL service you provision for an app.
+
+Inspect daemon logs with \`sudo journalctl -u startshipd\` for initial sign-in details. Change the temporary password after sign-in. See the [installation guide](${installationGuide}) for prerequisites, options, Docker Compose, and source builds. Follow [Getting started](${guide}) for a complete walkthrough.
 
 ## Deployment
 
-A workspace groups projects, services, networking, and access. A project uses one Git repository or ZIP source and can manage multiple components in a single release. Select a Dockerfile, Nixpacks, or Buildpacks (Linux amd64), and configure build, test, and deploy stages. Use GitHub events to automate deploys and preview branches. Readiness checks keep the previous healthy release serving when a release fails. Route hostnames and paths through the application router over HTTPS, using Let's Encrypt or your own certificates.
+A workspace groups projects, services, networking, and access. A project uses one Git repository or ZIP source and can manage multiple components in a single release. Select a Dockerfile, Nixpacks, or Buildpacks (Linux amd64 only for Buildpacks), and configure build, test, and deploy stages. Use GitHub events to automate deploys and opt into branch previews. Readiness checks keep the previous healthy release serving when a release fails. Route hostnames and paths through the application router over HTTPS, using Let's Encrypt or your own certificates.
 
 ## Operations
 
