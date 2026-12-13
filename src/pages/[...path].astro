@@ -24,7 +24,7 @@ const t = copy[lang];
 <!doctype html>
 <html lang={lang}>
   <head><Head lang={lang} view={view} /></head>
-  <body id="top">
+  <body id="top" class:list={{ home: view === 'home' }}>
     <a class="skip" href="#main">{t.skip}</a>
     <Header lang={lang} view={view} />
     <main id="main">

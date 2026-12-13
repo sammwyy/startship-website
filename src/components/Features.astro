@@ -2,6 +2,7 @@
 import { ArrowUpRight } from '@lucide/astro';
 import { copy, repo, type Language } from '../content';
 import { groups } from '../features';
+import PixelArt from './PixelArt.astro';
 
 interface Props { lang: Language }
 const { lang } = Astro.props;
@@ -9,7 +10,8 @@ const t = copy[lang];
 ---
 <section id="features" class="wrap block" aria-labelledby="feature-title">
   <div class="architecture">
-    <img src="/server.webp" width="406" height="192" loading="lazy" alt="" />
+    <div class="architecture-mark"><PixelArt kind="network" /></div>
+    <p class="eyebrow">{lang === 'es' ? 'Tu infraestructura, sin ataduras' : 'Your infrastructure, untethered'}</p>
     <h2 id="feature-title">{t.capabilities}</h2>
     <p>{t.architecture}</p>
     <a href={`${repo}/blob/main/LICENSE`} class="more">{t.license}<ArrowUpRight size={15} /></a>
@@ -55,6 +57,7 @@ const t = copy[lang];
 <style>
   #features { border-top: 1px solid #253032; display: grid; grid-template-columns: 1fr 2.1fr; align-items: start; gap: 7%; }
   .architecture img { margin: -20px 0 24px -8%; width: min(100%, 310px); }
+  .architecture-mark { --pixel-ink: #bdd39c; width: 128px; margin-bottom: 24px; }
   .architecture p { margin: 19px 0; }
   .architecture h2 { font-size: clamp(40px, 3.6vw, 56px); }
   .groups:not([hidden]) { display: flex; flex-wrap: wrap; gap: 5px; padding: 5px; margin-bottom: 40px; border-radius: 11px; background: #101619; border: 1px solid #252d30; }

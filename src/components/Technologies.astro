@@ -16,6 +16,7 @@ const brands = [
   siBun, siDeno, siNestjs, siDjango, siFastapi, siFlask, siRust, siSpringboot,
   siPhp, siLaravel, siRuby, siRubyonrails, siDotnet, siPhoenixframework, siHtml5,
 ];
+const featured = brands.slice(0, 8);
 const names: Record<string, string> = {
   nuxtdotjs: 'Nuxt', svelte: 'SvelteKit', ruby: 'Ruby / Rack', rubyonrails: 'Rails',
   phoenixframework: 'Phoenix', html5: lang === 'es' ? 'HTML estático' : 'Static HTML',
@@ -24,7 +25,7 @@ const names: Record<string, string> = {
 <div class="technologies wrap">
   <p>{copy[lang].stack}</p>
   <ul>
-    {brands.map(brand => (
+    {featured.map(brand => (
       <li>
         <svg class={brand.slug} aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
           <path d={brand.path} />
@@ -32,18 +33,33 @@ const names: Record<string, string> = {
         {names[brand.slug] ?? brand.title}
       </li>
     ))}
-    <li><Layers />Compose</li>
   </ul>
+  <details>
+    <summary>{lang === 'es' ? 'Y el resto de tu stack' : 'And the rest of your stack'}<span aria-hidden="true">+</span></summary>
+    <ul>
+      {brands.slice(8).map(brand => (
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d={brand.path} /></svg>
+          {names[brand.slug] ?? brand.title}
+        </li>
+      ))}
+      <li><Layers />Compose</li>
+    </ul>
+  </details>
   <p class="custom"><CodeXml size={17} />{lang === 'es'
     ? 'También puedes usar tu Dockerfile o definir tus propias etapas de compilación, pruebas y despliegue.'
     : 'Bring your Dockerfile or define custom build, test, and deployment stages.'}</p>
 </div>
 <style>
-  .technologies { padding: 25px 0 clamp(52px, 5vw, 80px); }
-  p { display: flex; gap: 22px; align-items: center; font-size: 13px; color: #a0adae; }
-  p:first-child::before, p:first-child::after { content: ''; height: 1px; background: #253032; flex: 1; }
+  .technologies { padding: 38px 0 64px; }
+  details { margin-top: 30px; }
+  summary { display: flex; align-items: center; justify-content: center; gap: 16px; width: fit-content; margin-inline: auto; padding: 8px 12px; color: #526347; font-size: 13px; }
+  summary span { font-size: 19px; line-height: 1; }
+  details[open] summary span { transform: rotate(45deg); }
+  p { display: flex; gap: 22px; align-items: center; font-size: 13px; color: #66705e; }
+  p:first-child::before, p:first-child::after { content: ''; height: 1px; background: #d8dfce; flex: 1; }
   ul { display: grid; grid-template-columns: repeat(8, 1fr); row-gap: 30px; margin: 36px -1.5% 0; }
-  li { display: flex; align-items: center; justify-content: center; gap: 9px; color: #c7cfd0; font-size: clamp(14px, 1.1vw, 16px); letter-spacing: -.03em; font-weight: 500; }
+  li { display: flex; align-items: center; justify-content: center; gap: 9px; color: #4d5c43; font-size: clamp(14px, 1.1vw, 16px); letter-spacing: -.03em; font-weight: 500; }
   .go, .php { width: 33px; transform: scale(1.25); }
   .custom { margin-top: 40px; justify-content: center; gap: 10px; font-size: 14px; }
   @media (max-width: 1120px) {
@@ -55,7 +71,7 @@ const names: Record<string, string> = {
     li { font-size: 15px; }
   }
   @media (max-width: 640px) {
-    .technologies { padding: 12px 0 44px; }
+    .technologies { padding: 38px 0; }
     ul { row-gap: 21px; margin-top: 28px; }
     li { flex-direction: column; text-align: center; font-size: clamp(11px, 3vw, 14px); line-height: 1.25; justify-content: start; text-wrap: balance; }
     .custom { font-size: 13px; margin-top: 28px; text-wrap: pretty; }

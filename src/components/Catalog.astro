@@ -6,6 +6,7 @@ import {
 import catalog from '../catalog.json';
 import { copy, type Language } from '../content';
 import { routes } from '../routes';
+import PixelArt from './PixelArt.astro';
 
 interface Props { lang: Language; full?: boolean }
 const { lang, full = false } = Astro.props;
@@ -28,7 +29,7 @@ const services = catalog.services.length;
 const recipes = catalog.recipes.map(item => ({ ...item, type: 'app' }));
 const engines = catalog.services.map(item => ({ ...item, type: 'service' }));
 const items = [...recipes.slice(0, 8), ...engines.slice(0, 8), ...recipes.slice(8), ...engines.slice(8)];
-const previewSize = 16;
+const previewSize = 8;
 const filters = [['all', es ? 'Todo' : 'All'], ['app', 'Apps'], ['service', es ? 'Servicios' : 'Services']];
 const placeholder = es ? `Buscar entre ${items.length} opciones` : `Search all ${items.length} entries`;
 const all = es ? 'Ver catálogo completo' : 'Browse full catalog';
@@ -49,6 +50,7 @@ const categoryNames = Object.entries(categories).map(([key, names]) => [key, nam
 )}
 <div class="paper">
 <section class:list={['wrap', 'block', { full }]} id="catalog" aria-label={copy[lang].catalog}>
+  {!full && <div class="catalog-mark"><PixelArt kind="catalog" /></div>}
   {!full && <div class="headline">
     <h2>{es ? '¿Qué quieres alojar?' : 'What will you host?'}</h2>
     <p>{es
@@ -169,6 +171,7 @@ const categoryNames = Object.entries(categories).map(([key, names]) => [key, nam
   .full .tools div { margin-right: auto; }
   [role=status]:not(.sr-only) { font-size: 14px; padding: 20px 0; }
   .headline, .tools:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .catalog-mark { width: 128px; margin-bottom: 24px; }
   .headline p { width: min(46%, 49ch); }
   .tools { margin: 46px 0 22px; }
   .tools div { display: flex; gap: 5px; }

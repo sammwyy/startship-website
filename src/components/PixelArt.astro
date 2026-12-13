@@ -1,0 +1,39 @@
+---
+interface Props { kind: 'launch' | 'build' | 'data' | 'web' | 'flow' | 'catalog' | 'network' | 'health' }
+const { kind } = Astro.props;
+---
+<!-- One ink, one 64 × 40 grid. All marks are whole pixels; holes are paper. -->
+<svg viewBox="0 0 64 40" width="128" height="80" fill="currentColor" aria-hidden="true" class="pixel-art">
+  {kind === 'launch' && <>
+    <path fill-rule="evenodd" d="M30 3h4v3h3v5h2v13h-3v4h-8v-4h-3V11h2V6h3zM29 12v7h6v-7z" />
+    <path d="M23 19h2v9h-5v-6h3zM39 19h2v3h3v6h-5zM29 30h2v5h-2zM33 30h2v7h-2zM15 9h2v2h2v2h-2v2h-2v-2h-2v-2h2zM47 17h2v2h-2z" />
+  </>}
+  {kind === 'build' && <>
+    <path fill-rule="evenodd" d="M6 19h8v3h13v13H6zM8 24v9h17v-9zM37 7h17v28H37zM40 10v5h11v-5zM40 19v4h11v-4zM40 27v5h11v-5z" />
+    <path d="M29 25h6v2h-6zM31 22h2v2h-2zM31 28h2v2h-2z" />
+  </>}
+  {kind === 'data' && <path fill-rule="evenodd" d="M22 7h20v3h5v22h-5v3H22v-3h-5V10h5zM22 10v3h20v-3zM20 15v6h3v2h18v-2h3v-6h-3v2H23v-2zM20 25v5h3v2h18v-2h3v-5h-3v2H23v-2z" />}
+  {kind === 'web' && <>
+    <path fill-rule="evenodd" d="M9 8h46v27H9zM12 17v15h40V17zM13 11v3h3v-3zM19 11v3h3v-3z" />
+    <path d="M16 21h9v7h-9zM30 21h16v2H30zM30 26h11v2H30z" />
+  </>}
+  {kind === 'flow' && <>
+    <path fill-rule="evenodd" d="M2 15h7v3h11v15H2zM4 21v10h14V21zM43 11h19v22H43zM46 18v12h13V18z" />
+    <path d="M25 22h12v2H25zM32 17h2v3h3v2h-3v-2h-2zM32 28h2v-2h3v-2h-3v2h-2zM49 22h7v3h-7z" />
+  </>}
+  {kind === 'catalog' && <path fill-rule="evenodd" d="M12 5h16v14H12zM15 8v8h10V8zM36 5h16v14H36zM39 8v8h10V8zM12 23h16v14H12zM15 26v8h10v-8zM36 23h16v14H36zM39 26v8h10v-8z" />}
+  {kind === 'network' && <>
+    <path fill-rule="evenodd" d="M23 3h18v13H23zM26 6v7h12V6zM5 24h18v13H5zM8 27v7h12v-7zM41 24h18v13H41zM44 27v7h12v-7z" />
+    <path d="M31 16h2v4h18v4h-2v-2H15v2h-2v-4h18z" />
+  </>}
+  {kind === 'health' && <>
+    <path fill-rule="evenodd" d="M8 8h48v27H8zM11 11v21h42V11z" />
+    <path d="M14 23h10v-5h3v10h4V14h3v9h4v-3h3v3h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" />
+    <path d="M29 35h6v3h6v2H23v-2h6z" />
+  </>}
+  <!-- A tiny, authored checker shadow: never a whole-image texture. -->
+  {kind !== 'health' && <path d="M18 38h1v1h-1zM20 37h1v1h-1zM22 38h1v1h-1zM24 37h1v1h-1zM40 37h1v1h-1zM42 38h1v1h-1zM44 37h1v1h-1zM46 38h1v1h-1z" />}
+</svg>
+<style>
+  .pixel-art { display: block; width: 128px; max-width: 100%; height: auto; margin-inline: auto; color: var(--pixel-ink, #68804f); shape-rendering: crispEdges; image-rendering: pixelated; }
+</style>
