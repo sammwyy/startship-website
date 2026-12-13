@@ -7,6 +7,7 @@ import Story from './Story.astro';
 import Technologies from './Technologies.astro';
 import Journey from './Journey.astro';
 import Platform from './Platform.astro';
+import PixelArt from './PixelArt.astro';
 import { copy, release, type Language } from '../content';
 import { routes } from '../routes';
 
@@ -20,7 +21,7 @@ const t = copy[lang];
 <section class="hero" aria-labelledby="headline">
   <div class="wrap hero-grid">
     <div class="lead">
-      <a class="hero-release" href={release.url}>{release.version}<span>{lang === 'es' ? 'Una plataforma que se queda en tu servidor' : 'A deployment platform that stays yours'}</span><ArrowUpRight size={13} /></a>
+      <div class="hero-emblem"><PixelArt kind="launch" bare /></div>
       <h1 id="headline">
         {t.hero[0]} <br />
         <span>{t.hero[1]}</span>
@@ -35,6 +36,7 @@ const t = copy[lang];
         </a>
       </div>
       <p class="hero-note">{lang === 'es' ? 'Código abierto · Apache 2.0 · Sin suscripción' : 'Open source · Apache 2.0 · No subscription'}</p>
+      <a class="hero-release" href={release.url}>{release.version}<span>{t.releaseNotes}</span><ArrowUpRight size={13} /></a>
     </div>
   </div>
 </section>
