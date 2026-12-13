@@ -13,8 +13,7 @@ const services = [
 ---
 <div class="example network">
   <div class="demo-bar">
-    <span><Network size={16} /> {es ? 'Red de la tienda' : 'Store network'}</span>
-    <span>{es ? 'Ejemplo' : 'Example'}</span>
+    <span><Network size={16} /> storefront/private</span>
     <label class="motion">
       <input type="checkbox" aria-label={es ? 'Pausar animación de red' : 'Pause network animation'} />
       <Pause size={15} /><Play size={15} />
@@ -44,12 +43,10 @@ const services = [
     height: 220px;
     padding: 0 8%;
     position: relative;
-    background: radial-gradient(#c7d2ce25 .75px, transparent 1px) center / 13px 13px;
   }
-  .links { position: absolute; inset: 25% 39%; width: 22%; height: 50%; fill: none; stroke: #99bf5b; }
+  .links { position: absolute; inset: 25% 37%; width: 26%; height: 50%; fill: none; stroke: #99bf5b; }
   .links path { vector-effect: non-scaling-stroke; stroke-width: 1.5; stroke-dasharray: 5 4; }
-  .demo-bar span:nth-child(2) { margin-left: auto; }
-  .demo-bar .motion { height: 30px; width: 30px; border: 0; background: none; box-shadow: none; }
+  .demo-bar .motion { height: 34px; width: 34px; background: transparent; }
   .motion:has(:checked) svg:first-of-type, .motion:not(:has(:checked)) svg:last-of-type { display: none; }
   .links path { animation: flow 6s linear infinite; }
   .network:has(.motion input:checked) .links path { animation-play-state: paused; }
@@ -69,12 +66,10 @@ const services = [
     gap: 10px;
     align-self: center;
     height: 56px;
-    border-radius: 9px;
-    border: 1px solid #424644;
-    background: linear-gradient(#252a29, #171a1a);
-    box-shadow: 0 4px 12px #0004, inset 0 1px #ffffff0d;
-    font-size: 14px;
-    font-weight: 480;
+    border-radius: 6px;
+    border: 1px solid #354143;
+    background: var(--node);
+    font: 13px/1.4 var(--mono);
     position: relative;
     cursor: pointer;
   }
@@ -83,14 +78,11 @@ const services = [
   label:hover { border-color: #777f79; }
   label:has(:checked) { border-color: #9bbc62; color: var(--lime); }
   label:has(:focus-visible) { outline: 2px solid var(--lime); outline-offset: 3px; }
-  .legend { padding: 18px 6%; border-top: 1px solid var(--line); background: #0c0f0f; min-height: 106px; }
-  .legend p { font-size: 14px; }
-  code { display: block; font: 13px/1.5 var(--mono); margin-bottom: 5px; color: var(--text); }
+  code { display: block; margin-bottom: 5px; color: var(--lime); }
   @media (max-width: 560px), (761px <= width <= 970px) {
-    label { gap: 6px; font-size: 12px; height: 48px; }
+    label { gap: 6px; font-size: 11px; height: 48px; }
     label svg { width: 16px; }
     .map { padding: 0 4%; grid-template-columns: 41% 41%; }
-    .legend { min-height: 128px; }
   }
   @media (max-width: 560px) {
     .map { height: 192px; }

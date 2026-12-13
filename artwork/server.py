@@ -1,13 +1,13 @@
 """Small isometric companion to the orbital artwork on the install page."""
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import ImageDraw
 
 from orbit import OUT, clip, lime
+from printscreen import halftone
 
 
 def server():
-    sky = np.array([7, 12, 15])
     rng = np.random.default_rng(502)
     y, x = np.indices((192, 406))
     x, y = x - 203, y - 96
@@ -36,9 +36,7 @@ def server():
             shade = np.where(np.hypot(x - dx, front - 12) < 2, 1, shade)
         rim = (abs(front) < 1) | (v < roof - 32) | (abs(x) > 70) | (front > 22) | ((x == 0) & (front > 0))
         light = np.where(mask, np.where(rim, np.where(x < 1, .88, .51), shade), light)
-    threshold = .12 + .63 * ((x + y) % 2) + .25 * rng.random(x.shape)
-    ink = np.round(clip((light - threshold) * 4 + .44) * 5) / 5
-    image = Image.fromarray((sky + (lime - sky) * ink[..., None]).astype('uint8'))
+    image = halftone(light, [.01, .13, .34, .56, .84, 1])
     draw = ImageDraw.Draw(image)
     for i, j in [(116, 46), (94, 145), (305, 129), (337, 44)]:
         draw.line((i - 3, j, i + 3, j), tuple(lime))

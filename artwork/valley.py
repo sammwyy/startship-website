@@ -1,10 +1,11 @@
 """Offline halftone panorama for the Startship masthead."""
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import ImageDraw
 from scipy.ndimage import gaussian_filter1d
 
 from orbit import OUT, band, clip, noise, rng
+from printscreen import NIGHT, halftone
 
 
 W, H = 2000, 900
@@ -76,7 +77,7 @@ def mountains(image):
 
 
 def observatory(draw):
-    dark = (7, 14, 16)
+    dark = NIGHT[0]
     draw.polygon([(1644, 688), (1653, 676), (1666, 674), (1682, 671), (1705, 680),
                   (1715, 679), (1733, 670), (1749, 685), (1762, 718), (1644, 726)], dark)
     for left, top, scale in [(1341, 489, 1), (1380, 507, .7)]:
@@ -91,9 +92,13 @@ def observatory(draw):
         dish = [pt(.8*a+.6*b-7, -.6*a+.8*b-9) for a, b in arc]
         draw.polygon(dish, dark)
         draw.line([dish[0], dish[-1]], (162, 187, 116), 1)
-        draw.rectangle([pt(-14, 14), pt(14, 58)], dark)
-        for i in range(-9, 12, 5):
-            draw.rectangle([pt(i, 16), pt(i+2, 17)], (212, 247, 153))
+        for h in (9, 22, 35):
+            draw.line([pt(-h/3, h+13), pt(h/3, h), pt(-h/3, h), pt(h/3, h+13)], dark, 2)
+        draw.line([pt(-3, -2), pt(-16, 50)], dark, 2)
+        draw.line([pt(3, -2), pt(16, 50)], dark, 2)
+        draw.rectangle([pt(-21, 38), pt(14, 58)], dark)
+        for i in range(-15, 12, 6):
+            draw.rectangle([pt(i, 41), pt(i+2, 42)], NIGHT[-1])
     draw.line([(1612, 699), (1612, 579)], dark, 2)
     draw.line([(1591, 694), (1612, 611), (1631, 680)], dark)
     draw.ellipse((1610, 578, 1614, 582), (240, 255, 195))
@@ -106,29 +111,21 @@ def render():
     field = mountains(field)
     field *= clip((720-y)/57)*(.14+.86*clip((x-552)/405)) * clip(y/108)
     field = clip(field + .014*light)
-    # Two inks in the shadows, warm chartreuse on the sunlit side.
-    bayer = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])
-    grain = (np.tile((bayer + .5) / 16, (H//4, W//4)) - .5) * .37
-    grain += rng.normal(0, .044, x.shape)
-    ink = clip(field + grain*clip(field*8))**.82
-    colors = np.array([[7, 12, 15], [14, 28, 31], [36, 67, 59], [105, 148, 91],
-                       [184, 237, 108], [227, 255, 173]])
-    rgb = np.stack([np.interp(ink, [0, .1, .25, .49, .76, 1], channel) for channel in colors.T], axis=-1)
-    image = Image.fromarray(rgb.astype('uint8'))
+    image = halftone(field, [.01, .095, .245, .485, .72, .98], cell=2)
     draw = ImageDraw.Draw(image)
     observatory(draw)
     for px, py, length in [(860, 155, 5), (756, 349, 3), (979, 221, 2), (1360, 124, 4),
                            (1530, 337, 6), (616, 68, 3), (1435, 401, 2), (983, 380, 4)]:
         i, j = int(px*1.25), int(py*1.25)
         for d in range(-length, length+1):
-            c = tuple((colors[-1]*(1-abs(d/(length+1))**1.2)).astype(int))
+            c = NIGHT[5 - int(abs(d)*4/length)]
             draw.point((i+d, j), c)
             draw.point((i, j+d), c)
-    image.save(OUT / 'valley.webp', quality=88, method=6)
+    image.save(OUT / 'valley.webp', lossless=True, method=6)
     # The print around the dashboard uses the same landscape with reversed ink.
-    palette = np.array([[225, 239, 195], [205, 230, 159], [145, 182, 129], [250, 253, 224]])
-    paper = np.stack([np.interp(ink[:, 700:], [0, .26, .55, 1], c) for c in palette.T], axis=-1)
-    Image.fromarray(paper.astype('uint8')).save(OUT / 'paper.webp', quality=80, method=6)
+    palette = [(228, 241, 203), (194, 224, 147), (131, 167, 113), (248, 255, 220)]
+    paper = halftone(field[:, 700:], [0, .2, .52, 1], palette, cell=2)
+    paper.save(OUT / 'paper.webp', lossless=True, method=6)
 
 
 if __name__ == '__main__':

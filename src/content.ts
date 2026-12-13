@@ -29,12 +29,12 @@ export const copy = {
     deployments: {
       name: 'Deployments',
       heading: 'Check before switching traffic.',
-      intro: 'Startship builds your branch and runs your tests. Try a failed health check below: the previous release keeps serving requests while you fix the new one.',
+      intro: 'Simulate a failed health check on a new release. Startship keeps the previous version online while you fix the build.',
     },
     infrastructure: {
       name: 'Infrastructure',
       heading: 'Publish only the storefront.',
-      intro: 'The web app gets an HTTPS route. PostgreSQL and Redis stay on private Docker networks. Select a service to see how the store reaches it.',
+      intro: 'Customers reach the store over HTTPS. Select PostgreSQL or Redis to see how the store connects to each service privately.',
     },
     screens: [
       ['Projects', 'See what’s running across your workspace and which projects shipped most recently.', 'Startship projects dashboard with four running containers and recent releases'],
@@ -95,12 +95,12 @@ export const copy = {
     deployments: {
       name: 'Despliegues',
       heading: 'Verifica antes de enviar tráfico.',
-      intro: 'Startship compila tu rama y ejecuta las pruebas. Simula un fallo en el control de estado: la versión anterior sigue en línea mientras corriges la nueva.',
+      intro: 'Simula un fallo en el control de estado de la nueva versión. Startship mantiene la anterior en línea mientras corriges el problema.',
     },
     infrastructure: {
       name: 'Infraestructura',
       heading: 'Publica solo la tienda.',
-      intro: 'La tienda recibe tráfico HTTPS. PostgreSQL y Redis quedan en redes privadas de Docker. Selecciona un servicio para ver cómo se conecta la tienda.',
+      intro: 'Los clientes acceden a la tienda por HTTPS. Selecciona PostgreSQL o Redis para ver cómo se conecta la tienda a cada servicio por una red privada.',
     },
     screens: [
       ['Proyectos', 'Consulta qué está en ejecución en tu espacio de trabajo y cuáles fueron los últimos despliegues.', 'Panel de proyectos con cuatro contenedores en ejecución y despliegues recientes'],

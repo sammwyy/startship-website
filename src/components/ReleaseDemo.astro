@@ -1,32 +1,39 @@
 ---
-import { Box, Check, GitBranch, HeartPulse, Route, X } from '@lucide/astro';
+import { GitBranch } from '@lucide/astro';
 import type { Language } from '../content';
 
 interface Props { lang: Language }
 const es = Astro.props.lang === 'es';
 const stages = es ? ['Compilar', 'Pruebas', 'Estado', 'Tráfico'] : ['Build', 'Test', 'Health', 'Traffic'];
-const icons = [Box, Check, HeartPulse, Route];
+// Sixteen-unit pixel glyphs for the build, test, readiness and routing stages.
+const icons = [
+  'M2 4h3V3h2V2h2v1h2v1h3v8h-3v1H9v1H7v-1H5v-1H2ZM2 5h2v1h2v1h4V6h2V5h2M8 7v7',
+  'M5 2h6M6 2v5H5v2H4v2H3v3h10v-3h-1V9h-1V7h-1V2M4 10h8M7 12h2',
+  'M1 8h3V6h1V3h1v3h1v4h1v3h1v-3h1V7h1V5h1v3h3',
+  'M1 8h4V7h1V5h1V4h7M5 8v1h1v2h1v1h7M12 2h1v1h1v2h-1v1h-1M12 10h1v1h1v2h-1v1h-1',
+];
 ---
 <div class="example release">
   <div class="demo-bar">
-    <span><GitBranch size={16} /> storefront / main</span>
-    <span>{es ? 'Simulación' : 'Simulation'}</span>
+    <span><GitBranch size={15} /> storefront/main</span>
+    <fieldset>
+      <legend>{es ? 'Simular control de estado' : 'Simulate a health check'}</legend>
+      <label><input type="radio" name="outcome" value="pass" checked />{es ? 'Éxito' : 'Pass'}</label>
+      <label><input type="radio" name="outcome" value="fail" />{es ? 'Fallo' : 'Fail'}</label>
+    </fieldset>
   </div>
-  <fieldset>
-    <legend>{es ? 'Resultado del control de estado' : 'Health check result'}</legend>
-    <label><input type="radio" name="outcome" value="pass" checked />{es ? 'Correcto' : 'Healthy'}</label>
-    <label><input type="radio" name="outcome" value="fail" />{es ? 'Fallido' : 'Failed check'}</label>
-  </fieldset>
   <ol>
-    {stages.map((stage, i) => {
-      const Icon = icons[i];
-      return (
-        <li>
-          <span><Icon size={20} />{i === 2 && <X size={20} />}</span>
-          {stage}
-        </li>
-      );
-    })}
+    {stages.map((stage, i) => (
+      <li>
+        <span>
+          <svg width="32" height="32" viewBox="0 0 16 16" fill="none" stroke="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+            <path d={icons[i]} />
+            {i === 2 && <path d="M3 3l10 10M3 13L13 3" stroke-width="2" />}
+          </svg>
+        </span>
+        {stage}
+      </li>
+    ))}
   </ol>
   <div class="result" aria-live="polite">
     <div class="pass">
@@ -40,33 +47,28 @@ const icons = [Box, Check, HeartPulse, Route];
   </div>
 </div>
 <style>
-  fieldset { display: flex; gap: 4px; border: 0; padding: 0; margin: 24px auto 0; width: fit-content; min-width: 0; }
+  fieldset { display: flex; gap: 2px; border: 1px solid #2c3739; padding: 2px; margin: 0; min-width: 0; border-radius: 7px; }
   legend { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   label {
     position: relative;
     display: grid;
     place-items: center;
     padding: 6px 14px;
-    font-size: 13px;
+    font: 12px/1.35 var(--mono);
     color: #b6bbba;
-    border-radius: 6px;
-    border: 1px solid transparent;
+    border-radius: 4px;
     cursor: pointer;
   }
   label:hover { background: #ffffff08; }
-  label:has(:checked) { color: white; background: linear-gradient(#303333, #202323); border-color: #393d3d; box-shadow: inset 0 1px #ffffff12; }
+  label:has(:checked) { color: var(--lime); background: #223022; }
   input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
   label:has(:focus-visible) { outline: 2px solid var(--lime); outline-offset: 2px; }
-  ol { display: flex; list-style: none; margin: 30px 0; padding: 0 5%; }
-  @media (min-width: 761px) {
-    fieldset { margin-top: 34px; }
-    ol { margin: 42px 0 34px; }
-  }
+  ol { display: flex; align-items: center; list-style: none; margin: 0; padding: 24px 3% 0; height: 220px; }
   li {
     flex: 1;
     position: relative;
     color: #d9dddd;
-    font-size: 13px;
+    font: 12px/1.5 var(--mono);
     text-align: center;
     --signal: var(--lime);
   }
@@ -75,40 +77,43 @@ const icons = [Box, Check, HeartPulse, Route];
     z-index: 1;
     display: grid;
     place-items: center;
-    background: #161b17;
+    background: var(--node);
     color: var(--signal);
-    border: 1px solid color-mix(in srgb, var(--signal) 34%, #151918);
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    margin: 0 auto 10px;
+    border: 1px solid #354143;
+    width: 54px;
+    height: 54px;
+    border-radius: 6px;
+    margin: 0 auto 13px;
   }
   li + li::before {
     content: '';
     position: absolute;
-    top: 22px;
+    top: 27px;
     left: -50%;
     width: 100%;
-    height: 1px;
-    background: var(--signal);
-    opacity: .48;
+    height: 2px;
+    background: repeating-linear-gradient(to right, var(--signal) 0 3px, transparent 3px 6px);
+    opacity: .75;
   }
-  .result { padding: 20px 6%; background: #0c0f0f; border-top: 1px solid var(--line); }
-  code { font: 13px/1.5 var(--mono); }
   b { color: var(--lime); font-weight: 500; }
-  .result p { margin-top: 5px; font-size: 14px; }
-  .fail, li:nth-child(3) svg:last-child { display: none; }
+  .result p { margin-top: 5px; }
+  .fail, li:nth-child(3) path:last-child { display: none; }
   .release:has([value="fail"]:checked) {
-    .pass, li:nth-child(3) svg:first-child { display: none; }
-    .fail, li:nth-child(3) svg:last-child { display: block; }
+    label:has(:checked) { color: #ffb49f; background: #382420; }
+    .pass, li:nth-child(3) path:first-child { display: none; }
+    .fail, li:nth-child(3) path:last-child { display: block; }
     li:nth-child(3) { --signal: #ff9f85; }
     li:last-child { --signal: #89918f; }
     b { color: #ff9f85; }
   }
+  @media (max-width: 560px), (761px <= width <= 970px) {
+    ol { padding-inline: 2px; }
+    li { font-size: 11px; }
+    label { padding-inline: 10px; }
+    li span { width: 46px; height: 46px; }
+    li + li::before { top: 23px; }
+  }
   @media (max-width: 560px) {
-    ol { padding: 0 2px; }
-    li { font-size: 12px; }
-    code { font-size: 11px; }
-    .result { padding: 16px; min-height: 109px; }
+    ol { height: 192px; }
   }
 </style>

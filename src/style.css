@@ -129,21 +129,22 @@ h3 { font-size: 22px; letter-spacing: -.035em; line-height: 1.22; }
 .more svg { transition: transform .18s ease; }
 .more:hover svg { transform: translateX(3px); }
 .example {
-  overflow: hidden;
-  border: 1px solid #343938;
-  border-radius: 15px;
-  background: radial-gradient(ellipse at 50% 58%, #181e19, #111414 70%);
-  box-shadow: 0 20px 50px -24px #0009, inset 0 1px #ffffff09;
+  --rule: #2c3739;
+  --diagram: #0c1316;
+  --node: #151f21;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: radial-gradient(#344043 .7px, transparent 1px) center / 12px 12px, var(--diagram);
 }
 .demo-bar {
-  min-height: 57px;
+  min-height: 58px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  padding: 13px 5%;
-  border-bottom: 1px solid #2b302f;
-  background: #ffffff03;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
   color: var(--muted);
   font-size: 13px;
 }
@@ -152,14 +153,26 @@ h3 { font-size: 22px; letter-spacing: -.035em; line-height: 1.22; }
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 13px var(--mono);
+  font: 12px var(--mono);
+}
+.stories .result, .stories .legend {
+  padding: 18px 0;
+  background: var(--bg);
+  border-top: 1px solid var(--rule);
+  min-height: 112px;
+}
+.stories code { display: block; font: 13px/1.5 var(--mono); }
+.stories .result p, .stories .legend p { font-size: 14px; }
+@media (max-width: 400px), (761px <= width <= 900px) {
+  .demo-bar span:first-child, .stories code { font-size: 11px; }
+  .demo-bar span:first-child { gap: 5px; }
 }
 .stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5%; margin-top: 54px; }
 @media (min-width: 761px) {
   .stories { grid-template-rows: auto auto auto; row-gap: 0; }
   .stories section { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
   .stories .example { display: flex; flex-direction: column; height: 100%; }
-  .stories .result, .stories .legend { margin-top: auto; min-height: 117px; }
+  .stories .result, .stories .legend { margin-top: auto; }
 }
 article p, .questions dd { font-size: 15px; letter-spacing: -.008em; }
 #faq .wrap { display: grid; grid-template-columns: 1fr 1.9fr; gap: 8%; align-items: start; }
@@ -233,7 +246,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .lead { padding-block: 52px 100px; }
   .lead p { max-width: 42vw; }
   .space { width: 122%; left: 49%; mask-image: linear-gradient(to right, transparent 30%, black 60%); }
-  .stories { gap: 26px; }
+  .stories { column-gap: 26px; }
 }
 @media (max-width: 760px) {
   .hero { text-align: center; }

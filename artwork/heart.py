@@ -5,6 +5,7 @@ from PIL import Image
 from scipy.ndimage import distance_transform_edt
 
 from orbit import OUT, clip
+from printscreen import halftone
 
 
 def render():
@@ -22,10 +23,7 @@ def render():
     ink += (rng.random(x.shape) > .9965) * rng.random(x.shape) * ~heart
     for cx, cy, size in [(99, 50, 5), (318, 49, 8), (74, 239, 6), (301, 190, 4)]:
         ink += clip(1 - (np.abs(x-cx)+.4)*(np.abs(y-cy)+.4)/(.4*size))
-    grain = ((x + y) % 2)*.48 + .52*rng.random(x.shape)
-    value = clip((ink-grain)*3+.5)*clip(ink*10)
-    colors = [7, 12, 15] + value[..., None] * [188, 238, 100]
-    image = Image.fromarray(colors.astype('uint8')).resize((780, 580), Image.Resampling.NEAREST)
+    image = halftone(ink, [.01, .085, .22, .4, .73, .98]).resize((780, 580), Image.Resampling.NEAREST)
     image.save(OUT / 'heart.webp', lossless=True, method=6)
 
 
