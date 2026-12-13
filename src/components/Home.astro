@@ -8,6 +8,7 @@ import Technologies from './Technologies.astro';
 import Journey from './Journey.astro';
 import Platform from './Platform.astro';
 import PixelArt from './PixelArt.astro';
+import GettingStarted from './GettingStarted.astro';
 import { copy, release, type Language } from '../content';
 import { routes } from '../routes';
 
@@ -65,6 +66,8 @@ const t = copy[lang];
 </section>
 
 <Features lang={lang} />
+
+<GettingStarted lang={lang} />
 
 <section id="faq" class="paper block" aria-labelledby="faq-title">
   <div class="wrap">

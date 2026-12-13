@@ -1,9 +1,16 @@
 export const repo = 'https://github.com/sammwyy/startship';
-export const docs = `${repo}/tree/main/docs`;
+export const docs = 'https://docs.startship.sh';
+export const guides = {
+  install: `${docs}/start/installation/`,
+  firstDeployment: `${docs}/start/first-deployment/`,
+  mcp: `${docs}/api/mcp/`,
+  configuration: `${docs}/reference/configuration/`,
+  cli: `${docs}/cli/commands/`,
+} as const;
 export const sponsor = 'https://github.com/sponsors/sammwyy';
 const version = 'v0.24.0';
 export const release = { version, url: `${repo}/releases/tag/${version}` } as const;
-export const upgradeGuide = `${repo}/blob/main/INSTALL.md#upgrade`;
+export const upgradeGuide = `${guides.install}#upgrade`;
 
 export const copy = {
   en: {

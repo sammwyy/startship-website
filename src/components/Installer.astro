@@ -1,8 +1,10 @@
 ---
 import { ArrowUpRight, Check, Server } from '@lucide/astro';
 import { siDocker } from 'simple-icons';
-import { copy, release, repo, upgradeGuide, type Language } from '../content';
+import { copy, guides, release, repo, upgradeGuide, type Language } from '../content';
+import { downloadInstaller, installNative } from '../onboarding';
 import Command from './Command.astro';
+import MCP from './MCP.astro';
 
 interface Props { lang: Language }
 const { lang } = Astro.props;
@@ -20,8 +22,8 @@ const methods = [
     needs: ['Docker Engine', 'Docker Compose', 'Git'],
   },
 ];
-const download = 'curl -fsSL https://raw.githubusercontent.com/sammwyy/startship/main/install.sh -o install.sh';
-const native = 'sudo sh install.sh';
+const download = downloadInstaller;
+const native = installNative;
 const clone = `git clone ${repo}.git && cd startship`;
 ---
 <div class="install">
@@ -71,7 +73,7 @@ const clone = `git clone ${repo}.git && cd startship`;
           <div id="run">
             <Command lang={lang} label={es ? 'Ejecutar el instalador' : 'Run the installer'} command={native} />
           </div>
-          <p>{es ? 'En la primera instalación interactiva, el asistente te ayuda a elegir cómo acceder al panel y qué orígenes de Git y dominios permitir.' : 'On the first interactive install, the setup wizard helps you choose how to reach the dashboard and which Git sources and domains to allow.'}</p>
+          <p>{es ? 'Este comando mantiene el panel en localhost:9000. Usa un túnel privado si el servidor es remoto. Ejecuta sudo startship setup para revisar el acceso al panel y los orígenes de Git y dominios permitidos.' : 'This command keeps the dashboard on localhost:9000. Use a private tunnel for a remote server. Run sudo startship setup to review dashboard access and allowed Git sources and domains.'}</p>
         </div>
         <div class="compose">
           <h2>{es ? 'Ejecuta Startship con Compose' : 'Run Startship with Compose'}</h2>
@@ -89,9 +91,11 @@ const clone = `git clone ${repo}.git && cd startship`;
       <div>
         <p>{es ? 'Consulta las credenciales temporales en los registros del servicio con ' : 'Find the temporary sign-in details in the service logs with '}<code class="native">sudo journalctl -u startshipd</code><code class="compose">docker compose logs startship</code>{es ? '. Abre ' : '. Open '}<code>http://localhost:9000</code>{es ? ' desde el servidor o por un túnel privado y cambia la contraseña.' : ' on the host or through a private tunnel and change the password.'}</p>
         <p>{es ? 'Mantén privado el puerto 9000. Startship tiene acceso a Docker y ejecuta código de tus repositorios. Solo concede acceso a personas de confianza.' : 'Keep port 9000 private. Startship has Docker access and runs code from your repositories. Only grant access to people you trust.'}</p>
-        <a class="more" href={`${repo}/blob/main/INSTALL.md`}>{t.guide}<ArrowUpRight size={15} /></a>
+        <a class="more" href={guides.install}>{t.guide}<ArrowUpRight size={15} /></a>
+        <a class="more next-guide" href={guides.firstDeployment}>{es ? 'Despliega tu primer proyecto' : 'Deploy your first project'}<ArrowUpRight size={15} /></a>
       </div>
     </section>
+    <MCP lang={lang} />
   </div>
 </div>
 <script>
@@ -167,6 +171,7 @@ const clone = `git clone ${repo}.git && cd startship`;
   .commands .more { margin: 10px 0 24px; font-size: 13px; }
   .options { margin-bottom: 16px; }
   .after { border-top: 1px solid var(--line); margin: 54px 0; padding-top: 42px; }
+  .next-guide { display: flex; width: fit-content; margin-top: 16px; }
   code { font: 13px var(--mono); color: var(--text); overflow-wrap: anywhere; }
   @media (max-width: 930px) {
     .config, .after { grid-template-columns: minmax(0, 1fr); gap: 36px; }

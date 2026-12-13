@@ -1,0 +1,30 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { guides, type Language } from '../content';
+import { onboarding, mcpJSON } from '../onboarding';
+const { lang } = Astro.props as { lang: Language };
+const t = onboarding[lang];
+---
+<section id="mcp" aria-labelledby="mcp-title" class="mcp">
+  <p class="eyebrow">MCP</p>
+  <h2 id="mcp-title">{t.mcpTitle}</h2>
+  <p>{t.mcpIntro}</p>
+  <p>{t.mcpToken}</p>
+  <figure>
+    <figcaption>{t.mcpConfigLabel}</figcaption>
+    <pre><code data-mcp-config>{mcpJSON}</code></pre>
+  </figure>
+  <p>{t.mcpReplace}</p>
+  <p>{t.mcpTools}</p>
+  <a class="more" href={guides.mcp}>{t.mcpLink}<ArrowUpRight size={15} /></a>
+</section>
+<style>
+  h2 { font-size: clamp(25px, 2.5vw, 34px); line-height: 1.2; letter-spacing: -.035em; margin-bottom: 20px; }
+  .eyebrow { margin-bottom: 14px; }
+  p:not(.eyebrow) { margin-bottom: 18px; font-size: 15px; color: var(--muted); }
+  figure { margin: 24px 0; overflow: hidden; border: 1px solid #313a30; border-radius: 9px; background: #101613; color: #e4eddd; }
+  figcaption { border-bottom: 1px solid #313a30; padding: 12px 16px; font: 11px/1.6 var(--mono); color: #bed09f; }
+  pre { margin: 0; padding: 18px 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  code { font: 12px/1.8 var(--mono); }
+  .more { color: var(--mcp-link, var(--lime)); font-size: 14px; }
+</style>
