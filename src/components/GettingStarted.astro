@@ -1,0 +1,43 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { docs, type Language } from '../content';
+import { onboarding, setupCommands } from '../onboarding';
+import { routes } from '../routes';
+import Command from './Command.astro';
+import MCP from './MCP.astro';
+const { lang } = Astro.props as { lang: Language };
+const t = onboarding[lang];
+---
+<section id="get-started" class="paper block" aria-labelledby="setup-title">
+  <div class="wrap">
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h2 id="setup-title">{t.title}</h2>
+    <p class="intro">{t.intro}</p>
+    <div class="setup-grid">
+      <div>
+        <p class="requirements">{t.requirements}</p>
+        <Command lang={lang} label={t.commandLabel} command={setupCommands} />
+        <a class="more install-link" href={routes.install[lang]}>{t.installLink}<ArrowRight size={15} /></a>
+        <ul>
+          {t.steps.map(step => <li><h3><a href={step.href}>{step.title}<ArrowUpRight size={14} /></a></h3><p>{step.text}</p></li>)}
+        </ul>
+      </div>
+      <MCP lang={lang} />
+    </div>
+    <a class="more docs-link" href={docs}>{t.docsLink}<ArrowUpRight size={16} /></a>
+  </div>
+</section>
+<style>
+  h2 { max-width: 18ch; }
+  .intro { max-width: 58ch; margin-top: 24px; }
+  .setup-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7%; margin-top: 46px; }
+  .requirements { font-size: 15px; margin-bottom: 22px; }
+  .install-link { font-size: 14px; margin-top: 18px; }
+  ul { list-style: none; margin-top: 30px; padding: 0; }
+  li { padding: 22px 0; border-top: 1px solid var(--line); }
+  h3 { font-size: 19px; font-weight: 550; letter-spacing: -.025em; }
+  h3 a { display: inline-flex; align-items: center; gap: 8px; }
+  li p { font-size: 15px; margin-top: 10px; }
+  .docs-link { display: flex; width: fit-content; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
+  @media (max-width: 800px) { .setup-grid { grid-template-columns: minmax(0, 1fr); gap: 42px; } }
+</style>

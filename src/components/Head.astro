@@ -1,6 +1,6 @@
 ---
 import font from '@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url';
-import { repo, type Language } from '../content';
+import { docs, repo, type Language } from '../content';
 import { meta, routes, type View } from '../routes';
 
 interface Props { lang: Language; view: View }
@@ -43,6 +43,9 @@ const schema = {
 <meta name="description" content={description} />
 <meta name="theme-color" content="#070c0f" />
 <link rel="canonical" href={canonical} />
+<link rel="help" href={docs} />
+<link rel="alternate" type="text/plain" title="Startship LLM index" href="/llms.txt" />
+<link rel="alternate" type="text/plain" title="Startship full text" href="/llms-full.txt" />
 <link rel="alternate" hreflang="en" href={new URL(routes[view].en, Astro.site)} />
 <link rel="alternate" hreflang="es" href={new URL(routes[view].es, Astro.site)} />
 <link rel="alternate" hreflang="x-default" href={new URL(routes[view].en, Astro.site)} />

@@ -57,6 +57,8 @@ const t = copy[lang];
           <strong>{t.resources}</strong>
           <a href={routes.install[lang]}>{t.install}</a>
           <a href={docs}>{t.docs}</a>
+          <a href={`${routes.home[lang]}#get-started`}>{lang === 'es' ? 'Instalación y MCP' : 'Setup and MCP'}</a>
+          <a href="/llms.txt">{lang === 'es' ? 'Recursos para modelos' : 'LLM resources'}</a>
           <a href={`${routes.home[lang]}#faq`}>{t.faq}</a>
         </div>
         <div>

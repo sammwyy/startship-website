@@ -2,3 +2,7 @@ User-agent: *
 Allow: /
 
 Sitemap: https://startship.sh/sitemap.xml
+
+# Product overview: https://startship.sh/llms.txt
+# Full website text: https://startship.sh/llms-full.txt
+# Technical documentation: https://docs.startship.sh
