@@ -21,7 +21,7 @@ const t = copy[lang];
 <section class="hero" aria-labelledby="headline">
   <div class="wrap hero-grid">
     <div class="lead">
-      <div class="hero-emblem"><PixelArt kind="launch" bare /></div>
+      <div class="hero-emblem"><PixelArt kind="launch" /></div>
       <h1 id="headline">
         {t.hero[0]} <br />
         <span>{t.hero[1]}</span>
@@ -54,6 +54,7 @@ const t = copy[lang];
 </div>
 
 <section id="reliability" class="wrap block" aria-labelledby="reliability-title">
+  <div class="section-pixels"><PixelArt kind="health" /></div>
   <p class="eyebrow">{lang === 'es' ? 'El día después del despliegue' : 'Life after launch'}</p>
   <h2 id="reliability-title">{lang === 'es' ? 'Producción no termina con un deploy.' : 'Production doesn’t end at deploy.'}</h2>
   <p class="section-intro">{lang === 'es' ? 'Comprueba cómo se protege el tráfico y cómo se conectan tus servicios. Estos ejemplos son interactivos.' : 'See how releases protect your traffic and how services talk privately. These examples are interactive.'}</p>

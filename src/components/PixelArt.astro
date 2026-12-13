@@ -1,88 +1,38 @@
 ---
-interface Props { kind: 'build' | 'data' | 'web' | 'launch'; bare?: boolean }
-const { kind, bare = false } = Astro.props;
-const palettes = {
-  build: ['#e3dcef', '#c6b6df', '#a390c0'],
-  data: ['#e2edce', '#bdd39c', '#91ac6c'],
-  web: ['#f4ded0', '#e4bca7', '#c79580'],
-  launch: ['#f6f8ef', '#ded6ec', '#ae9cc7'],
-};
-const [paper, shade, shadow] = palettes[kind];
+interface Props { kind: 'launch' | 'build' | 'data' | 'web' | 'flow' | 'catalog' | 'network' | 'health' }
+const { kind } = Astro.props;
 ---
-<!-- Drawn directly on a 160 × 88 grid. No raster input, gradients, or filters. -->
-<svg viewBox="0 0 160 88" width="320" height="176" fill="none" aria-hidden="true" class="pixel-art" style={`--pixel-paper:${paper};--pixel-shade:${shade};--pixel-shadow:${shadow}`}>
-  {!bare && <path class="paper" d="M0 0h160v88H0z" />}
-  <g class="ground">
-    <path d="M26 69h12v-3h83v3h12v3h-12v3H38v-3H26z" />
-    <path class="dither" d="M38 72h2v2h-2zM42 74h2v2h-2zM46 72h2v2h-2zM50 74h2v2h-2zM54 72h2v2h-2zM58 74h2v2h-2zM102 72h2v2h-2zM106 74h2v2h-2zM110 72h2v2h-2zM114 74h2v2h-2zM118 72h2v2h-2z" />
-  </g>
+<!-- One ink, one 64 × 40 grid. All marks are whole pixels; holes are paper. -->
+<svg viewBox="0 0 64 40" width="128" height="80" fill="currentColor" aria-hidden="true" class="pixel-art">
   {kind === 'launch' && <>
-    <g class="ink">
-      <path fill="#f4ded0" d="M72 53h17v7h4v8h-4v6H72v-6h-4v-8h4z" />
-      <path fill="#efe1b0" d="M77 55h7v12h-7zM79 67h3v8h-3z" />
-      <path d="M77 7h7v4h4v6h4v10h3v25h-5v5H71v-5h-5V27h3V17h4v-6h4z" />
-      <path fill="#c7d9ab" d="M77 14h7v6h4v10h4v19H69V30h4V20h4z" />
-      <path fill="#f6f8ef" d="M73 30h4V20h3v29h-7z" />
-      <path d="M75 26h11v3h3v11h-3v3H75v-3h-3V29h3z" />
-      <path fill="#c8b7df" d="M76 29h9v11h-9z" />
-      <path fill="#f6f8ef" d="M77 30h3v4h-3z" />
-      <path d="M66 39h3v13h-9v8h-4V47h5v-4h5zM92 39h3v4h5v4h5v13h-4v-8h-9zM73 52h15v3H73z" />
-      <path class="dither" d="M87 23h3v3h-3zM87 29h3v3h-3zM87 35h3v3h-3zM87 41h3v3h-3zM84 46h3v3h-3z" />
-    </g>
-    <path fill="#e2edce" d="M35 66h13v-5h9v5h7v9H31v-5h4zM105 66h8v-6h10v6h5v6h6v3h-29z" />
-    <path class="spark" d="M39 24h3v3h3v3h-3v3h-3v-3h-3v-3h3zM119 19h3v3h3v3h-3v3h-3v-3h-3v-3h3zM51 12h2v2h-2zM112 43h2v2h-2z" />
+    <path fill-rule="evenodd" d="M30 3h4v3h3v5h2v13h-3v4h-8v-4h-3V11h2V6h3zM29 12v7h6v-7z" />
+    <path d="M23 19h2v9h-5v-6h3zM39 19h2v3h3v6h-5zM29 30h2v5h-2zM33 30h2v7h-2zM15 9h2v2h2v2h-2v2h-2v-2h-2v-2h2zM47 17h2v2h-2z" />
   </>}
   {kind === 'build' && <>
-    <g class="ink">
-      <path d="M65 19h29v3h3v47H62V22h3z" />
-      <path fill="#f4f4e9" d="M65 22h29v44H65z" />
-      <path fill="#b8cf96" d="M68 25h23v9H68zM68 38h23v9H68zM68 51h23v9H68z" />
-      <path d="M71 28h3v3h-3zM71 41h3v3h-3zM71 54h3v3h-3zM83 28h5v3h-5zM83 41h5v3h-5zM83 54h5v3h-5z" />
-      <path d="M73 19V9h3v7h3V5h3v8h5v3h-8v3z" />
-      <path fill="#8cae65" d="M65 5h8v3h3v5h-6v-3h-5zM82 2h9v5h-3v3h-6z" />
-      <path d="M26 40h12v3h13v21H23V43h3z" />
-      <path fill="#e8ce97" d="M26 46h22v15H26zM26 43h9v3h-9z" />
-      <path d="M106 45h24v3h3v15h-3v3h-24v-3h-3V48h3z" />
-      <path fill="#e3dcef" d="M106 48h24v15h-24z" />
-      <path d="M112 51h3v3h-3zM115 54h3v3h-3zM112 57h3v3h-3zM121 57h6v3h-6z" />
-      <path class="dither" d="M88 25h3v3h-3zM85 31h3v3h-3zM88 38h3v3h-3zM85 44h3v3h-3zM88 51h3v3h-3zM85 57h3v3h-3z" />
-    </g>
-    <path class="spark" d="M39 17h3v3h3v3h-3v3h-3v-3h-3v-3h3zM116 26h2v2h2v2h-2v2h-2v-2h-2v-2h2z" />
+    <path fill-rule="evenodd" d="M6 19h8v3h13v13H6zM8 24v9h17v-9zM37 7h17v28H37zM40 10v5h11v-5zM40 19v4h11v-4zM40 27v5h11v-5z" />
+    <path d="M29 25h6v2h-6zM31 22h2v2h-2zM31 28h2v2h-2z" />
   </>}
-  {kind === 'data' && <>
-    <g class="ink">
-      <path d="M50 26h6v-3h34v3h6v37h-6v3H56v-3h-6z" />
-      <path fill="#f4f6e9" d="M53 29h40v31h-6v3H59v-3h-6z" />
-      <path fill="#b8cf96" d="M56 26h34v3h3v6h-6v3H59v-3h-6v-6h3z" />
-      <path d="M53 35h6v3h28v-3h6v3h-6v3H59v-3h-6zM53 46h6v3h28v-3h6v3h-6v3H59v-3h-6zM53 57h6v3h28v-3h6v3h-6v3H59v-3h-6z" />
-      <path class="dither" d="M84 41h3v3h-3zM87 44h3v2h-3zM84 52h3v3h-3zM87 55h3v2h-3z" />
-      <path d="M112 44v-9h3v-3h12v3h3v9h5v22h-28V44z" />
-      <path fill="#e8ce97" d="M115 44h12v-9h-12zM110 47h22v16h-22z" />
-      <path d="M119 52h4v6h-4zM27 49h3v17h-3zM24 43h3v9h-3zM30 38h3v12h-3z" />
-      <path fill="#91ac6c" d="M15 35h9v3h3v9h-6v-3h-6zM33 29h9v9h-6v3h-6v-9h3z" />
-    </g>
-    <path class="spark" d="M69 7h3v3h3v3h-3v3h-3v-3h-3v-3h3zM114 17h3v3h-3z" />
-  </>}
+  {kind === 'data' && <path fill-rule="evenodd" d="M22 7h20v3h5v22h-5v3H22v-3h-5V10h5zM22 10v3h20v-3zM20 15v6h3v2h18v-2h3v-6h-3v2H23v-2zM20 25v5h3v2h18v-2h3v-5h-3v2H23v-2z" />}
   {kind === 'web' && <>
-    <g class="ink">
-      <path d="M45 21h68v3h3v40h-3v3H45v-3h-3V24h3z" />
-      <path fill="#fff8ec" d="M45 24h68v40H45z" />
-      <path fill="#bdd39c" d="M45 24h68v9H45z" />
-      <path d="M45 33h68v3H45zM48 27h3v3h-3zM54 27h3v3h-3zM60 27h3v3h-3z" />
-      <path fill="#dccdeb" d="M51 42h19v16H51z" />
-      <path d="M76 42h27v3H76zM76 48h21v2H76zM76 53h25v2H76z" />
-      <path fill="#91ac6c" d="M76 59h14v2H76z" />
-      <path d="M104 48h3v3h3v3h3v3h3v3h3v3h-9v9h-3V57h-3z" />
-      <path fill="#fff8ec" d="M110 57h3v3h-3z" />
-      <path class="dither" d="M64 44h2v2h-2zM66 46h2v2h-2zM64 48h2v2h-2zM66 50h2v2h-2zM64 52h2v2h-2zM66 54h2v2h-2z" />
-    </g>
-    <path class="spark" d="M29 26h3v3h3v3h-3v3h-3v-3h-3v-3h3zM126 15h3v3h3v3h-3v3h-3v-3h-3v-3h3zM22 52h3v3h-3z" />
+    <path fill-rule="evenodd" d="M9 8h46v27H9zM12 17v15h40V17zM13 11v3h3v-3zM19 11v3h3v-3z" />
+    <path d="M16 21h9v7h-9zM30 21h16v2H30zM30 26h11v2H30z" />
   </>}
+  {kind === 'flow' && <>
+    <path fill-rule="evenodd" d="M2 15h7v3h11v15H2zM4 21v10h14V21zM43 11h19v22H43zM46 18v12h13V18z" />
+    <path d="M25 22h12v2H25zM32 17h2v3h3v2h-3v-2h-2zM32 28h2v-2h3v-2h-3v2h-2zM49 22h7v3h-7z" />
+  </>}
+  {kind === 'catalog' && <path fill-rule="evenodd" d="M12 5h16v14H12zM15 8v8h10V8zM36 5h16v14H36zM39 8v8h10V8zM12 23h16v14H12zM15 26v8h10v-8zM36 23h16v14H36zM39 26v8h10v-8z" />}
+  {kind === 'network' && <>
+    <path fill-rule="evenodd" d="M23 3h18v13H23zM26 6v7h12V6zM5 24h18v13H5zM8 27v7h12v-7zM41 24h18v13H41zM44 27v7h12v-7z" />
+    <path d="M31 16h2v4h18v4h-2v-2H15v2h-2v-4h18z" />
+  </>}
+  {kind === 'health' && <>
+    <path fill-rule="evenodd" d="M8 8h48v27H8zM11 11v21h42V11z" />
+    <path d="M14 23h9v-7h3v13h4V14h3v9h5v-5h3v5h9v3H38v-3h-3v9H24v-6H14z" />
+  </>}
+  <!-- A tiny, authored checker shadow: never a whole-image texture. -->
+  <path d="M18 38h1v1h-1zM20 37h1v1h-1zM22 38h1v1h-1zM24 37h1v1h-1zM40 37h1v1h-1zM42 38h1v1h-1zM44 37h1v1h-1zM46 38h1v1h-1z" />
 </svg>
 <style>
-  .pixel-art { display: block; width: 320px; max-width: 100%; height: auto; shape-rendering: crispEdges; image-rendering: pixelated; }
-  .paper { fill: var(--pixel-paper); }
-  .ink { fill: #344635; }
-  .ground { fill: var(--pixel-shade); }
-  .dither, .spark { fill: var(--pixel-shadow); }
+  .pixel-art { display: block; width: 128px; max-width: 100%; height: auto; margin-inline: auto; color: var(--pixel-ink, #68804f); shape-rendering: crispEdges; image-rendering: pixelated; }
 </style>

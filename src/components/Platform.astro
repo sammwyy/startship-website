@@ -45,10 +45,8 @@ const es = lang === 'es';
   .platform-heading > p:last-child { max-width: 59ch; color: #b4c0b2; font-size: 16px; margin-top: 24px; }
   .platform-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; margin-top: 54px; }
   article { min-width: 0; }
-  .illustration { display: flex; align-items: center; justify-content: center; height: 176px; margin-bottom: 30px; border-radius: 5px; overflow: hidden; }
-  .source-illustration { background: #e3dcef; }
-  .data-illustration { background: #e2edce; }
-  .route-illustration { background: #f4ded0; }
+  .illustration { --pixel-ink: #bdd39c; display: flex; align-items: center; justify-content: start; height: 112px; margin-bottom: 24px; border-bottom: 1px solid #35462f; }
+  .illustration :global(svg) { margin: 0; }
   h3 { font-size: 22px; line-height: 1.25; letter-spacing: -.035em; }
   article p { margin-top: 14px; color: #b4c0b2; font-size: 14px; line-height: 1.8; }
   article a { display: inline-flex; gap: 8px; align-items: center; margin-top: 22px; color: #d8edc0; font-size: 13px; }
@@ -58,14 +56,13 @@ const es = lang === 'es';
     .platform-panel { padding: 48px 6%; border-radius: 19px; }
     .platform-pillars { grid-template-columns: 1fr; gap: 34px; margin-top: 35px; }
     article { display: grid; grid-template-columns: 140px 1fr; column-gap: 24px; }
-    .illustration { grid-row: span 3; height: 100%; min-height: 150px; margin: 0; }
+    .illustration { grid-row: span 3; height: 100%; min-height: 112px; margin: 0; border-bottom: 0; }
     article p { margin-top: 10px; }
     article a { margin-top: 14px; }
   }
   @media (max-width: 520px) {
     article { display: block; }
-    .illustration { min-height: 154px; height: 154px; margin-bottom: 20px; }
-    .illustration :global(svg) { width: 280px; }
+    .illustration { min-height: 96px; height: 96px; margin-bottom: 20px; border-bottom: 1px solid #35462f; }
     .platform-heading > p:last-child { font-size: 15px; }
   }
 </style>

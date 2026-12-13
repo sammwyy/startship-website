@@ -1,6 +1,7 @@
 ---
 import { ArrowLeft, ArrowRight, Check, CircleCheck, GitBranch, Globe, LockKeyhole, Play, Terminal } from '@lucide/astro';
 import type { Language } from '../content';
+import PixelArt from './PixelArt.astro';
 const es = (Astro.props as { lang: Language }).lang === 'es';
 const steps = es ? [
   ['Conecta', 'Empieza con lo que ya construiste.', 'Elige un repositorio y una rama, o sube tu código como ZIP. Revisa el motor de compilación, las variables y el comando de inicio antes de desplegar.', 'Tu Dockerfile y tus archivos de Compose siguen siendo tuyos.'],
@@ -19,6 +20,7 @@ const steps = es ? [
 <section id="workflow" class="journey paper" aria-labelledby="journey-title">
   <div class="wrap">
     <div class="section-heading">
+      <div class="journey-mark"><PixelArt kind="flow" /></div>
       <p class="eyebrow">{es ? 'De un push a producción' : 'From a push to production'}</p>
       <h2 id="journey-title">{es ? 'Un camino claro.' : 'A clear path.'}<br /><span>{es ? 'De tu código a una app en línea.' : 'From your code to a live app.'}</span></h2>
       <p>{es ? 'Recorre el despliegue de una app de ejemplo y mira qué ocurre en cada etapa.' : 'Walk through an example app deployment and see what happens at every stage.'}</p>
@@ -92,6 +94,7 @@ const steps = es ? [
 <style>
   .journey { padding: 100px 0 95px; background: #f6f8ef; }
   .section-heading { max-width: 750px; margin-bottom: 42px; }
+  .journey-mark { width: 128px; margin-bottom: 20px; }
   .eyebrow { color: #5a6a4f; margin-bottom: 20px; }
   h2 { font-size: clamp(34px, 4.15vw, 62px); line-height: 1.13; }
   h2 span { color: #7a8671; }
@@ -112,7 +115,7 @@ const steps = es ? [
   .visual-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #e5e9de; font: 10px var(--mono); color: #6d7764; background: #f9fbf5; }
   .visual-bar span:first-child { display: flex; align-items: center; gap: 7px; color: #34442a; }
   .source-panel, .health-panel { min-height: 310px; display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 24px; }
-  .source-panel { background: #f6f2fb; }
+  .source-panel { background: #f7f9f2; }
   .source-icon { width: 48px; height: 48px; display: grid; place-items: center; background: #edf2e3; border: 1px solid #d5dfc9; border-radius: 12px; color: #526e3a; margin-bottom: 14px; }
   strong { font-weight: 550; font-size: 17px; }
   dl { margin: 22px 0; font-size: 12px; width: min(100%, 320px); }
@@ -126,7 +129,7 @@ const steps = es ? [
   pre { margin: 27px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 11px/2.4 var(--mono); }
   .log-muted { color: #9caa91; }
   .log-success { color: #c7ec9c; }
-  .health-panel { min-height: 348px; background: #fbf7e8; }
+  .health-panel { min-height: 348px; background: #f1f5e9; }
   .health-icon { color: #65873b; margin-bottom: 15px; }
   .health-panel > p { font: 12px var(--mono); margin-top: 15px; }
   .health-panel p span { color: #537335; margin-left: 12px; }
@@ -134,10 +137,10 @@ const steps = es ? [
   .release-comparison div { display: grid; gap: 10px; }
   .release-comparison small { color: #65705d; font-size: 10px; }
   .release-comparison span { display: flex; align-items: center; gap: 8px; font: 11px var(--mono); }
-  .publish-panel { padding: 20px; min-height: 348px; background: #f4ded0; }
+  .publish-panel { padding: 20px; min-height: 348px; background: #e6eddb; }
   .address { display: flex; align-items: center; gap: 9px; background: #fff; border-radius: 7px 7px 0 0; padding: 11px 15px; color: #617154; font: 11px var(--mono); }
   .address :global(svg:last-child) { margin-left: auto; }
-  .example-site { position: relative; overflow: hidden; padding: 22px 25px 27px; background: #f6f2df; color: #344635; min-height: 217px; }
+  .example-site { position: relative; overflow: hidden; padding: 22px 25px 27px; background: #f7f9f2; color: #344635; min-height: 217px; }
   .example-site > span { display: block; font: 8px var(--mono); letter-spacing: .12em; margin-bottom: 38px; }
   .example-site strong { position: relative; display: block; max-width: 12ch; font-size: 27px; line-height: 1.2; letter-spacing: -.04em; }
   .example-site p { position: relative; font-size: 10px; color: #536347; margin-top: 12px; }

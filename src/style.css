@@ -124,8 +124,8 @@ h3 { font-size: 22px; letter-spacing: -.035em; line-height: 1.22; }
 .hero-release { display: inline-flex; gap: 10px; align-items: center; margin-top: 10px; padding: 6px 0; font: 10px/1.5 var(--mono); color: #48623b; }
 .hero-release span { padding-left: 10px; border-left: 1px solid #d0d9c3; font: 11px/1.5 var(--display); color: #526348; }
 .hero-note { margin-top: 21px; font-size: 11px; color: #626f58; }
-.product-stage { position: relative; isolation: isolate; }
-.product-stage::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: 512px; background: url('/mission.png') center top / 1600px 512px no-repeat; image-rendering: pixelated; }
+.product-stage { position: relative; }
+.section-pixels { --pixel-ink: #bdd39c; width: 128px; margin-bottom: 24px; }
 .section-intro { max-width: 60ch; margin-top: 22px; font-size: 16px; }
 #reliability > .eyebrow { margin-bottom: 24px; color: #b5cc9b; }
 .more {
@@ -201,13 +201,9 @@ article p, .questions dd { font-size: 15px; letter-spacing: -.008em; }
 }
 .questions dd { margin: 9px 0 0; color: var(--muted); max-width: 73ch; }
 .closing {
-  padding: clamp(82px, 10vw, 155px) 0 clamp(140px, 13vw, 225px);
+  padding: clamp(82px, 10vw, 155px) 0;
   text-align: center;
   border-block: 1px solid var(--line);
-  background-image: linear-gradient(var(--bg), transparent 85%), url('/mission.png');
-  background-position: center bottom;
-  background-size: 100% clamp(170px, 25vw, 470px);
-  background-repeat: no-repeat;
 }
 .closing p { margin: 16px auto 26px; font-size: 17px; max-width: 52ch; text-wrap: balance; }
 footer .wrap {
