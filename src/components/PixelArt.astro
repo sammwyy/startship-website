@@ -28,10 +28,11 @@ const { kind } = Astro.props;
   </>}
   {kind === 'health' && <>
     <path fill-rule="evenodd" d="M8 8h48v27H8zM11 11v21h42V11z" />
-    <path d="M14 23h9v-7h3v13h4V14h3v9h5v-5h3v5h9v3H38v-3h-3v9H24v-6H14z" />
+    <path d="M14 23h10v-5h3v10h4V14h3v9h4v-3h3v3h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" />
+    <path d="M29 35h6v3h6v2H23v-2h6z" />
   </>}
   <!-- A tiny, authored checker shadow: never a whole-image texture. -->
-  <path d="M18 38h1v1h-1zM20 37h1v1h-1zM22 38h1v1h-1zM24 37h1v1h-1zM40 37h1v1h-1zM42 38h1v1h-1zM44 37h1v1h-1zM46 38h1v1h-1z" />
+  {kind !== 'health' && <path d="M18 38h1v1h-1zM20 37h1v1h-1zM22 38h1v1h-1zM24 37h1v1h-1zM40 37h1v1h-1zM42 38h1v1h-1zM44 37h1v1h-1zM46 38h1v1h-1z" />}
 </svg>
 <style>
   .pixel-art { display: block; width: 128px; max-width: 100%; height: auto; margin-inline: auto; color: var(--pixel-ink, #68804f); shape-rendering: crispEdges; image-rendering: pixelated; }
