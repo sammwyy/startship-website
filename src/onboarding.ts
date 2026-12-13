@@ -2,7 +2,10 @@ import { guides } from './content';
 
 export const downloadInstaller = 'curl -fsSL https://raw.githubusercontent.com/sammwyy/startship/main/install.sh -o install.sh';
 export const installNative = 'sudo sh install.sh --dashboard-listen 127.0.0.1:9000';
-export const setupCommands = `${downloadInstaller}\n# Review install.sh before running it as root.\n${installNative}`;
+export const setupCommands = {
+  en: `${downloadInstaller}\n# Review install.sh before running it as root.\n${installNative}`,
+  es: `${downloadInstaller}\n# Revisa install.sh antes de ejecutarlo como root.\n${installNative}`,
+} as const;
 export const mcpConfig = {
   mcpServers: {
     startship: {

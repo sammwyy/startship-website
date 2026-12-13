@@ -16,7 +16,7 @@ const t = onboarding[lang];
     <div class="setup-grid">
       <div>
         <p class="requirements">{t.requirements}</p>
-        <Command lang={lang} label={t.commandLabel} command={setupCommands} />
+        <Command lang={lang} label={t.commandLabel} command={setupCommands[lang]} />
         <a class="more install-link" href={routes.install[lang]}>{t.installLink}<ArrowRight size={15} /></a>
         <ul>
           {t.steps.map(step => <li><h3><a href={step.href}>{step.title}<ArrowUpRight size={14} /></a></h3><p>{step.text}</p></li>)}

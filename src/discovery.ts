@@ -52,7 +52,7 @@ export const llmsFull = [
       '',
       `## ${t.title}`, t.description, '', t.intro, '', t.architecture, '', t.license, '',
       `## ${setup.eyebrow}`, `Source: ${site}${routes.home[lang]}#get-started`, '', setup.intro, '', setup.requirements, '',
-      '```sh', setupCommands, '```', '',
+      '```sh', setupCommands[lang], '```', '',
       ...setup.steps.flatMap(step => [`### ${step.title}`, step.text, link('Guide', step.href), '']),
       `### ${lang === 'en' ? 'Docker Compose alternative' : 'Alternativa con Docker Compose'}`,
       lang === 'en'
