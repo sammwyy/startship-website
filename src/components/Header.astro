@@ -18,7 +18,7 @@ const links = ['catalog', 'install', 'sponsor'] as const;
           {key === 'sponsor' && <Heart size={15} />}{meta[lang][key].name}
         </a>
       ))}
-      <a href={docs}>Docs <ArrowUpRight size={14} /></a>
+      <a href={docs}>{t.docsShort} <ArrowUpRight size={14} /></a>
     </nav>
     <nav class="language" aria-label={t.language}>
       <a href={routes[view].en} lang="en" hreflang="en" aria-label="EN - English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>

@@ -20,8 +20,8 @@ export const groups = [
       },
       {
         icon: GitPullRequest,
-        en: ['Branch previews', 'Filter GitHub pushes by branch or changed paths. Share a preview with reviewers and retire it automatically when the pull request closes.'],
-        es: ['Vistas previas por rama', 'Filtra los cambios de GitHub por rama o ruta. Comparte una vista previa con el equipo y retírala automáticamente al cerrar la pull request.'],
+        en: ['GitHub App and branch previews', 'Connect a GitHub App to pick public or private repositories and receive signed events. Filter pushes by branch or path and clean up previews when pull requests close.'],
+        es: ['GitHub App y vistas por rama', 'Conecta una GitHub App para elegir repositorios públicos o privados y recibir eventos firmados. Filtra cambios por rama o ruta y elimina las vistas previas al cerrar una pull request.'],
       },
       {
         icon: GitCompare,
@@ -47,6 +47,11 @@ export const groups = [
         icon: Globe,
         en: ['Domains and HTTPS', 'Route requests by hostname and path. Issue certificates with Let’s Encrypt or use your own and redirect HTTP to HTTPS.'],
         es: ['Dominios y HTTPS', 'Dirige solicitudes por dominio y ruta. Emite certificados con Let’s Encrypt o usa los tuyos y redirige HTTP a HTTPS.'],
+      },
+      {
+        icon: Route,
+        en: ['Edge routing rules', 'Set path redirects, rewrites, and response headers per environment. Check the effect of saved rules before relying on them in production.'],
+        es: ['Reglas de enrutamiento', 'Configura redirecciones, reescrituras y cabeceras de respuesta por entorno. Comprueba el efecto de las reglas guardadas antes de usarlas en producción.'],
       },
       {
         icon: Network,
@@ -85,8 +90,18 @@ export const groups = [
       },
       {
         icon: Activity,
-        en: ['Logs and OpenTelemetry', 'Follow live container logs, set retention by workspace, or send selected metrics and logs to an OTLP collector.'],
-        es: ['Registros y OpenTelemetry', 'Consulta registros en vivo, define cuánto tiempo conservarlos por espacio o envía métricas y registros a un colector OTLP.'],
+        en: ['Structured logs and OpenTelemetry', 'Follow live container logs, filter by severity, and inspect JSON fields. Set retention or export selected logs and metrics to an OTLP collector.'],
+        es: ['Registros estructurados y OpenTelemetry', 'Sigue los registros en vivo, filtra por gravedad e inspecciona los campos JSON. Configura la retención o exporta registros y métricas a un colector OTLP.'],
+      },
+      {
+        icon: Gauge,
+        en: ['Resource limits and OOM alerts · Prototype', 'Set CPU, memory, and process limits per environment. See out-of-memory kills from local Docker containers and subscribe to alerts.'],
+        es: ['Límites y avisos por falta de memoria · Prototipo', 'Limita la CPU, la memoria y los procesos por entorno. Consulta qué contenedores Docker locales se detuvieron por falta de memoria y activa avisos.'],
+      },
+      {
+        icon: Server,
+        en: ['Operational recovery', 'If Docker is unavailable at startup, Startship retries reconciliation rather than treating the connection failure as a failed deployment.'],
+        es: ['Recuperación operativa', 'Si Docker no está disponible al arrancar, Startship vuelve a comprobar el estado en lugar de marcar el despliegue como fallido por un error de conexión.'],
       },
       {
         icon: Bell,
@@ -115,13 +130,13 @@ export const groups = [
     features: [
       {
         icon: Users,
-        en: ['Roles and audit history', 'Grant access to deploy, change settings, or read logs by project or workspace. Review who made each change.'],
-        es: ['Roles y auditoría', 'Asigna permisos para desplegar, configurar o leer registros por proyecto o espacio. Revisa quién hizo cada cambio.'],
+        en: ['Roles and audit history', 'Assign built-in or custom roles at workspace or project scope. Review activity in the audit log.'],
+        es: ['Roles y auditoría', 'Asigna roles integrados o personalizados por espacio de trabajo o proyecto. Revisa la actividad en el registro de auditoría.'],
       },
       {
         icon: FileKey,
-        en: ['Environment differences', 'Compare variables side by side and copy missing keys without overwriting production values. Share common settings through workspace groups.'],
-        es: ['Diferencias entre entornos', 'Compara variables y copia claves ausentes sin sobrescribir los valores de producción. Comparte ajustes mediante grupos del espacio.'],
+        en: ['Env Groups and environment diff', 'Share build and runtime variables through workspace Env Groups. Compare environments and copy missing keys without overwriting existing values.'],
+        es: ['Env Groups y comparación de entornos', 'Comparte variables de compilación y de ejecución con Env Groups. Compara entornos y copia las claves que faltan sin sobrescribir valores existentes.'],
       },
       {
         icon: ListChecks,
@@ -130,8 +145,8 @@ export const groups = [
       },
       {
         icon: FileCode,
-        en: ['Portable blueprints', 'Export workspace configuration to startship.yaml. Preview changes on another host without exporting secrets or workload data.'],
-        es: ['Configuración portátil', 'Exporta el espacio de trabajo a startship.yaml. Revisa cambios en otro servidor sin exportar secretos ni datos de las aplicaciones.'],
+        en: ['Blueprints and continuous GitOps', 'Keep workspace configuration in startship.yaml. Detect drift or opt in to applying changes from Git without pruning resources or deploying workloads.'],
+        es: ['Blueprints y GitOps continuo', 'Guarda la configuración del espacio en startship.yaml. Detecta divergencias o aplica cambios desde Git sin eliminar recursos ni desplegar aplicaciones.'],
       },
       {
         icon: Terminal,

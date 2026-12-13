@@ -1,11 +1,14 @@
 export const repo = 'https://github.com/sammwyy/startship';
-export const docs = 'https://docs.startship.sh';
+export const docs = `${repo}/tree/main/docs`;
 export const sponsor = 'https://github.com/sponsors/sammwyy';
+const version = 'v0.24.0';
+export const release = { version, url: `${repo}/releases/tag/${version}` } as const;
+export const upgradeGuide = `${repo}/blob/main/INSTALL.md#upgrade`;
 
 export const copy = {
   en: {
     title: 'Startship — Open-source, self-hosted deployment platform',
-    description: 'Deploy apps and APIs from Git or ZIP on your own Docker host. Manage databases, HTTPS, previews, backups, and rollbacks with Startship’s dashboard and CLI.',
+    description: 'Deploy apps from Git or ZIP on your Docker host. Manage HTTPS, previews, rollbacks, and GitOps from the dashboard or CLI, with PostgreSQL for platform state.',
     skip: 'Skip to content',
     nav: 'Main navigation',
     menu: 'Menu',
@@ -13,6 +16,11 @@ export const copy = {
     platform: 'Platform',
     faq: 'FAQ',
     docs: 'Documentation',
+    docsShort: 'Docs',
+    releaseNotes: 'Release notes',
+    upgradeTitle: 'Upgrading from an earlier version?',
+    upgradeWarning: 'PostgreSQL replaces SQLite. Back up your existing data and follow the upgrade guide before updating. The CLI and dashboard updaters do not provision PostgreSQL, and existing data is not migrated automatically.',
+    upgradeLink: 'Read the upgrade guide',
     hero: ['From Git to', 'your server.'],
     intro: 'Startship turns your Docker host into an open-source deployment platform. Run apps, databases, and background jobs from one dashboard.',
     tour: 'See the dashboard',
@@ -45,18 +53,18 @@ export const copy = {
     expand: 'Enlarge screenshot',
     pan: 'Scroll to explore the screenshot',
     close: 'Close',
-    capabilities: 'One binary, on your hardware.',
-    architecture: 'A single Go process serves the dashboard and API, routes requests, and stores configuration in SQLite. Docker runs your workloads. There’s no external control plane to sign up for.',
+    capabilities: 'Your server, your control plane.',
+    architecture: 'The Go daemon (startshipd) serves the dashboard and API, routes requests, and streams live updates over WebSockets. PostgreSQL stores platform state, Docker runs your workloads, and startship is the CLI. No external control plane is needed.',
     license: 'Open source under Apache 2.0',
     questions: 'Frequently asked questions',
     answers: [
       ['Is Startship free to use?', 'Yes. Startship is open source under the Apache 2.0 license, including for commercial use. You pay for the infrastructure you choose to run it on.'],
       ['What do I need to run it?', 'The installer targets Linux servers with systemd on amd64 or arm64. You’ll need Docker Engine with Buildx, Git, and curl. Use a host you control and limit access to trusted users: Startship runs your code with access to Docker.'],
       ['Can I use my existing Dockerfile or Compose project?', 'Yes. Deploy your Dockerfile directly or run a Compose project with the Docker Compose plugin. Startship also detects supported application stacks and can serve static build output directly.'],
-      ['Where does my data live?', 'Startship stores platform state in SQLite on your server. Persistent workloads use Docker volumes. You choose where to store service backups, including a local directory or an S3-compatible bucket.'],
+      ['Where does my data live?', 'The systemd installer and Compose provision private PostgreSQL for platform state. Persistent workloads use Docker volumes. You can store service backups in a local directory or an S3-compatible bucket. Back up PostgreSQL and its credentials separately from workload backups.'],
       ['Can I automate deployments without the dashboard?', 'Yes. Use the CLI, the API, or the built-in MCP server. Scoped tokens let automation work within the permissions you grant.'],
       ['Can I move projects from Coolify or Dokploy?', 'Platform admins can import selected resources from Coolify, Dokploy, or Openship on the same host. The importer leaves the original installation untouched. Which projects, volumes, and domains you can import depends on the source.'],
-      ['What should I know before upgrading?', 'Releases before 1.0 don’t guarantee migration or compatibility with older data. Back up the daemon data, configuration, and workload volumes before upgrading. A service backup alone doesn’t cover the whole instance.'],
+      ['What should I know before upgrading?', 'Pre-1.0 releases don’t guarantee compatibility with older data. Back up PostgreSQL and its credentials, daemon data, configuration, and workload volumes. Follow the upgrade guide if you’re moving from SQLite to PostgreSQL.'],
     ],
     ready: 'Put your server to work.',
     subtitle: 'Run Startship as a systemd service or bring it up with Docker Compose.',
@@ -71,7 +79,7 @@ export const copy = {
   },
   es: {
     title: 'Startship — Plataforma de despliegue de código abierto para tu servidor',
-    description: 'Despliega apps y APIs desde Git o ZIP en tu servidor Docker. Gestiona bases de datos, HTTPS, vistas previas y copias de seguridad desde el panel o la CLI de Startship.',
+    description: 'Despliega apps desde Git o ZIP en tu servidor Docker. Gestiona HTTPS, vistas previas, reversiones y GitOps desde el panel o la CLI, con PostgreSQL para el estado de la plataforma.',
     skip: 'Saltar al contenido',
     nav: 'Navegación principal',
     menu: 'Menú',
@@ -79,6 +87,11 @@ export const copy = {
     platform: 'Plataforma',
     faq: 'Preguntas',
     docs: 'Documentación',
+    docsShort: 'Guías',
+    releaseNotes: 'Notas de la versión',
+    upgradeTitle: '¿Vienes de una versión anterior?',
+    upgradeWarning: 'PostgreSQL sustituye a SQLite. Haz una copia de tus datos y sigue la guía antes de actualizar. La CLI y el panel no aprovisionan PostgreSQL al actualizar, y los datos existentes no se migran automáticamente.',
+    upgradeLink: 'Lee la guía de actualización',
     hero: ['De Git a', 'tu servidor.'],
     intro: 'Startship convierte tu servidor Docker en una plataforma de despliegue de código abierto. Gestiona apps, bases de datos y tareas desde un solo panel.',
     tour: 'Ver el panel',
@@ -111,18 +124,18 @@ export const copy = {
     expand: 'Ampliar captura',
     pan: 'Desliza para ver la captura',
     close: 'Cerrar',
-    capabilities: 'Un binario en tu servidor.',
-    architecture: 'Un único proceso de Go sirve el panel y la API, dirige las solicitudes y guarda la configuración en SQLite. Docker ejecuta tus aplicaciones. No necesitas una cuenta en un servicio externo.',
+    capabilities: 'Tu servidor, tu plano de control.',
+    architecture: 'El servicio en Go (startshipd) sirve el panel y la API, enruta las solicitudes y envía actualizaciones en vivo mediante WebSockets. PostgreSQL guarda el estado de la plataforma, Docker ejecuta tus aplicaciones y startship es la CLI. No necesitas un plano de control externo.',
     license: 'Código abierto bajo Apache 2.0',
     questions: 'Preguntas frecuentes',
     answers: [
       ['¿Startship es gratis?', 'Sí. Startship es de código abierto y su licencia Apache 2.0 permite el uso comercial. Solo pagas por la infraestructura que decidas utilizar.'],
       ['¿Qué necesito para instalarlo?', 'El instalador funciona en servidores Linux amd64 o arm64 con systemd. Necesitas Docker Engine con Buildx, Git y curl. Usa un servidor que controles y limita el acceso a personas de confianza: Startship ejecuta tu código con acceso a Docker.'],
       ['¿Puedo usar mi Dockerfile o proyecto de Compose?', 'Sí. Puedes desplegar tu Dockerfile o usar el complemento Docker Compose para un proyecto de Compose. Startship también detecta las tecnologías compatibles y puede servir archivos estáticos directamente.'],
-      ['¿Dónde se guardan mis datos?', 'Startship guarda el estado de la plataforma en SQLite en tu servidor. Los datos persistentes de las aplicaciones se almacenan en volúmenes de Docker. Tú eliges si guardas las copias de tus servicios en un directorio local o en un bucket compatible con S3.'],
+      ['¿Dónde se guardan mis datos?', 'El instalador de systemd y Compose aprovisionan PostgreSQL de forma privada para guardar el estado de la plataforma. Las aplicaciones usan volúmenes de Docker. Puedes guardar copias de los servicios en un directorio local o en un bucket compatible con S3. Respalda PostgreSQL y sus credenciales por separado.'],
       ['¿Puedo automatizar despliegues sin usar el panel?', 'Sí. Puedes usar la CLI, la API o el servidor MCP integrado. Los tokens con permisos limitados te permiten controlar qué acciones puede realizar cada automatización.'],
       ['¿Puedo migrar de Coolify o Dokploy?', 'Los administradores de la plataforma pueden importar recursos de Coolify, Dokploy u Openship en el mismo servidor sin modificar la instalación original. Los proyectos, volúmenes y dominios disponibles para importar dependen del origen.'],
-      ['¿Qué debo saber antes de actualizar?', 'Las versiones anteriores a la 1.0 no garantizan la migración ni la compatibilidad con datos previos. Guarda una copia de los datos del proceso principal, la configuración y los volúmenes antes de actualizar. Una copia de un servicio no cubre toda la instancia.'],
+      ['¿Qué debo saber antes de actualizar?', 'Las versiones anteriores a la 1.0 no garantizan compatibilidad con datos anteriores. Respalda PostgreSQL y sus credenciales, los datos del servicio, la configuración y los volúmenes. Sigue la guía de actualización si pasas de SQLite a PostgreSQL.'],
     ],
     ready: 'Pon tu servidor a trabajar.',
     subtitle: 'Ejecuta Startship con systemd o inicia el servicio con Docker Compose.',
