@@ -1,0 +1,13 @@
+---
+import { brandSVG } from '../branding';
+
+interface Props { mark?: boolean }
+const { mark = false } = Astro.props;
+const svg = brandSVG(mark ? 'svg-mark-currentcolor' : 'svg-logo-currentcolor');
+---
+<span class="brand-art" set:html={svg} />
+
+<style>
+  .brand-art { display: block; }
+  .brand-art :global(svg) { display: block; width: 100%; height: auto; }
+</style>

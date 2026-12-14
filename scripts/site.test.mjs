@@ -49,6 +49,36 @@ test('both homepages have an evergreen release fallback and explain PostgreSQL',
   }
 });
 
+test('all localized pages use the local shared branding bundle and keep app icons resolvable', () => {
+  const manifest = JSON.parse(page('/branding/manifest.json'));
+  const asset = id => `/branding/${manifest.assets.find(asset => asset.id === id).path}`;
+  const logo = page(asset('svg-logo-currentcolor'));
+  const mark = page(asset('svg-mark-currentcolor'));
+  for (const path of routes.flat()) {
+    const html = page(path);
+    assert.ok(html.includes(logo), `${path}: shared logo`);
+    assert.ok(html.includes(`content="${manifest.tokens.ink}"`), `${path}: theme color`);
+    for (const id of ['tokens-css', 'favicon-favicon-svg', 'favicon-favicon-ico', 'favicon-favicon-32x32-png',
+      'favicon-favicon-16x16-png', 'favicon-apple-touch-icon-png', 'favicon-site-webmanifest']) {
+      assert.ok(html.includes(`href="${asset(id)}"`), `${path}: ${id}`);
+    }
+    assert.ok(html.includes(`content="${origin}${asset('social-og-image-png')}"`), `${path}: social image`);
+    assert.doesNotMatch(html, /(?:https?:)?\/\/[^"\s]*startship-branding/);
+    assert.doesNotMatch(html, /(?:href|src)="\/(?:startship\.svg|favicon\.svg|apple-touch-icon\.png|social-[^"]+\.png)"/);
+  }
+  for (const path of routes[0]) assert.ok(page(path).includes(mark), `${path}: shared hero mark`);
+  const webManifestPath = asset('favicon-site-webmanifest');
+  const webManifest = JSON.parse(page(webManifestPath));
+  for (const icon of webManifest.icons) {
+    const path = new URL(icon.src, `${origin}${webManifestPath}`).pathname;
+    assert.ok(existsSync(output(path)), path);
+  }
+  for (const entry of manifest.assets) assert.ok(existsSync(output(`/branding/${entry.path}`)), entry.path);
+  const source = JSON.parse(page('/branding/source.json'));
+  assert.match(source.revision, /^[a-f0-9]{40}$/);
+  assert.ok(['main', 'fallback'].includes(source.mode));
+});
+
 test('both install pages keep setup instructions without the obsolete migration notice', () => {
   for (const path of routes[2]) {
     const html = page(path);
