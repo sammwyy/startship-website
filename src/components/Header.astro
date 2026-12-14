@@ -3,6 +3,7 @@ import { ArrowUpRight, Heart, Menu, X } from '@lucide/astro';
 import { siGithub } from 'simple-icons';
 import { copy, docs, repo, type Language } from '../content';
 import { meta, routes, type View } from '../routes';
+import Brand from './Brand.astro';
 
 interface Props { lang: Language; view: View }
 const { lang, view } = Astro.props;
@@ -11,7 +12,7 @@ const links = ['catalog', 'install', 'sponsor'] as const;
 ---
 <header>
   <div class="wrap">
-    <a class="brand" href={routes.home[lang]}><img src="/startship.svg" width="143" height="32" alt="Startship" /></a>
+    <a class="brand" href={routes.home[lang]}><Brand /></a>
     <nav class="desktop" aria-label={t.nav}>
       {links.map(key => (
         <a href={routes[key][lang]} aria-current={key === view ? 'page' : undefined}>
@@ -86,7 +87,6 @@ const links = ['catalog', 'install', 'sponsor'] as const;
     --focus: #345c20;
     background: #f6f8ef;
   }
-  :global(body.home) .brand img { filter: brightness(.12); }
   :global(body.home) header .button { color: #1d291e; background: transparent; border-color: #c4c8bb; box-shadow: none; }
   header .wrap, nav, summary, nav a {
     display: flex;
@@ -100,7 +100,7 @@ const links = ['catalog', 'install', 'sponsor'] as const;
     letter-spacing: -.015em;
     color: var(--header-text);
   }
-  .brand { margin-left: -3px; }
+  .brand { margin-left: -3px; width: 143px; flex: none; color: var(--header-active); }
   .desktop { gap: clamp(21px, 2.35vw, 38px); margin-inline: auto; }
   nav a { min-height: 44px; gap: 4px; }
   nav a:hover, nav [aria-current] { color: var(--header-active); }

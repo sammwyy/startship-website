@@ -3,3 +3,5 @@ dist/
 .astro/
 .work/
 __pycache__/
+.branding-*/
+public/branding/

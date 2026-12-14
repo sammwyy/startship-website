@@ -18,6 +18,9 @@ To connect an MCP client, create an MCP-enabled token in your own Startship inst
 
 Use Node.js 22.12+ and npm.
 
+Git is used to fetch the shared branding on build and dev-server startup. If it
+is missing or the network is unavailable, the checked-in snapshot is used.
+
 ```sh
 npm ci
 npm run dev -- --host 0.0.0.0
@@ -33,6 +36,30 @@ git diff --check
 ```
 
 Tests inspect the generated `dist/` output, so build before testing. Deploy `dist/` as a static site.
+
+## Shared branding
+
+The [shared branding repository](https://github.com/sammwyy/startship-branding)
+is resolved from `main` once per build. Its manifest, logo, monochrome hero
+mark, favicon suite, web manifest, social image, and color tokens are served
+locally. No tag or lockfile edit is needed after branding changes: rebuild the
+site to pick them up. This does not trigger website deployments automatically.
+
+The build logs its source commit; `/branding/source.json` also records it.
+If fetching or validation fails, the entire checked-in snapshot is used instead
+of a partial update. To build deliberately without fetching:
+
+```sh
+STARTSHIP_BRANDING_OFFLINE=1 npm run build
+```
+
+`npm run check` uses the fallback without fetching. See
+[`branding/README.md`](branding/README.md) for snapshot details.
+
+Product screenshots in `public/screens/` are checked-in copies of the product's
+[`docs/assets/`](https://github.com/sammwyy/startship/tree/main/docs/assets), not
+runtime hotlinks. Refresh them together when the product captures change;
+syncing the shared brand kit does not regenerate dashboard screenshots.
 
 ## Content and discovery
 

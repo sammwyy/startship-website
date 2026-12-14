@@ -2,6 +2,7 @@
 import { ArrowUp, Terminal } from '@lucide/astro';
 import Header from '../components/Header.astro';
 import Head from '../components/Head.astro';
+import Brand from '../components/Brand.astro';
 import Home from '../components/Home.astro';
 import Installer from '../components/Installer.astro';
 import Catalog from '../components/Catalog.astro';
@@ -46,7 +47,7 @@ const t = copy[lang];
     </main>
     <footer>
       <div class="wrap">
-        <a class="brand" href={routes.home[lang]}><img src="/startship.svg" alt="Startship" width="142" height="32" /></a>
+        <a class="brand" href={routes.home[lang]}><Brand /></a>
         <div>
           <strong>{t.platform}</strong>
           <a href={`${routes.home[lang]}#platform`}>{t.tour}</a>

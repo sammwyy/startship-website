@@ -7,6 +7,7 @@ import Story from './Story.astro';
 import Technologies from './Technologies.astro';
 import Journey from './Journey.astro';
 import Platform from './Platform.astro';
+import Brand from './Brand.astro';
 import PixelArt from './PixelArt.astro';
 import GettingStarted from './GettingStarted.astro';
 import { copy, release, type Language } from '../content';
@@ -19,10 +20,11 @@ const { lang } = Astro.props;
 const t = copy[lang];
 ---
 
+<div class="home-opening">
 <section class="hero" aria-labelledby="headline">
   <div class="wrap hero-grid">
     <div class="lead">
-      <div class="hero-emblem"><PixelArt kind="launch" /></div>
+      <div class="hero-emblem" aria-hidden="true"><Brand mark /></div>
       <h1 id="headline">
         {t.hero[0]} <br />
         <span>{t.hero[1]}</span>
@@ -61,6 +63,7 @@ const t = copy[lang];
 <div class="paper product-stage">
   <Showcase lang={lang} />
   <Technologies lang={lang} />
+</div>
 </div>
 
 <Platform lang={lang} />
