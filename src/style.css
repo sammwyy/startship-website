@@ -84,6 +84,8 @@ p { color: var(--muted); }
 .primary:hover { filter: brightness(1.06); }
 .secondary:hover { filter: brightness(1.14); border-color: #404445; }
 .button:active { filter: brightness(.94); box-shadow: inset 0 1px 3px #0003; }
+/* Paint behind both light sections to prevent fractional-pixel dark seams. */
+.home-opening { background: #f6f8ef; }
 .hero {
   --text: #19271e;
   --muted: #586052;

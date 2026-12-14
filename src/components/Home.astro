@@ -20,6 +20,7 @@ const { lang } = Astro.props;
 const t = copy[lang];
 ---
 
+<div class="home-opening">
 <section class="hero" aria-labelledby="headline">
   <div class="wrap hero-grid">
     <div class="lead">
@@ -62,6 +63,7 @@ const t = copy[lang];
 <div class="paper product-stage">
   <Showcase lang={lang} />
   <Technologies lang={lang} />
+</div>
 </div>
 
 <Platform lang={lang} />
