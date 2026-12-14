@@ -56,6 +56,11 @@ STARTSHIP_BRANDING_OFFLINE=1 npm run build
 `npm run check` uses the fallback without fetching. See
 [`branding/README.md`](branding/README.md) for snapshot details.
 
+Product screenshots in `public/screens/` are checked-in copies of the product's
+[`docs/assets/`](https://github.com/sammwyy/startship/tree/main/docs/assets), not
+runtime hotlinks. Refresh them together when the product captures change;
+syncing the shared brand kit does not regenerate dashboard screenshots.
+
 ## Content and discovery
 
 - `src/content.ts` defines shared copy and canonical documentation links.
